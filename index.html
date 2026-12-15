@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital Fitness Challenge</title>
+<meta name="description" content="Live leaderboard for the OFC Orbital Fitness Challenge, a one-month team walking challenge from 16 December 2026 to 16 January 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141210);--ink:light-dark(#15120f,#f3eee8);--soft:light-dark(#6b645d,#aaa29a);
+--field:light-dark(#ff6a3d,#e5532a);--fieldInk:#15120f;--line:light-dark(#e9e4df,#2c2824);--panel:light-dark(#f6f3f0,#1d1a17);
+--blue:light-dark(#1546ff,#7b95ff);--amber:#f2a900;--out:light-dark(#8a8580,#7d7770);
+--gold:#f5c542;--silver:#c9d1d9;--bronze:#d6914f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select,textarea{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;width:100%}
+textarea{min-height:96px;resize:vertical}
+a{color:inherit}
+.small{font-size:14px;color:var(--soft)}
+
+/* hero */
+#hero{background:var(--field);color:var(--fieldInk)}
+#hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+#hero .kicker{font-weight:700;font-size:17px;margin-bottom:6px}
+#hero .dates{font-size:18px;font-weight:600;margin-top:10px}
+#orbit{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat .num{font-size:clamp(34px,5.5vw,56px)}
+.stat .lab{font-weight:600;font-size:15px}
+#hero .updated{margin-top:14px;font-weight:600;font-size:15px}
+@media(max-width:760px){#hero .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* podium */
+#podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:760px;margin:0 auto}
+.pod{text-align:center}
+.pod .who{font-weight:700;font-size:clamp(17px,2.4vw,22px);overflow-wrap:anywhere;line-height:1.2}
+.pod .st{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,30px)}
+.pod .block{margin-top:8px;border-radius:14px 14px 0 0;color:#15120f;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:12px}
+.pod .block .pl{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(40px,7vw,72px);line-height:1}
+.pod .block .tt{font-weight:700;font-size:14px}
+.p1 .block{background:var(--gold);height:170px}.p2 .block{background:var(--silver);height:130px}.p3 .block{background:var(--bronze);height:100px}
+.pod.open .who{color:var(--soft);font-weight:500}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;max-width:760px;margin:0 auto}
+.empty h3{font-size:28px;margin-bottom:6px}
+
+/* board */
+#board{display:grid;gap:10px}
+.row{border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 14px}
+.row summary::-webkit-details-marker{display:none}
+.rk{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;text-align:center}
+.nm{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.tot{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;text-align:right}
+.tot small{display:block;font-family:Barlow,sans-serif;font-weight:500;font-size:13px;color:var(--soft)}
+.meta{grid-column:2 / 4;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar{grid-column:2 / 4;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:8px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.s-track{background:var(--blue);color:#fff}.s-risk{background:var(--amber);color:#15120f}.s-out{background:var(--out);color:#fff}.s-ready,.s-finished{background:var(--ink);color:var(--bg)}
+.wk{font-size:13px;font-weight:600;padding:2px 8px;border-radius:8px;border:1.5px solid var(--line);white-space:nowrap}
+.wk.met{border-color:var(--blue);color:var(--blue)}
+.wk.missed{border-color:var(--out);color:var(--out);text-decoration:line-through}
+.wk.risk{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 18%,transparent)}
+.wk.upcoming{color:var(--soft);border-style:dashed}
+.row.isout{opacity:.72}
+.row.isout .nm{text-decoration:line-through;text-decoration-thickness:2px}
+.days{padding:4px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.day{background:var(--panel);border-radius:8px;padding:6px 8px;font-size:13px}
+.day b{display:block;font-size:15px}
+.day.future{opacity:.45}
+.sep{margin:18px 0 6px;font-weight:700;color:var(--soft)}
+
+/* weeks */
+#weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.wcard{border-top:6px solid var(--ink);padding:10px 0 0}
+.wcard.now{border-top-color:var(--field)}
+.wcard .num{font-size:26px}
+.wcard .need{font-weight:600}
+
+/* share */
+#share{background:var(--panel)}
+#share .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){#share .grid{grid-template-columns:minmax(0,1fr)}}
+pre{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Barlow,sans-serif;max-height:420px;overflow:auto;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.note{font-weight:600;min-height:1.5em;margin-top:8px}
+
+/* organizer */
+#org{border-top:6px solid var(--field)}
+.org-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:860px){.org-grid{grid-template-columns:minmax(0,1fr)}}
+.card{border:2px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:24px;margin-bottom:8px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:8px;align-items:center;margin-top:8px}
+.plist{display:grid;gap:8px;margin-top:10px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.banner{background:var(--amber);color:#15120f;border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:16px}
+.banner.ok{background:var(--blue);color:#fff}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500}
+.chk input{width:22px;min-height:22px}
+
+footer{border-top:2px solid var(--line)}
+footer .links{display:flex;flex-wrap:wrap;gap:18px;font-weight:600}
+body.shot #share,body.shot #org,body.shot footer,body.shot #weeksBand{display:none}
+body:not(.organizer) #org{display:none}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+
+<header id="hero" class="band">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker">One month. One challenge. Three winners.</div>
+      <h1>Orbital Fitness Challenge</h1>
+      <div class="dates">16 December 2026 to 16 January 2027 · 10,000 steps a week to stay in</div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="sDays">–</div><div class="lab" id="sDaysLab">days to go</div></div>
+        <div class="stat"><div class="num" id="sTeam">0</div><div class="lab">team steps</div></div>
+        <div class="stat"><div class="num" id="sIn">0</div><div class="lab" id="sInLab">walkers in the race</div></div>
+      </div>
+      <div class="updated" id="sUpdated">Loading the latest steps…</div>
+    </div>
+    <svg id="orbit" viewBox="0 0 600 360" role="img" aria-label="Challenge timeline: 32 days around an orbit, split into weeks"></svg>
+  </div>
+</header>
+
+<section class="band" id="podiumBand">
+  <div class="wrap">
+    <h2 id="podiumTitle">Top 3</h2>
+    <div id="podiumWrap"></div>
+  </div>
+</section>
+
+<section class="band" id="boardBand" style="padding-top:0">
+  <div class="wrap">
+    <h2>Leaderboard</h2>
+    <p class="small" style="margin-top:-6px">Ranked by total steps. Tap a name to see each day. Walkers who miss a weekly minimum drop out of the final rankings.</p>
+    <div id="board"></div>
+  </div>
+</section>
+
+<section class="band" id="weeksBand" style="padding-top:0">
+  <div class="wrap">
+    <h2>Weekly minimums</h2>
+    <div id="weeks"></div>
+    <p class="small" id="weekNote"></p>
+  </div>
+</section>
+
+<section class="band" id="share">
+  <div class="wrap grid">
+    <div>
+      <h2>Post today's standings</h2>
+      <p>Copy this text into the team chat, or switch to the screenshot view for a clean picture of the leaderboard.</p>
+      <div class="btns">
+        <button id="copyText" type="button">Copy standings</button>
+        <button id="shotBtn" class="ghost" type="button">Screenshot view</button>
+      </div>
+      <div class="note" id="copyNote" role="status"></div>
+    </div>
+    <pre id="preview"></pre>
+  </div>
+</section>
+
+<section class="band" id="org">
+  <div class="wrap">
+    <h2>Organizer</h2>
+    <div id="dirty" class="banner" hidden></div>
+    <div class="org-grid">
+      <div class="card">
+        <h3>Daily steps</h3>
+        <label for="dayPick">Day</label>
+        <select id="dayPick"></select>
+        <div id="entryList"></div>
+        <div class="btns"><button id="saveDay" type="button">Save this day</button><button id="undo" class="ghost" type="button">Undo last change</button></div>
+        <div class="note" id="dayNote" role="status"></div>
+        <label for="bulk">Bulk paste for this day</label>
+        <textarea id="bulk" placeholder="One per line, for example&#10;Priya 12,450&#10;Rahul: 9800"></textarea>
+        <label class="chk"><input type="checkbox" id="bulkAdd"> Add names I haven't listed yet</label>
+        <div class="btns"><button id="applyBulk" class="ghost" type="button">Apply pasted steps</button></div>
+        <div class="note" id="bulkNote" role="status"></div>
+      </div>
+      <div class="card">
+        <h3>Walkers</h3>
+        <label for="newNames">Add walkers (one per line, or separated by commas)</label>
+        <textarea id="newNames"></textarea>
+        <div class="btns"><button id="addNames" type="button">Add walkers</button></div>
+        <div class="plist" id="plist"></div>
+        <h3 style="margin-top:22px">Final stretch rule</h3>
+        <p class="small">The last stretch, 13 to 16 January, is only 4 days.</p>
+        <select id="finalRule" aria-label="Final stretch rule">
+          <option value="pending">Not decided yet (no one is dropped for it)</option>
+          <option value="full">Full 10,000 steps in the 4 days</option>
+          <option value="prorated">Pro-rated: 5,715 steps in the 4 days</option>
+          <option value="none">No minimum for the last 4 days</option>
+        </select>
+      </div>
+      <div class="card" style="grid-column:1 / -1">
+        <h3>Publish to the live page</h3>
+        <p>Your edits are kept in this browser until you publish them. Publishing saves <b>data.json</b> to the GitHub repo, and the live page shows it within a few minutes.</p>
+        <div class="btns">
+          <button id="pushGh" type="button">Publish to GitHub</button>
+          <button id="copyJson" class="ghost" type="button">Copy data.json</button>
+          <a id="ghEdit" class="small" href="#" target="_blank" rel="noopener" style="align-self:center">Open data.json on GitHub</a>
+        </div>
+        <div class="note" id="pushNote" role="status"></div>
+        <details style="margin-top:10px">
+          <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">GitHub access token for one-tap publishing</summary>
+          <p class="small">Use a fine-grained token limited to this one repository, with Contents set to read and write. It is kept only in this browser.</p>
+          <label for="tok">Token</label>
+          <input id="tok" type="password" autocomplete="off" spellcheck="false">
+          <div class="btns"><button id="saveTok" class="ghost" type="button">Remember on this device</button><button id="forgetTok" class="ghost" type="button">Forget token</button></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>Rules.</b> Walk as much as you can from 16 December 2026 to 16 January 2027. 10,000 steps per week is mandatory to stay in. Every step counts toward your monthly total, and fitness tracker screenshots are the proof. The three highest totals among walkers who met every weekly minimum win: 1st Winner, 2nd Runner-up, 3rd Second Runner-up.</p>
+    <div class="links"><a href="#" id="toBoard">Leaderboard</a><a href="#board" id="toShot">Screenshot view</a><a href="#organizer">Organizer</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const REPO = 'fxdarshan/OP-Walkathan-2026', BRANCH = 'main', FILE = 'data.json';
+const DRAFT_KEY = 'ofc-draft-v1', TOK_KEY = 'ofc-gh-token';
+const RISK_PER_DAY = 2500;
+const fmt = n => Math.round(n || 0).toLocaleString('en-IN');
+const short = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(Math.round(n || 0));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const ms = d => { const [y, m, dd] = d.split('-').map(Number); return Date.UTC(y, m - 1, dd); };
+const ds = t => new Date(t).toISOString().slice(0, 10);
+const addDays = (d, n) => ds(ms(d) + n * 864e5);
+const diff = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);
+const nice = (d, o = {weekday:'short', day:'numeric', month:'short'}) => new Date(ms(d)).toLocaleDateString('en-GB', {...o, timeZone:'UTC'});
+const range = (a, b) => nice(a, {day:'numeric', month:'short'}) + ' to ' + nice(b, {day:'numeric', month:'short'});
+const today = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+
+let data = null, published = null, undoStack = [];
+let T = today();
+
+function weeksOf(cfg) {
+  const out = [], total = diff(cfg.start, cfg.end) + 1;
+  for (let i = 0, n = 1; i < total; i += 7, n++) {
+    const start = addDays(cfg.start, i), len = Math.min(7, total - i);
+    out.push({n, start, end: addDays(start, len - 1), len});
+  }
+  return out;
+}
+function minFor(w, cfg) {
+  if (w.len === 7) return cfg.weeklyMin;
+  const r = cfg.finalStretchRule;
+  if (r === 'full') return cfg.weeklyMin;
+  if (r === 'prorated') return Math.ceil(cfg.weeklyMin * w.len / 7);
+  return null;
+}
+function evalP(p, cfg, weeks, t) {
+  const st = p.steps || {};
+  let total = 0;
+  for (const k in st) if (k >= cfg.start && k <= cfg.end) total += Number(st[k]) || 0;
+  const wk = weeks.map(w => {
+    let sum = 0;
+    for (let i = 0; i < w.len; i++) sum += Number(st[addDays(w.start, i)]) || 0;
+    const min = minFor(w, cfg);
+    let state, need = 0;
+    if (t < w.start) state = 'upcoming';
+    else if (min == null) state = t > w.end ? 'done' : 'open';
+    else if (sum >= min) state = 'met';
+    else if (t > addDays(w.end, 1)) state = 'missed';
+    else {
+      need = min - sum;
+      const left = Math.max(1, diff(t, w.end) + 1);
+      state = need / left > RISK_PER_DAY ? 'risk' : 'open';
+    }
+    return {...w, sum, min, state, need: min == null ? 0 : Math.max(0, min - sum)};
+  });
+  const miss = wk.find(w => w.state === 'missed');
+  let status;
+  if (miss) status = {k:'out', label:'Out · week ' + miss.n, week: miss.n};
+  else if (wk.some(w => w.state === 'risk')) status = {k:'risk', label:'At risk'};
+  else if (t < cfg.start) status = {k:'ready', label:'Ready'};
+  else if (t > addDays(cfg.end, 1)) status = {k:'finished', label: cfg.finalStretchRule === 'pending' ? 'Finished' : 'Qualified'};
+  else status = {k:'track', label:'On track'};
+  return {p, total, wk, status};
+}
+function standings(d, t) {
+  const weeks = weeksOf(d);
+  const all = (d.participants || []).map(p => evalP(p, d, weeks, t));
+  const inR = all.filter(r => r.status.k !== 'out').sort((a, b) => b.total - a.total || a.p.name.localeCompare(b.p.name));
+  const outR = all.filter(r => r.status.k === 'out').sort((a, b) => b.total - a.total);
+  let rank = 0, prev = null;
+  inR.forEach((r, i) => { if (r.total !== prev) { rank = i + 1; prev = r.total; } r.rank = rank; });
+  const team = all.reduce((s, r) => s + r.total, 0);
+  let last = '';
+  for (const p of d.participants || []) for (const k in (p.steps || {})) if (k > last && k <= d.end && (Number(p.steps[k]) || 0) > 0) last = k;
+  return {weeks, inR, outR, all, team, last};
+}
+
+/* ---------- orbit picture ---------- */
+function drawOrbit(d, t) {
+  const svg = $('orbit'), total = diff(d.start, d.end) + 1, weeks = weeksOf(d);
+  const cx = 300, cy = 182, rx = 250, ry = 140;
+  const pt = (i, r = 0) => { const a = -Math.PI / 2 + (i / total) * 2 * Math.PI; return [cx + (rx + r) * Math.cos(a), cy + (ry + r) * Math.sin(a)]; };
+  const dayIdx = Math.max(-1, Math.min(total, diff(d.start, t)));
+  let s = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#15120f" stroke-opacity=".18" stroke-width="26"/>`;
+  for (let i = 0; i < total; i++) {
+    const [x1, y1] = pt(i + 0.12), [x2, y2] = pt(i + 0.88);
+    const done = i < dayIdx, isNow = i === dayIdx;
+    s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${rx} ${ry} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${done ? '#15120f' : isNow ? '#ffffff' : '#ffffff'}" stroke-opacity="${done ? 1 : isNow ? 1 : .45}" stroke-width="${isNow ? 26 : 16}" stroke-linecap="butt"/>`;
+  }
+  weeks.forEach(w => {
+    const a = diff(d.start, w.start), [x, y] = pt(a, 0);
+    const [lx, ly] = pt(a + w.len / 2, 40);
+    s += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${pt(a, 22)[0].toFixed(1)}" y2="${pt(a, 22)[1].toFixed(1)}" stroke="#15120f" stroke-width="3"/>`;
+    s += `<text x="${lx.toFixed(1)}" y="${(ly + 6).toFixed(1)}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" fill="#15120f">${w.len === 7 ? 'W' + w.n : 'Final ' + w.len}</text>`;
+  });
+  if (dayIdx >= 0 && dayIdx < total) {
+    const [wx, wy] = pt(dayIdx + 0.5);
+    s += `<circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="17" fill="#1546ff" stroke="#fff" stroke-width="4"/>`;
+    s += walker(wx, wy);
+  }
+  let big, small;
+  if (t < d.start) { big = diff(t, d.start); small = big === 1 ? 'day until the start' : 'days until the start'; }
+  else if (t > d.end) { big = total; small = 'days walked. Done!'; }
+  else { big = 'Day ' + (diff(d.start, t) + 1); small = 'of ' + total; }
+  s += `<text x="${cx}" y="${cy + 8}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="72" fill="#15120f">${big}</text>`;
+  s += `<text x="${cx}" y="${cy + 44}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="22" fill="#15120f">${small}</text>`;
+  s += `<text x="${pt(0, -40)[0]}" y="${pt(0, -40)[1] + 4}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="14" fill="#15120f">16 Dec</text>`;
+  svg.innerHTML = s;
+}
+function walker(x, y) {
+  // small walking figure inside the marker
+  const g = (dx, dy) => `${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}`;
+  return `<g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><circle cx="${x.toFixed(1)}" cy="${(y - 8).toFixed(1)}" r="2.6" fill="#fff"/><path d="M${g(0,-4)} L${g(-1,3)} M${g(-1,3)} L${g(-5,10)} M${g(-1,3)} L${g(4,9)} M${g(0,-2)} L${g(-5,1)} M${g(0,-2)} L${g(5,0)}"/></g>`;
+}
+
+/* ---------- render ---------- */
+function render() {
+  if (!data) return;
+  T = today();
+  const S = standings(data, T), total = diff(data.start, data.end) + 1;
+  drawOrbit(data, T);
+  if (T < data.start) { $('sDays').textContent = diff(T, data.start); $('sDaysLab').textContent = diff(T, data.start) === 1 ? 'day to the start' : 'days to the start'; }
+  else if (T > data.end) { $('sDays').textContent = '0'; $('sDaysLab').textContent = 'days to go. Finished'; }
+  else { const left = diff(T, data.end) + 1; $('sDays').textContent = left; $('sDaysLab').textContent = left === 1 ? 'day to go, counting today' : 'days to go, counting today'; }
+  $('sTeam').textContent = fmt(S.team);
+  $('sIn').textContent = S.inR.length;
+  $('sInLab').textContent = S.outR.length ? `walkers in the race, ${S.outR.length} out` : 'walkers in the race';
+  $('sUpdated').textContent = S.last ? 'Steps logged through ' + nice(S.last, {weekday:'long', day:'numeric', month:'long'}) : (data.participants || []).length ? 'No steps logged yet. The first update comes after day one.' : 'Walkers appear here once they sign up.';
+
+  // podium
+  const top = S.inR.filter(r => r.total > 0).slice(0, 3);
+  const titles = ['Winner', 'Runner-up', 'Second runner-up'];
+  if (!(data.participants || []).length) {
+    $('podiumWrap').innerHTML = `<div class="empty"><h3>No walkers yet</h3><p>${document.body.classList.contains('organizer') ? 'Add your walkers in the organizer panel below, then publish.' : 'Names appear here once the organizer adds the walkers who reacted to sign up.'}</p></div>`;
+  } else {
+    const slot = (i) => { const r = top[i]; const cls = 'pod p' + (i + 1) + (r ? '' : ' open');
+      return `<div class="${cls}"><div class="who">${r ? esc(r.p.name) : 'Open spot'}</div><div class="st">${r ? fmt(r.total) : '–'}</div><div class="block"><div class="pl">${i + 1}</div><div class="tt">${titles[i]}</div></div></div>`; };
+    $('podiumWrap').innerHTML = `<div id="podium">${slot(1)}${slot(0)}${slot(2)}</div>`;
+  }
+  $('podiumTitle').textContent = T > data.end ? 'Final top 3' : 'Top 3 right now';
+
+  // board
+  const lead = Math.max(1, ...S.all.map(r => r.total));
+  const days = Array.from({length: total}, (_, i) => addDays(data.start, i));
+  const row = (r, out) => {
+    const chips = r.wk.map(w => {
+      const lab = w.len === 7 ? 'W' + w.n : 'Final';
+      const cls = w.state;
+      const tip = `${lab}, ${range(w.start, w.end)}: ${fmt(w.sum)}${w.min != null ? ' of ' + fmt(w.min) : ''}`;
+      const txt = w.state === 'upcoming' ? lab : `${lab} ${short(w.sum)}${w.state === 'met' ? ' ✓' : ''}`;
+      return `<span class="wk ${cls}" title="${esc(tip)}">${esc(txt)}</span>`;
+    }).join('');
+    const risk = r.wk.find(w => w.state === 'risk');
+    const extra = risk ? `<span class="small">needs ${fmt(risk.need)} more by ${nice(risk.end, {day:'numeric', month:'short'})}</span>` : '';
+    const st = r.p.steps || {};
+    const grid = days.map(d => `<div class="day${d > T ? ' future' : ''}"><span>${nice(d, {weekday:'short', day:'numeric', month:'short'})}</span><b>${st[d] != null && st[d] !== '' ? fmt(st[d]) : '–'}</b></div>`).join('');
+    return `<details class="row${out ? ' isout' : ''}"><summary>
+      <div class="rk">${out ? '–' : r.rank}</div>
+      <div class="nm">${esc(r.p.name)}</div>
+      <div class="tot">${fmt(r.total)}<small>steps</small></div>
+      <div class="bar"><i style="width:${(r.total / lead * 100).toFixed(1)}%"></i></div>
+      <div class="meta"><span class="pill s-${r.status.k}">${esc(r.status.label)}</span>${chips}${extra}</div>
+      </summary><div class="days">${grid}</div></details>`;
+  };
+  let html = S.inR.map(r => row(r, false)).join('');
+  if (S.outR.length) html += `<div class="sep">Out of the final rankings (missed a weekly minimum)</div>` + S.outR.map(r => row(r, true)).join('');
+  if (!html) html = `<p class="small">The leaderboard fills in as soon as walkers are added.</p>`;
+  $('board').innerHTML = html;
+
+  // weeks
+  $('weeks').innerHTML = S.weeks.map(w => {
+    const min = minFor(w, data);
+    const now = T >= w.start && T <= w.end;
+    const need = w.len === 7 ? fmt(min) + ' steps' : (min == null ? (data.finalStretchRule === 'none' ? 'No minimum' : 'Rule to be decided') : fmt(min) + ' steps');
+    const missed = S.all.filter(r => r.wk[w.n - 1].state === 'missed').length;
+    const met = S.all.filter(r => r.wk[w.n - 1].state === 'met').length;
+    const tally = T < w.start ? 'Not started' : min == null ? 'Counts toward totals' : `${met} met${missed ? ', ' + missed + ' missed' : ''}`;
+    return `<div class="wcard${now ? ' now' : ''}"><div class="num">${w.len === 7 ? 'Week ' + w.n : 'Final ' + w.len + ' days'}</div><div>${range(w.start, w.end)}</div><div class="need">${need}</div><div class="small">${tally}</div></div>`;
+  }).join('');
+  $('weekNote').textContent = 'A week closes for counting one day after it ends, so late screenshots can still be logged. At risk means a walker needs more than ' + fmt(RISK_PER_DAY) + ' steps a day to reach the minimum in time.';
+
+  $('preview').textContent = standingsText(S);
+  if (document.body.classList.contains('organizer')) renderOrg(S);
+}
+
+function standingsText(S) {
+  const d = data, medals = ['🥇', '🥈', '🥉'];
+  const total = diff(d.start, d.end) + 1;
+  const lines = ['🔥 OFC – Orbital Fitness Challenge'];
+  if (S.last) lines.push(`Standings through ${nice(S.last, {weekday:'short', day:'numeric', month:'short'})} (day ${diff(d.start, S.last) + 1} of ${total})`);
+  else lines.push(T < d.start ? `Starts ${nice(d.start, {weekday:'long', day:'numeric', month:'long'})}` : 'No steps logged yet');
+  lines.push('');
+  S.inR.forEach((r, i) => lines.push(`${i < 3 && r.total > 0 && r.rank <= 3 ? medals[r.rank - 1] : r.rank + '.'} ${r.p.name} — ${fmt(r.total)}`));
+  const cur = S.weeks.find(w => T >= w.start && T <= addDays(w.end, 1) && minFor(w, d) != null) || null;
+  if (cur) {
+    const risk = S.all.filter(r => r.wk[cur.n - 1].state === 'risk');
+    const wl = cur.len === 7 ? 'Week ' + cur.n : 'Final stretch';
+    lines.push('', `${wl} (${range(cur.start, cur.end)}), ${fmt(minFor(cur, d))} minimum:`);
+    lines.push(risk.length ? 'Needs a push: ' + risk.map(r => `${r.p.name} (${fmt(r.wk[cur.n - 1].need)} to go)`).join(', ') : 'Everyone is on pace 💪');
+  }
+  if (S.outR.length) { lines.push('', 'Out of the rankings: ' + S.outR.map(r => `${r.p.name} (week ${r.status.week})`).join(', ')); }
+  lines.push('', `Team total: ${fmt(S.team)} steps`);
+  if (T >= d.start && T <= d.end) lines.push(`${diff(T, d.end) + 1} days to go. Keep walking! 🚶`);
+  return lines.join('\n');
+}
+
+/* ---------- organizer ---------- */
+const dirty = () => JSON.stringify(data) !== JSON.stringify(published);
+function saveDraft() { lsSet(DRAFT_KEY, dirty() ? JSON.stringify({base: published.updated || '', data}) : null); }
+function change(fn) { undoStack.push(JSON.stringify(data)); if (undoStack.length > 40) undoStack.shift(); fn(); saveDraft(); render(); }
+function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+let builtFor = '';
+
+function renderOrg(S) {
+  const b = $('dirty');
+  if (dirty()) { b.hidden = false; b.className = 'banner'; b.textContent = 'You have changes in this browser that are not on the live page yet. Publish them when you are done.'; }
+  else { b.hidden = false; b.className = 'banner ok'; b.textContent = 'The live page shows everything you have entered.'; }
+  $('finalRule').value = data.finalStretchRule || 'pending';
+  const key = $('dayPick').value + '|' + data.participants.map(p => p.id + ':' + p.name).join(',');
+  if (key !== builtFor && !document.activeElement?.closest?.('#entryList, #plist')) buildEntry(), buildPlist(), builtFor = key;
+}
+function buildDays() {
+  const total = diff(data.start, data.end) + 1, sel = $('dayPick');
+  sel.innerHTML = Array.from({length: total}, (_, i) => { const d = addDays(data.start, i); return `<option value="${d}">${nice(d, {weekday:'short', day:'numeric', month:'short'})} · day ${i + 1}</option>`; }).join('');
+  let pick = addDays(T, -1);
+  if (pick < data.start) pick = data.start;
+  if (pick > data.end) pick = data.end;
+  sel.value = pick;
+}
+function buildEntry() {
+  const d = $('dayPick').value;
+  if (!data.participants.length) { $('entryList').innerHTML = '<p class="small">Add walkers first.</p>'; return; }
+  $('entryList').innerHTML = data.participants.map(p => {
+    const v = (p.steps || {})[d];
+    return `<div class="entry"><label for="e-${esc(p.id)}" style="margin:0">${esc(p.name)}</label><input id="e-${esc(p.id)}" data-id="${esc(p.id)}" inputmode="numeric" value="${v != null ? esc(v) : ''}" placeholder="steps"></div>`;
+  }).join('');
+}
+function buildPlist() {
+  $('plist').innerHTML = data.participants.map(p => `<div class="prow"><input aria-label="Name" data-rename="${esc(p.id)}" value="${esc(p.name)}"><button class="ghost" type="button" data-del="${esc(p.id)}">Remove</button></div>`).join('');
+}
+function parseSteps(s) { const t = String(s).replace(/[^0-9]/g, ''); return t === '' ? null : Number(t); }
+
+function bindOrg() {
+  $('dayPick').onchange = () => { builtFor = ''; buildEntry(); $('dayNote').textContent = ''; };
+  $('saveDay').onclick = () => {
+    const d = $('dayPick').value; let n = 0;
+    const inputs = [...document.querySelectorAll('#entryList input')];
+    const vals = inputs.map(i => [i.dataset.id, parseSteps(i.value)]);
+    const changed = vals.filter(([id, v]) => { const p = data.participants.find(x => x.id === id); const cur = p && p.steps ? p.steps[d] : undefined; return (cur ?? null) !== v; });
+    if (!changed.length) { $('dayNote').textContent = 'Nothing changed for this day.'; return; }
+    change(() => { for (const [id, v] of changed) { const p = data.participants.find(x => x.id === id); if (!p) continue; p.steps = p.steps || {}; if (v == null) delete p.steps[d]; else p.steps[d] = v; n++; } });
+    $('dayNote').textContent = `Saved ${n} ${n === 1 ? 'entry' : 'entries'} for ${nice(d)}. Publish when you are ready.`;
+  };
+  $('undo').onclick = () => {
+    if (!undoStack.length) { $('dayNote').textContent = 'Nothing to undo.'; return; }
+    data = JSON.parse(undoStack.pop()); builtFor = ''; saveDraft(); render(); $('dayNote').textContent = 'Last change undone.';
+  };
+  $('applyBulk').onclick = () => {
+    const d = $('dayPick').value, add = $('bulkAdd').checked;
+    const lines = $('bulk').value.split(/\n/).map(l => l.trim()).filter(Boolean);
+    const found = [], missing = [], bad = [];
+    const pairs = lines.map(l => { const m = l.match(/^(.*?)[\s:,\t\-–]+([\d,.\s]+)\s*(steps)?$/i); return m ? [m[1].trim(), parseSteps(m[2])] : (bad.push(l), null); }).filter(Boolean);
+    if (!pairs.length) { $('bulkNote').textContent = 'I could not read any lines. Use a name followed by a number on each line.'; return; }
+    change(() => {
+      for (const [name, v] of pairs) {
+        let p = data.participants.find(x => norm(x.name) === norm(name));
+        if (!p && add) { p = {id: uid(), name, steps: {}}; data.participants.push(p); }
+        if (!p) { missing.push(name); continue; }
+        p.steps = p.steps || {}; p.steps[d] = v; found.push(name);
+      }
+    });
+    builtFor = '';
+    $('bulkNote').textContent = `Updated ${found.length} for ${nice(d)}.` + (missing.length ? ` Not on the list: ${missing.join(', ')}.` : '') + (bad.length ? ` Skipped ${bad.length} unreadable ${bad.length === 1 ? 'line' : 'lines'}.` : '');
+    if (!missing.length && !bad.length) $('bulk').value = '';
+  };
+  $('addNames').onclick = () => {
+    const names = $('newNames').value.split(/[\n,]/).map(s => s.trim()).filter(Boolean);
+    const fresh = names.filter((n, i) => names.findIndex(m => norm(m) === norm(n)) === i && !data.participants.some(p => norm(p.name) === norm(n)));
+    if (!fresh.length) return;
+    change(() => { for (const name of fresh) data.participants.push({id: uid(), name, steps: {}}); });
+    $('newNames').value = ''; builtFor = '';
+  };
+  $('plist').addEventListener('change', e => {
+    const id = e.target.dataset.rename; if (!id) return;
+    const name = e.target.value.trim(); const p = data.participants.find(x => x.id === id);
+    if (p && name && name !== p.name) change(() => { data.participants.find(x => x.id === id).name = name; });
+    builtFor = '';
+  });
+  $('plist').addEventListener('click', e => {
+    const id = e.target.dataset.del; if (!id) return;
+    if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Tap again to remove'; return; }
+    change(() => { data.participants = data.participants.filter(x => x.id !== id); }); builtFor = '';
+  });
+  $('finalRule').onchange = e => change(() => { data.finalStretchRule = e.target.value; });
+  $('ghEdit').href = `https://github.com/${REPO}/edit/${BRANCH}/${FILE}`;
+  $('tok').value = lsGet(TOK_KEY) || '';
+  $('saveTok').onclick = () => { lsSet(TOK_KEY, $('tok').value.trim() || null); $('pushNote').textContent = $('tok').value.trim() ? 'Token saved on this device.' : 'No token entered.'; };
+  $('forgetTok').onclick = () => { lsSet(TOK_KEY, null); $('tok').value = ''; $('pushNote').textContent = 'Token removed from this device.'; };
+  $('copyJson').onclick = () => copy(JSON.stringify(stamp(structuredClone(data)), null, 2) + '\n', $('pushNote'), 'Copied. On GitHub, open data.json, replace everything with what you copied, and commit.');
+  $('pushGh').onclick = pushGitHub;
+}
+function loadDraft() {
+  const raw = lsGet(DRAFT_KEY); if (!raw) return;
+  try { const dr = JSON.parse(raw);
+    if (dr && dr.data && (dr.base || '') === (published.updated || '')) data = dr.data;
+    else { lsSet(DRAFT_KEY + '-old', raw); lsSet(DRAFT_KEY, null); }
+  } catch {}
+}
+function stamp(d) { d.updated = new Date().toISOString(); return d; }
+function b64(s) { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
+async function pushGitHub() {
+  const note = $('pushNote'), tok = ($('tok').value || lsGet(TOK_KEY) || '').trim();
+  if (!tok) { note.textContent = 'Add a GitHub token below first, or use Copy data.json and paste it on GitHub.'; return; }
+  note.textContent = 'Publishing…';
+  const api = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
+  const h = {Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json'};
+  try {
+    const cur = await fetch(api + '?ref=' + BRANCH + '&t=' + Date.now(), {headers: h, cache: 'no-store'});
+    let sha;
+    if (cur.ok) sha = (await cur.json()).sha; else if (cur.status !== 404) throw new Error('read ' + cur.status);
+    const body = stamp(structuredClone(data));
+    const res = await fetch(api, {method: 'PUT', headers: {...h, 'Content-Type': 'application/json'},
+      body: JSON.stringify({message: 'Update steps ' + T, content: b64(JSON.stringify(body, null, 2) + '\n'), sha, branch: BRANCH})});
+    if (!res.ok) throw new Error('save ' + res.status);
+    data = body; published = structuredClone(body); undoStack = []; saveDraft(); render();
+    note.textContent = 'Published. The live page updates within a few minutes.';
+  } catch (e) {
+    const m = String(e.message || e);
+    note.textContent = /401|403/.test(m) ? 'GitHub refused the token. Check that it has Contents read and write for this repo and has not expired.'
+      : /409|422/.test(m) ? 'The file changed on GitHub since this page loaded. Reload the page, then publish again.'
+      : 'Publishing failed (' + m + '). Your changes are still saved in this browser.';
+  }
+}
+async function copy(text, note, ok) {
+  try { await navigator.clipboard.writeText(text); note.textContent = ok; }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand('copy'); note.textContent = ok; } catch { note.textContent = 'Copy did not work here. Select the text and copy it by hand.'; } ta.remove(); }
+}
+
+/* ---------- views ---------- */
+function route() {
+  const h = location.hash.slice(1);
+  document.body.classList.toggle('organizer', h === 'organizer');
+  document.body.classList.toggle('shot', h === 'board');
+  if (h === 'organizer' && data && !$('dayPick').options.length) { loadDraft(); buildDays(); bindOrg(); }
+  builtFor = '';
+  render();
+}
+$('copyText').onclick = () => copy($('preview').textContent, $('copyNote'), 'Copied. Paste it into the team chat.');
+$('shotBtn').onclick = () => { location.hash = 'board'; scrollTo(0, 0); };
+$('toBoard').onclick = e => { e.preventDefault(); window.history.replaceState(null, '', location.pathname + location.search); route(); scrollTo(0, 0); };
+addEventListener('hashchange', route);
+
+async function load() {
+  let d;
+  try {
+    const r = await fetch(FILE + '?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    d = await r.json();
+  } catch (e) {
+    $('sUpdated').textContent = 'The step data could not be loaded. Try refreshing in a minute.';
+    return;
+  }
+  d.participants = d.participants || [];
+  published = structuredClone(d);
+  data = structuredClone(d);
+  route();
+}
+load();
+setInterval(() => { if (today() !== T) render(); }, 60000);
+}
+</script>
+</body>
+</html>
