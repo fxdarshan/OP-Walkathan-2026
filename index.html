@@ -149,10 +149,11 @@ label{font-weight:800;display:block;margin:10px 0 4px}
 .chk input{width:22px;min-height:22px}
 .steps{padding-left:22px}.steps li{margin:6px 0}
 
+.bigbtn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:var(--coral);color:#141634;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 4px 0 #c94a22}
 footer{background:var(--space);color:#fff}
 body:not(.tab-lead) #lead,body:not(.tab-lead) #share{display:none}
-body:not(.tab-weekly) #weeksBand{display:none}
-body:not(.tab-add) #org{display:none}
+body:not(.tab-lead) #weeksBand{display:none}
+body:not(.tab-enter) #enter{display:none}
 body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @media(prefers-reduced-motion:no-preference){.track b,.track svg{transition:all .6s ease}.pod{animation:pop .5s ease both}.p1{animation-delay:.15s}.p3{animation-delay:.3s}}
 @keyframes pop{from{transform:translateY(24px);opacity:0}}
@@ -181,8 +182,7 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 <nav id="tabs" class="band" aria-label="Sections">
   <div class="wrap tabrow">
     <a href="#" data-tab="lead">Leaderboard</a>
-    <a href="#weekly" data-tab="weekly">Weekly</a>
-    <a href="#add" data-tab="add">Add steps</a>
+    <a href="#enter" data-tab="enter">Enter steps</a>
   </div>
 </nav>
 
@@ -192,8 +192,19 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
     <h2 id="podiumTitle">Top 3</h2>
     <div class="podwrap"><div id="podiumWrap"></div><canvas id="confetti" aria-hidden="true"></canvas></div>
     <h2 style="margin-top:40px">Leaderboard</h2>
-    <p class="small" style="margin-top:-4px">Ranked by total steps. The bar shows this week's fuel toward the weekly target. Tap a name to see each day.</p>
+    <p class="small" style="margin-top:-4px">Ranked by total steps. The page refreshes on its own. The bar shows this week's fuel toward the weekly target. Tap a name to see each day.</p>
     <div id="board"></div>
+  </div>
+</section>
+
+<section class="band" id="weeksBand">
+  <div class="wrap">
+    <h2>Weekly check: 70,000 to stay in</h2>
+    <p id="weekNote"></p>
+    <div id="weeks"></div>
+    <h3 style="font-size:26px;margin:30px 0 4px">Every walker, week by week</h3>
+    <div class="legend" id="legend"></div>
+    <div class="scroll"><table id="wtable"></table></div>
   </div>
 </section>
 
@@ -212,67 +223,21 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
   </div>
 </section>
 
-<section class="band" id="weeksBand">
-  <div class="wrap">
-    <h2>Weekly check</h2>
-    <p id="weekNote"></p>
-    <div id="weeks"></div>
-    <h3 style="font-size:26px;margin:30px 0 4px">Every walker, week by week</h3>
-    <div class="legend" id="legend"></div>
-    <div class="scroll"><table id="wtable"></table></div>
-  </div>
-</section>
 
-<section class="band" id="org">
-  <div class="wrap">
-    <h2>Add steps</h2>
-    <p>Anyone can see this tab, but only you can change the live page: publishing needs your GitHub token, which is saved only in your own browser.</p>
-    <div id="dirty" class="banner" hidden></div>
-    <div class="org-grid">
-      <div class="card">
-        <h3>1. Add walkers</h3>
-        <label for="newNames">Names (one per line, or separated by commas)</label>
-        <textarea id="newNames" placeholder="For example&#10;Priya&#10;Rahul"></textarea>
-        <div class="btns"><button id="addNames" type="button">Add walkers</button></div>
-        <div class="plist" id="plist"></div>
-      </div>
-      <div class="card">
-        <h3>2. Enter daily steps</h3>
-        <label for="dayPick">Day</label>
-        <select id="dayPick"></select>
-        <div id="entryList"></div>
-        <div class="btns"><button id="saveDay" type="button">Save this day</button><button id="undo" class="ghost" type="button">Undo last change</button></div>
-        <div class="note" id="dayNote" role="status"></div>
-        <label for="bulk">Or paste a list for this day</label>
-        <textarea id="bulk" placeholder="One per line, for example&#10;Priya 12,450&#10;Rahul: 9800"></textarea>
-        <label class="chk"><input type="checkbox" id="bulkAdd"> Add names I haven't listed yet</label>
-        <div class="btns"><button id="applyBulk" class="ghost" type="button">Apply pasted steps</button></div>
-        <div class="note" id="bulkNote" role="status"></div>
-      </div>
-      <div class="card" style="grid-column:1 / -1">
-        <h3>3. Publish to the live page</h3>
-        <p>What you add above is kept in this browser until you publish. Publishing updates the live page for everyone within a few minutes.</p>
-        <div class="btns">
-          <button id="pushGh" type="button">Publish</button>
-          <button id="copyJson" class="ghost" type="button">Copy data.json instead</button>
-          <a id="ghEdit" class="small" href="#" target="_blank" rel="noopener" style="align-self:center">Open data.json on GitHub</a>
-        </div>
-        <div class="note" id="pushNote" role="status"></div>
-        <details id="tokBox" style="margin-top:10px">
-          <summary style="cursor:pointer;font-weight:800;min-height:46px;display:flex;align-items:center">One-time setup: your GitHub token</summary>
-          <ol class="steps">
-            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new token page</a>, signed in as yourself.</li>
-            <li>Token name: <b>OFC leaderboard</b>. Expiration: pick a date after 16 January 2027.</li>
-            <li>Repository access: choose <b>Only select repositories</b>, then pick <b>OP-Walkathan-2026</b>.</li>
-            <li>Under Permissions, find <b>Contents</b> and set it to <b>Read and write</b>.</li>
-            <li>Press <b>Generate token</b>, copy it, paste it below and press <b>Remember on this device</b>.</li>
-          </ol>
-          <p class="small">The token stays only in this browser. Don't share it. If you use another phone or computer, paste it there once too.</p>
-          <label for="tok">Token</label>
-          <input id="tok" type="password" autocomplete="off" spellcheck="false">
-          <div class="btns"><button id="saveTok" type="button">Remember on this device</button><button id="forgetTok" class="ghost" type="button">Forget token</button></div>
-        </details>
-      </div>
+
+<section class="band" id="enter">
+  <div class="wrap" style="max-width:760px">
+    <h2>Enter steps</h2>
+    <div id="formBox"></div>
+    <div class="card" style="margin-top:20px">
+      <h3>How steps get on the board</h3>
+      <ol class="steps">
+        <li>Walk, then take a screenshot of your fitness tracker at the end of the day.</li>
+        <li>Send the screenshot to the organizer as proof.</li>
+        <li>The organizer enters your steps in the step form.</li>
+        <li>The leaderboard picks up new entries on its own, usually within about 5 minutes.</li>
+      </ol>
+      <p class="small">Entered the wrong number? Send the same name and date again with the right steps. The newest entry for a day is the one that counts.</p>
     </div>
   </div>
 </section>
@@ -286,7 +251,6 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 <script>
 {
 const REPO = 'fxdarshan/OP-Walkathan-2026', BRANCH = 'main', FILE = 'data.json';
-const DRAFT_KEY = 'ofc-draft-v1', TOK_KEY = 'ofc-gh-token';
 const fmt = n => Math.round(n || 0).toLocaleString('en-IN');
 const short = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(Math.round(n || 0));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -301,7 +265,7 @@ const today = () => { const n = new Date(); return n.getFullYear() + '-' + Strin
 const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
 
-let data = null, published = null, undoStack = [];
+let data = null, lastCheck = '', loadNote = '';
 let T = today();
 
 function weeksOf(cfg) {
@@ -473,7 +437,7 @@ function render() {
   const top = S.inR.filter(r => r.total > 0).slice(0, 3);
   const titles = ['Winner', 'Runner-up', 'Second runner-up'];
   if (!ppl.length) {
-    $('podiumWrap').innerHTML = `<div class="empty">${ROCKET(56)}<h3>The launchpad is empty</h3><p>${document.body.classList.contains('tab-add') ? 'Add your walkers below, then publish.' : 'Walkers appear here as soon as they are added. Three spots on the podium are waiting.'}</p></div>`;
+    $('podiumWrap').innerHTML = `<div class="empty">${ROCKET(56)}<h3>The launchpad is empty</h3><p>Walkers appear here as soon as their first steps are entered. Three spots on the podium are waiting.</p></div>`;
   } else {
     const slot = i => { const r = top[i]; const cls = 'pod p' + (i + 1) + (r ? '' : ' open');
       return `<div class="${cls}">${r && i === 0 ? CROWN : ''}${r ? avatar(r.p.name, 'lg') : `<span class="av lg" style="background:var(--line);color:var(--soft)" aria-hidden="true">?</span>`}<div class="who">${r ? esc(r.p.name) : 'Up for grabs'}</div><div class="st">${r ? fmt(r.total) : '–'}</div><div class="block"><div class="pl">${i + 1}</div><div class="tt">${titles[i]}</div></div></div>`; };
@@ -512,7 +476,7 @@ function render() {
   // weekly cards
   $('weeks').innerHTML = S.weeks.map(w => {
     const min = minFor(w, data), now = T >= w.start && T <= w.end;
-    const c = k => S.all.filter(r => r.wk[w.n - 1].state === k).length;
+    const c = k => S.all.filter(r => !(r.status.week && w.n > r.status.week) && r.wk[w.n - 1].state === k).length;
     const tally = T < w.start ? '<span class="small">Not started</span>'
       : [['met', 'hit it', 's-finished'], ['risk', 'low fuel', 's-risk'], ['missed', 'lost', 's-out']].filter(([k]) => c(k)).map(([k, t, cl]) => `<span class="badge ${cl}">${c(k)} ${t}</span>`).join('') || `<span class="small">${now ? 'Under way' : 'Being checked'}</span>`;
     return `<div class="wcard${now ? ' now' : ''}"><div class="num">${wkName(w)}</div><div>${range(w.start, w.end)}</div><div class="need">${fmt(min)} steps in total</div><div class="cnt">${tally}</div></div>`;
@@ -523,7 +487,6 @@ function render() {
 
   $('preview').textContent = standingsText(S);
   renderWeekly(S);
-  if (document.body.classList.contains('tab-add')) renderOrg(S);
 }
 
 function renderWeekly(S) {
@@ -531,7 +494,7 @@ function renderWeekly(S) {
   const head = `<thead><tr><th>Walker</th>${W.map(w => `<th>${wkName(w)}<br>${range(w.start, w.end)}</th>`).join('')}<th>Status</th></tr></thead>`;
   const tag = {met: 'Target hit', missed: 'Out', risk: 'Low fuel', open: 'In progress', upcoming: 'Not started', done: ''};
   const body = rows.map(r => `<tr><td><b>${esc(r.p.name)}</b></td>${r.wk.map(w => r.status.week && w.n > r.status.week ? `<td class="upcoming">${w.sum ? fmt(w.sum) : '–'}<span class="tag">Eliminated</span></td>` : `<td class="${w.state}">${w.state === 'upcoming' ? '–' : fmt(w.sum)}<span class="tag">${tag[w.state] || ''}${w.state === 'risk' || w.state === 'open' ? ' · ' + fmt(w.need) + ' to go' : ''}</span></td>`).join('')}<td>${badge(r.status)}</td></tr>`).join('');
-  $('wtable').innerHTML = rows.length ? head + '<tbody>' + body + '</tbody>' : '<tbody><tr><td>No walkers yet. Add them in the Add steps tab.</td></tr></tbody>';
+  $('wtable').innerHTML = rows.length ? head + '<tbody>' + body + '</tbody>' : '<tbody><tr><td>No walkers yet. They appear once their first steps are entered.</td></tr></tbody>';
 }
 
 function standingsText(S) {
@@ -554,146 +517,86 @@ function standingsText(S) {
   return lines.join('\n');
 }
 
-/* ---------- organizer ---------- */
-const dirty = () => JSON.stringify(data) !== JSON.stringify(published);
-function saveDraft() { lsSet(DRAFT_KEY, dirty() ? JSON.stringify({base: published.updated || '', data}) : null); }
-function change(fn) { undoStack.push(JSON.stringify(data)); if (undoStack.length > 40) undoStack.shift(); fn(); saveDraft(); render(); }
-function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
-let builtFor = '';
 
-function renderOrg(S) {
-  const b = $('dirty');
-  if (dirty()) { b.hidden = false; b.className = 'banner'; b.textContent = 'You have changes that are not on the live page yet. Press Publish at the bottom of this tab when you are done.'; }
-  else { b.hidden = false; b.className = 'banner ok'; b.textContent = 'The live page shows everything you have entered.'; }
-  const key = $('dayPick').value + '|' + data.participants.map(p => p.id + ':' + p.name).join(',');
-  if (key !== builtFor && !document.activeElement?.matches?.('#entryList input, #plist input')) buildEntry(), buildPlist(), builtFor = key;
-}
-function buildDays() {
-  const total = diff(data.start, data.end) + 1, sel = $('dayPick');
-  sel.innerHTML = Array.from({length: total}, (_, i) => { const d = addDays(data.start, i); return `<option value="${d}">${nice(d, {weekday:'short', day:'numeric', month:'short'})} · day ${i + 1}</option>`; }).join('');
-  let pick = addDays(T, -1);
-  if (pick < data.start) pick = data.start;
-  if (pick > data.end) pick = data.end;
-  sel.value = pick;
-}
-function buildEntry() {
-  const d = $('dayPick').value;
-  if (!data.participants.length) { $('entryList').innerHTML = '<p class="small">Add walkers first.</p>'; return; }
-  $('entryList').innerHTML = data.participants.map(p => {
-    const v = (p.steps || {})[d];
-    return `<div class="entry"><label for="e-${esc(p.id)}" style="margin:0">${esc(p.name)}</label><input id="e-${esc(p.id)}" data-id="${esc(p.id)}" inputmode="numeric" value="${v != null ? esc(v) : ''}" placeholder="steps"></div>`;
-  }).join('');
-}
-function buildPlist() {
-  $('plist').innerHTML = data.participants.map(p => `<div class="prow"><input aria-label="Name" data-rename="${esc(p.id)}" value="${esc(p.name)}"><button class="ghost" type="button" data-del="${esc(p.id)}">Remove</button></div>`).join('');
-}
-function parseSteps(s) { const t = String(s).replace(/[^0-9]/g, ''); return t === '' ? null : Number(t); }
-
-function bindOrg() {
-  $('dayPick').onchange = () => { builtFor = ''; buildEntry(); $('dayNote').textContent = ''; };
-  $('saveDay').onclick = () => {
-    const d = $('dayPick').value; let n = 0;
-    const inputs = [...document.querySelectorAll('#entryList input')];
-    const vals = inputs.map(i => [i.dataset.id, parseSteps(i.value)]);
-    const changed = vals.filter(([id, v]) => { const p = data.participants.find(x => x.id === id); const cur = p && p.steps ? p.steps[d] : undefined; return (cur ?? null) !== v; });
-    if (!changed.length) { $('dayNote').textContent = 'Nothing changed for this day.'; return; }
-    change(() => { for (const [id, v] of changed) { const p = data.participants.find(x => x.id === id); if (!p) continue; p.steps = p.steps || {}; if (v == null) delete p.steps[d]; else p.steps[d] = v; n++; } });
-    $('dayNote').textContent = `Saved ${n} ${n === 1 ? 'entry' : 'entries'} for ${nice(d)}. Publish when you are ready.`;
-  };
-  $('undo').onclick = () => {
-    if (!undoStack.length) { $('dayNote').textContent = 'Nothing to undo.'; return; }
-    data = JSON.parse(undoStack.pop()); builtFor = ''; saveDraft(); render(); $('dayNote').textContent = 'Last change undone.';
-  };
-  $('applyBulk').onclick = () => {
-    const d = $('dayPick').value, add = $('bulkAdd').checked;
-    const lines = $('bulk').value.split(/\n/).map(l => l.trim()).filter(Boolean);
-    const found = [], missing = [], bad = [];
-    const pairs = lines.map(l => { const m = l.match(/^(.*?)[\s:,\t\-–]+([\d,.\s]+)\s*(steps)?$/i); return m ? [m[1].trim(), parseSteps(m[2])] : (bad.push(l), null); }).filter(Boolean);
-    if (!pairs.length) { $('bulkNote').textContent = 'I could not read any lines. Use a name followed by a number on each line.'; return; }
-    change(() => {
-      for (const [name, v] of pairs) {
-        let p = data.participants.find(x => norm(x.name) === norm(name));
-        if (!p && add) { p = {id: uid(), name, steps: {}}; data.participants.push(p); }
-        if (!p) { missing.push(name); continue; }
-        p.steps = p.steps || {}; p.steps[d] = v; found.push(name);
-      }
-    });
-    builtFor = '';
-    $('bulkNote').textContent = `Updated ${found.length} for ${nice(d)}.` + (missing.length ? ` Not on the list: ${missing.join(', ')}.` : '') + (bad.length ? ` Skipped ${bad.length} unreadable ${bad.length === 1 ? 'line' : 'lines'}.` : '');
-    if (!missing.length && !bad.length) $('bulk').value = '';
-  };
-  $('addNames').onclick = () => {
-    const names = $('newNames').value.split(/[\n,]/).map(s => s.trim()).filter(Boolean);
-    const fresh = names.filter((n, i) => names.findIndex(m => norm(m) === norm(n)) === i && !data.participants.some(p => norm(p.name) === norm(n)));
-    if (!fresh.length) return;
-    change(() => { for (const name of fresh) data.participants.push({id: uid(), name, steps: {}}); });
-    $('newNames').value = ''; builtFor = '';
-  };
-  $('plist').addEventListener('change', e => {
-    const id = e.target.dataset.rename; if (!id) return;
-    const name = e.target.value.trim(); const p = data.participants.find(x => x.id === id);
-    if (p && name && name !== p.name) change(() => { data.participants.find(x => x.id === id).name = name; });
-    builtFor = '';
-  });
-  $('plist').addEventListener('click', e => {
-    const id = e.target.dataset.del; if (!id) return;
-    if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Tap again to remove'; return; }
-    change(() => { data.participants = data.participants.filter(x => x.id !== id); }); builtFor = '';
-  });
-  $('ghEdit').href = `https://github.com/${REPO}/edit/${BRANCH}/${FILE}`;
-  $('tok').value = lsGet(TOK_KEY) || '';
-  $('saveTok').onclick = () => { lsSet(TOK_KEY, $('tok').value.trim() || null); $('pushNote').textContent = $('tok').value.trim() ? 'Token saved on this device. You can publish now.' : 'No token entered.'; if ($('tok').value.trim()) $('tokBox').open = false; };
-  $('forgetTok').onclick = () => { lsSet(TOK_KEY, null); $('tok').value = ''; $('pushNote').textContent = 'Token removed from this device.'; };
-  $('copyJson').onclick = () => copy(JSON.stringify(stamp(structuredClone(data)), null, 2) + '\n', $('pushNote'), 'Copied. On GitHub, open data.json, replace everything with what you copied, and commit.');
-  $('pushGh').onclick = pushGitHub;
-}
-function loadDraft() {
-  const raw = lsGet(DRAFT_KEY); if (!raw) return;
-  try { const dr = JSON.parse(raw);
-    if (dr && dr.data && (dr.base || '') === (published.updated || '')) data = dr.data;
-    else { lsSet(DRAFT_KEY + '-old', raw); lsSet(DRAFT_KEY, null); }
-  } catch {}
-}
-function stamp(d) { d.updated = new Date().toISOString(); return d; }
-function b64(s) { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
-async function pushGitHub() {
-  const note = $('pushNote'), tok = ($('tok').value || lsGet(TOK_KEY) || '').trim();
-  if (!tok) { note.textContent = 'First do the one-time token setup just below, then press Publish again.'; $('tokBox').open = true; return; }
-  note.textContent = 'Publishing…';
-  const api = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
-  const h = {Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json'};
-  try {
-    const cur = await fetch(api + '?ref=' + BRANCH + '&t=' + Date.now(), {headers: h, cache: 'no-store'});
-    let sha;
-    if (cur.ok) sha = (await cur.json()).sha; else if (cur.status !== 404) throw new Error('read ' + cur.status);
-    const body = stamp(structuredClone(data));
-    const res = await fetch(api, {method: 'PUT', headers: {...h, 'Content-Type': 'application/json'},
-      body: JSON.stringify({message: 'Update steps ' + T, content: b64(JSON.stringify(body, null, 2) + '\n'), sha, branch: BRANCH})});
-    if (!res.ok) throw new Error('save ' + res.status);
-    data = body; published = structuredClone(body); undoStack = []; saveDraft(); render();
-    note.textContent = 'Published. The live page updates within a few minutes.';
-  } catch (e) {
-    const m = String(e.message || e);
-    note.textContent = /401|403/.test(m) ? 'GitHub refused the token. Check that it has Contents read and write for this repo and has not expired.'
-      : /409|422/.test(m) ? 'The file changed on GitHub since this page loaded. Reload the page, then publish again.'
-      : 'Publishing failed (' + m + '). Your changes are still saved in this browser.';
+/* ---------- step sheet (Google Form answers, published as CSV) ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
   }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ''));
 }
-async function copy(text, note, ok) {
-  try { await navigator.clipboard.writeText(text); note.textContent = ok; }
-  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand('copy'); note.textContent = ok; } catch { note.textContent = 'Copy did not work here. Select the text and copy it by hand.'; } ta.remove(); }
+const isoOk = (y, m, d) => m >= 1 && m <= 12 && d >= 1 && d <= 31 ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null;
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+// Sheets writes dates in the sheet's own style (16/12/2026, 12/16/2026, 2026-12-16 or 16 Dec 2026).
+// When day and month could be swapped, the reading that falls inside the challenge wins.
+function readDate(s, cfg) {
+  s = String(s).trim().split(/\s+(?=\d{1,2}:)/)[0];
+  let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+  if (m) return isoOk(+m[1], +m[2], +m[3]);
+  m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/);
+  if (m) {
+    const y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+    const dmy = isoOk(y, +m[2], +m[1]), mdy = isoOk(y, +m[1], +m[2]);
+    const inside = d => d && d >= cfg.start && d <= cfg.end;
+    if (inside(dmy)) return dmy;
+    if (inside(mdy)) return mdy;
+    return dmy || mdy;
+  }
+  m = s.match(/^(\d{1,2})[\s-]+([A-Za-z]{3})[A-Za-z]*[\s-,]+(\d{4})$/) || null;
+  if (m) return isoOk(+m[3], MONTHS.indexOf(m[2].toLowerCase()) + 1, +m[1]);
+  m = s.match(/^([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (m) return isoOk(+m[3], MONTHS.indexOf(m[1].toLowerCase()) + 1, +m[2]);
+  return null;
+}
+const nameKey = s => String(s).trim().replace(/\s+/g, ' ').toLowerCase();
+function fromSheet(text, cfg) {
+  const rows = parseCSV(text);
+  if (rows.length < 1) return {participants: [], skipped: 0};
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  const col = test => head.findIndex(test);
+  const cName = col(h => h.includes('name'));
+  const cStep = col(h => h.includes('step'));
+  const cDate = col(h => (h.includes('date') || h === 'day') && !h.includes('timestamp'));
+  if (cName < 0 || cStep < 0 || cDate < 0) throw new Error('columns');
+  const people = new Map(); let skipped = 0;
+  // Rows arrive oldest first, so a later entry for the same walker and day replaces the earlier one.
+  for (const r of rows.slice(1)) {
+    const name = String(r[cName] || '').trim().replace(/\s+/g, ' ');
+    const day = readDate(r[cDate] || '', cfg);
+    const steps = parseSteps(r[cStep] || '');
+    if (!name || !day || steps == null) { skipped++; continue; }
+    const k = nameKey(name);
+    if (!people.has(k)) people.set(k, {id: 'p' + people.size, name, steps: {}});
+    const p = people.get(k); p.name = name; p.steps[day] = steps;
+  }
+  return {participants: [...people.values()], skipped};
+}
+function parseSteps(s) { const t = String(s).replace(/[^0-9]/g, ''); const n = Number(t); return t === '' || n > 200000 ? null : n; }
+const sheetUrl = u => /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+\/[\w/?=&.-]*$/.test(u || '') ? u : '';
+const formUrl = u => /^https:\/\/(docs\.google\.com\/forms\/[\w/?=&.-]+|forms\.gle\/[\w-]+)$/.test(u || '') ? u : '';
+
+function renderEnter() {
+  const f = formUrl(data && data.formUrl);
+  $('formBox').innerHTML = f
+    ? `<p>Fill in the walker, the day and the steps, then press Submit.</p><div class="btns"><a class="bigbtn" href="${esc(f)}" target="_blank" rel="noopener">Open the step form</a></div>`
+    : `<div class="banner ok">Steps are entered by the organizer from your tracker screenshots.</div>`;
 }
 
 /* ---------- views ---------- */
 function route() {
   const h = location.hash.slice(1);
-  const tab = h === 'weekly' ? 'weekly' : (h === 'add' || h === 'organizer') ? 'add' : 'lead';
-  for (const t of ['lead', 'weekly', 'add']) document.body.classList.toggle('tab-' + t, t === tab);
+  const tab = (h === 'enter' || h === 'add') ? 'enter' : 'lead';
+  for (const t of ['lead', 'enter']) document.body.classList.toggle('tab-' + t, t === tab);
   document.body.classList.toggle('shot', h === 'board');
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  if (tab === 'add' && data && !$('dayPick').options.length) { loadDraft(); buildDays(); bindOrg(); if (!lsGet(TOK_KEY)) $('tokBox').open = true; }
-  builtFor = '';
+  if (h === 'weekly') $('weeksBand').scrollIntoView();
   render();
 }
 $('copyText').onclick = () => copy($('preview').textContent, $('copyNote'), 'Copied. Paste it into the team chat.');
@@ -701,24 +604,45 @@ $('shotBtn').onclick = () => { location.hash = 'board'; scrollTo(0, 0); };
 document.querySelector('#tabs a[data-tab="lead"]').onclick = e => { e.preventDefault(); window.history.pushState(null, '', location.pathname + location.search); route(); };
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
+async function copy(text, note, ok) {
+  try { await navigator.clipboard.writeText(text); note.textContent = ok; }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand('copy'); note.textContent = ok; } catch { note.textContent = 'Copy did not work here. Select the text and copy it by hand.'; } ta.remove(); }
+}
 
-async function load() {
-  let d;
+async function load(first) {
+  let cfg;
   try {
     const r = await fetch(FILE + '?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error(r.status);
-    d = await r.json();
+    cfg = await r.json();
   } catch (e) {
-    $('sUpdated').textContent = 'The step data could not be loaded. Try refreshing in a minute.';
+    if (first) $('sUpdated').textContent = 'The leaderboard could not be loaded. Try refreshing in a minute.';
     return;
   }
-  d.participants = d.participants || [];
-  published = structuredClone(d);
-  data = structuredClone(d);
-  route();
+  cfg.participants = cfg.participants || [];
+  const url = sheetUrl(cfg.sheetCsv);
+  loadNote = '';
+  if (url) {
+    try {
+      const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'});
+      if (!r.ok) throw new Error(r.status);
+      const got = fromSheet(await r.text(), cfg);
+      cfg.participants = got.participants;
+    } catch (e) {
+      if (data) { loadNote = 'Could not reach the step sheet just now, so this shows the last numbers. Trying again shortly.'; cfg.participants = data.participants; }
+      else loadNote = e.message === 'columns' ? 'The step sheet needs columns called Name, Date and Steps.' : 'Could not reach the step sheet just now. Trying again shortly.';
+    }
+  } else loadNote = 'Waiting for the step form to be connected.';
+  data = cfg;
+  const n = new Date(); lastCheck = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+  renderEnter();
+  if (first) route(); else render();
+  if (loadNote) $('sUpdated').textContent = loadNote;
+  else $('sUpdated').textContent += ' · checked ' + lastCheck;
 }
-load();
-setInterval(() => { if (today() !== T) render(); }, 60000);
+load(true);
+setInterval(() => { if (!document.hidden) load(false); }, 120000);
+addEventListener('visibilitychange', () => { if (!document.hidden) load(false); });
 }
 </script>
 </body>
