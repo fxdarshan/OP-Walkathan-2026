@@ -128,7 +128,7 @@ body:not(.organizer) #org{display:none}
     <div>
       <div class="kicker">One month. One challenge. Three winners.</div>
       <h1>Orbital Fitness Challenge</h1>
-      <div class="dates">16 December 2026 to 16 January 2027 · average 10,000 steps a day, every week, to stay in</div>
+      <div class="dates">16 December 2026 to 16 January 2027 · 70,000 steps each week to stay in</div>
       <div class="stats">
         <div class="stat"><div class="num" id="sDays">–</div><div class="lab" id="sDaysLab">days to go</div></div>
         <div class="stat"><div class="num" id="sTeam">0</div><div class="lab">team steps</div></div>
@@ -150,7 +150,7 @@ body:not(.organizer) #org{display:none}
 <section class="band" id="boardBand" style="padding-top:0">
   <div class="wrap">
     <h2>Leaderboard</h2>
-    <p class="small" style="margin-top:-6px">Ranked by total steps. Tap a name to see each day. Walkers who miss a weekly minimum drop out of the final rankings.</p>
+    <p class="small" style="margin-top:-6px">Ranked by total steps. Tap a name to see each day. Walkers whose week total falls short of the minimum drop out of the final rankings.</p>
     <div id="board"></div>
   </div>
 </section>
@@ -226,7 +226,7 @@ body:not(.organizer) #org{display:none}
 
 <footer class="band">
   <div class="wrap">
-    <p><b>Rules.</b> Walk as much as you can from 16 December 2026 to 16 January 2027. An average of 10,000 steps a day in every week (70,000 a week, 40,000 for the final 4 days) is mandatory to stay in. Every step counts toward your monthly total, and fitness tracker screenshots are the proof. The three highest totals among walkers who met every weekly minimum win: 1st Winner, 2nd Runner-up, 3rd Second Runner-up.</p>
+    <p><b>Rules.</b> Walk as much as you can from 16 December 2026 to 16 January 2027. A total of 70,000 steps in every week is mandatory to stay in, and 40,000 for the final 4 days. There is no daily minimum. Every step counts toward your monthly total, and fitness tracker screenshots are the proof. The three highest totals among walkers who met every weekly minimum win: 1st Winner, 2nd Runner-up, 3rd Second Runner-up.</p>
     <div class="links"><a href="#" id="toBoard">Leaderboard</a><a href="#board" id="toShot">Screenshot view</a><a href="#organizer">Organizer</a></div>
   </div>
 </footer>
@@ -401,13 +401,13 @@ function render() {
   $('weeks').innerHTML = S.weeks.map(w => {
     const min = minFor(w, data);
     const now = T >= w.start && T <= w.end;
-    const need = fmt(min) + ' steps (' + fmt(avgOf(data)) + ' a day)';
+    const need = fmt(min) + ' steps in total';
     const missed = S.all.filter(r => r.wk[w.n - 1].state === 'missed').length;
     const met = S.all.filter(r => r.wk[w.n - 1].state === 'met').length;
     const tally = T < w.start ? 'Not started' : min == null ? 'Counts toward totals' : `${met} met${missed ? ', ' + missed + ' missed' : ''}`;
     return `<div class="wcard${now ? ' now' : ''}"><div class="num">${w.len === 7 ? 'Week ' + w.n : 'Final ' + w.len + ' days'}</div><div>${range(w.start, w.end)}</div><div class="need">${need}</div><div class="small">${tally}</div></div>`;
   }).join('');
-  $('weekNote').textContent = 'Each week needs an average of ' + fmt(avgOf(data)) + ' steps a day: ' + fmt(avgOf(data) * 7) + ' for a full week and ' + fmt(minFor(S.weeks[S.weeks.length - 1], data)) + ' for the final ' + S.weeks[S.weeks.length - 1].len + ' days. A week closes for counting one day after it ends, so late screenshots can still be logged. At risk means a walker needs more than ' + fmt(riskOf(data)) + ' steps a day to reach the minimum in time.';
+  $('weekNote').textContent = 'Only the week\u2019s total counts: ' + fmt(avgOf(data) * 7) + ' steps for a full week and ' + fmt(minFor(S.weeks[S.weeks.length - 1], data)) + ' for the final ' + S.weeks[S.weeks.length - 1].len + ' days. There is no daily minimum, so rest days are fine. A week is checked one day after it ends, so late screenshots can still be logged. At risk is only a heads-up that a walker would need more than ' + fmt(riskOf(data)) + ' steps a day for the rest of the week to make the total.';
 
   $('preview').textContent = standingsText(S);
   if (document.body.classList.contains('organizer')) renderOrg(S);
@@ -425,7 +425,7 @@ function standingsText(S) {
   if (cur && S.inR.length) {
     const risk = S.inR.filter(r => r.wk[cur.n - 1].state === 'risk');
     const wl = cur.len === 7 ? 'Week ' + cur.n : 'Final stretch';
-    lines.push('', `${wl} (${range(cur.start, cur.end)}), ${fmt(minFor(cur, d))} minimum (${fmt(avgOf(d))} a day):`);
+    lines.push('', `${wl} (${range(cur.start, cur.end)}), ${fmt(minFor(cur, d))} steps needed this week:`);
     lines.push(risk.length ? 'Needs a push: ' + risk.map(r => `${r.p.name} (${fmt(r.wk[cur.n - 1].need)} to go)`).join(', ') : 'Everyone is on pace 💪');
   }
   if (S.outR.length) { lines.push('', 'Out of the rankings: ' + S.outR.map(r => `${r.p.name} (week ${r.status.week})`).join(', ')); }
