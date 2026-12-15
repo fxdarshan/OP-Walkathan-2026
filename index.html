@@ -414,7 +414,7 @@ function render() {
   $('sIn').textContent = S.inR.length;
   const wk = S.inR.length === 1 ? 'walker in orbit' : 'walkers in orbit';
   $('sInLab').textContent = S.outR.length ? `${wk}, ${S.outR.length} lost in space` : wk;
-  $('sUpdated').textContent = S.last ? 'Steps logged through ' + nice(S.last, {weekday:'long', day:'numeric', month:'long'}) : ppl.length ? 'No steps logged yet. The first update comes after day one.' : 'Walkers appear here once they sign up.';
+  $('sUpdated').textContent = loadNote ? loadNote : (S.last ? 'Steps logged through ' + nice(S.last, {weekday:'long', day:'numeric', month:'long'}) : ppl.length ? 'No steps logged yet. The first update comes after day one.' : 'Walkers appear here once their first steps are entered.') + (lastCheck ? ' · checked ' + lastCheck : '');
 
   // highlights
   const prev = prevRanks(S);
@@ -637,8 +637,6 @@ async function load(first) {
   const n = new Date(); lastCheck = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
   renderEnter();
   if (first) route(); else render();
-  if (loadNote) $('sUpdated').textContent = loadNote;
-  else $('sUpdated').textContent += ' · checked ' + lastCheck;
 }
 load(true);
 setInterval(() => { if (!document.hidden) load(false); }, 120000);
