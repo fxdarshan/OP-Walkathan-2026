@@ -2,7 +2,7 @@
 
 A live leaderboard for the team's one-month walking challenge, 16 December 2026 to 16 January 2027.
 
-- `index.html` is the whole page: podium, leaderboard, weekly minimum check, copyable standings text and the organizer panel.
+- `index.html` is the whole page, with three tabs: Leaderboard (podium, rankings, copyable standings), Weekly (each walker's week totals and who is out) and Add steps (walkers, daily steps, publishing).
 - `data.json` holds the walkers and their daily steps. The page reads it on every visit.
 
 ## Rules the page applies
@@ -16,9 +16,9 @@ A live leaderboard for the team's one-month walking challenge, 16 December 2026 
 
 ## Updating each day
 
-1. Open the live page with `#organizer` at the end of the address.
-2. Pick the day, type each walker's steps (or paste lines like `Priya 12,450`), and press **Save this day**.
-3. Press **Publish to GitHub** (needs a fine-grained token for this repo with Contents read and write), or press **Copy data.json** and paste it over `data.json` on GitHub, then commit.
+1. Open the live page and go to the **Add steps** tab.
+2. Add walkers once. Each day, pick the day, type each walker's steps (or paste lines like `Priya 12,450`), and press **Save this day**.
+3. Press **Publish**. The first time, follow the one-time token setup shown under it (a fine-grained token for this repo only, with Contents read and write). Or press **Copy data.json instead** and paste it over `data.json` on GitHub, then commit.
 4. The live page updates within a few minutes. Press **Copy standings** to post the day's text in the team chat.
 
 Edits stay in the organizer's browser until they are published.

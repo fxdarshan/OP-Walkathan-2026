@@ -116,8 +116,21 @@ label{font-weight:600;display:block;margin:10px 0 4px}
 
 footer{border-top:2px solid var(--line)}
 footer .links{display:flex;flex-wrap:wrap;gap:18px;font-weight:600}
-body.shot #share,body.shot #org,body.shot footer,body.shot #weeksBand{display:none}
-body:not(.organizer) #org{display:none}
+#tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding-top:0;padding-bottom:0}
+.tabrow{display:flex;gap:4px;overflow-x:auto}
+.tabrow a{flex:none;text-decoration:none;font-weight:700;font-size:17px;padding:14px 16px;min-height:48px;border-bottom:4px solid transparent}
+.tabrow a.on{border-bottom-color:var(--field)}
+body:not(.tab-lead) #podiumBand,body:not(.tab-lead) #boardBand,body:not(.tab-lead) #share{display:none}
+body:not(.tab-weekly) #weeksBand{display:none}
+body:not(.tab-add) #org{display:none}
+body.shot #share,body.shot #tabs,body.shot footer{display:none}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:14px;color:var(--soft)}
+td.met{color:var(--blue);font-weight:700}td.missed{color:var(--out);text-decoration:line-through}td.risk{background:color-mix(in srgb,var(--amber) 22%,transparent);font-weight:700}td.upcoming{color:var(--soft)}
+td .tag{display:block;font-size:12px;font-weight:600;text-decoration:none}
+.steps{padding-left:22px}.steps li{margin:6px 0}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
 </style>
 </head>
@@ -140,6 +153,14 @@ body:not(.organizer) #org{display:none}
   </div>
 </header>
 
+<nav id="tabs" class="band" aria-label="Sections">
+  <div class="wrap tabrow">
+    <a href="#" data-tab="lead">Leaderboard</a>
+    <a href="#weekly" data-tab="weekly">Weekly</a>
+    <a href="#add" data-tab="add">Add steps</a>
+  </div>
+</nav>
+
 <section class="band" id="podiumBand">
   <div class="wrap">
     <h2 id="podiumTitle">Top 3</h2>
@@ -152,14 +173,6 @@ body:not(.organizer) #org{display:none}
     <h2>Leaderboard</h2>
     <p class="small" style="margin-top:-6px">Ranked by total steps. Tap a name to see each day. Walkers whose week total falls short of the minimum drop out of the final rankings.</p>
     <div id="board"></div>
-  </div>
-</section>
-
-<section class="band" id="weeksBand" style="padding-top:0">
-  <div class="wrap">
-    <h2>Weekly minimums</h2>
-    <div id="weeks"></div>
-    <p class="small" id="weekNote"></p>
   </div>
 </section>
 
@@ -178,46 +191,65 @@ body:not(.organizer) #org{display:none}
   </div>
 </section>
 
+<section class="band" id="weeksBand">
+  <div class="wrap">
+    <h2>Weekly check</h2>
+    <p id="weekNote"></p>
+    <div id="weeks"></div>
+    <h3 style="font-size:26px;margin:28px 0 10px">Every walker, week by week</h3>
+    <div class="scroll"><table id="wtable"></table></div>
+    <p class="small">Met: reached the week's total. Out: missed it and is eliminated. At risk: still in, but would need more than 12,500 steps a day for the rest of the week. In progress: the week isn't over yet.</p>
+  </div>
+</section>
+
 <section class="band" id="org">
   <div class="wrap">
-    <h2>Organizer</h2>
+    <h2>Add steps</h2>
+    <p>Anyone can see this tab, but only you can change the live page: publishing needs your GitHub token, which is saved only in your own browser.</p>
     <div id="dirty" class="banner" hidden></div>
     <div class="org-grid">
       <div class="card">
-        <h3>Daily steps</h3>
+        <h3>1. Add walkers</h3>
+        <label for="newNames">Names (one per line, or separated by commas)</label>
+        <textarea id="newNames" placeholder="For example&#10;Priya&#10;Rahul"></textarea>
+        <div class="btns"><button id="addNames" type="button">Add walkers</button></div>
+        <div class="plist" id="plist"></div>
+      </div>
+      <div class="card">
+        <h3>2. Enter daily steps</h3>
         <label for="dayPick">Day</label>
         <select id="dayPick"></select>
         <div id="entryList"></div>
         <div class="btns"><button id="saveDay" type="button">Save this day</button><button id="undo" class="ghost" type="button">Undo last change</button></div>
         <div class="note" id="dayNote" role="status"></div>
-        <label for="bulk">Bulk paste for this day</label>
+        <label for="bulk">Or paste a list for this day</label>
         <textarea id="bulk" placeholder="One per line, for example&#10;Priya 12,450&#10;Rahul: 9800"></textarea>
         <label class="chk"><input type="checkbox" id="bulkAdd"> Add names I haven't listed yet</label>
         <div class="btns"><button id="applyBulk" class="ghost" type="button">Apply pasted steps</button></div>
         <div class="note" id="bulkNote" role="status"></div>
       </div>
-      <div class="card">
-        <h3>Walkers</h3>
-        <label for="newNames">Add walkers (one per line, or separated by commas)</label>
-        <textarea id="newNames"></textarea>
-        <div class="btns"><button id="addNames" type="button">Add walkers</button></div>
-        <div class="plist" id="plist"></div>
-      </div>
       <div class="card" style="grid-column:1 / -1">
-        <h3>Publish to the live page</h3>
-        <p>Your edits are kept in this browser until you publish them. Publishing saves <b>data.json</b> to the GitHub repo, and the live page shows it within a few minutes.</p>
+        <h3>3. Publish to the live page</h3>
+        <p>What you add above is kept in this browser until you publish. Publishing updates the live page for everyone within a few minutes.</p>
         <div class="btns">
-          <button id="pushGh" type="button">Publish to GitHub</button>
-          <button id="copyJson" class="ghost" type="button">Copy data.json</button>
+          <button id="pushGh" type="button">Publish</button>
+          <button id="copyJson" class="ghost" type="button">Copy data.json instead</button>
           <a id="ghEdit" class="small" href="#" target="_blank" rel="noopener" style="align-self:center">Open data.json on GitHub</a>
         </div>
         <div class="note" id="pushNote" role="status"></div>
-        <details style="margin-top:10px">
-          <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">GitHub access token for one-tap publishing</summary>
-          <p class="small">Use a fine-grained token limited to this one repository, with Contents set to read and write. It is kept only in this browser.</p>
+        <details id="tokBox" style="margin-top:10px">
+          <summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">One-time setup: your GitHub token</summary>
+          <ol class="steps">
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new token page</a>, signed in as yourself.</li>
+            <li>Token name: <b>OFC leaderboard</b>. Expiration: pick a date after 16 January 2027.</li>
+            <li>Repository access: choose <b>Only select repositories</b>, then pick <b>OP-Walkathan-2026</b>.</li>
+            <li>Under Permissions, find <b>Contents</b> and set it to <b>Read and write</b>.</li>
+            <li>Press <b>Generate token</b>, copy it, paste it below and press <b>Remember on this device</b>.</li>
+          </ol>
+          <p class="small">The token stays only in this browser. Don't share it. If you use another phone or computer, paste it there once too.</p>
           <label for="tok">Token</label>
           <input id="tok" type="password" autocomplete="off" spellcheck="false">
-          <div class="btns"><button id="saveTok" class="ghost" type="button">Remember on this device</button><button id="forgetTok" class="ghost" type="button">Forget token</button></div>
+          <div class="btns"><button id="saveTok" type="button">Remember on this device</button><button id="forgetTok" class="ghost" type="button">Forget token</button></div>
         </details>
       </div>
     </div>
@@ -227,7 +259,6 @@ body:not(.organizer) #org{display:none}
 <footer class="band">
   <div class="wrap">
     <p><b>Rules.</b> Walk as much as you can from 16 December 2026 to 16 January 2027. A total of 70,000 steps in every week is mandatory to stay in, and 40,000 for the final 4 days. There is no daily minimum. Every step counts toward your monthly total, and fitness tracker screenshots are the proof. The three highest totals among walkers who met every weekly minimum win: 1st Winner, 2nd Runner-up, 3rd Second Runner-up.</p>
-    <div class="links"><a href="#" id="toBoard">Leaderboard</a><a href="#board" id="toShot">Screenshot view</a><a href="#organizer">Organizer</a></div>
   </div>
 </footer>
 
@@ -361,7 +392,7 @@ function render() {
   const top = S.inR.filter(r => r.total > 0).slice(0, 3);
   const titles = ['Winner', 'Runner-up', 'Second runner-up'];
   if (!(data.participants || []).length) {
-    $('podiumWrap').innerHTML = `<div class="empty"><h3>No walkers yet</h3><p>${document.body.classList.contains('organizer') ? 'Add your walkers in the organizer panel below, then publish.' : 'Names appear here once the organizer adds the walkers who reacted to sign up.'}</p></div>`;
+    $('podiumWrap').innerHTML = `<div class="empty"><h3>No walkers yet</h3><p>${document.body.classList.contains('tab-add') ? 'Add your walkers below, then publish.' : 'Names appear here once walkers are added in the Add steps tab.'}</p></div>`;
   } else {
     const slot = (i) => { const r = top[i]; const cls = 'pod p' + (i + 1) + (r ? '' : ' open');
       return `<div class="${cls}"><div class="who">${r ? esc(r.p.name) : 'Open spot'}</div><div class="st">${r ? fmt(r.total) : '–'}</div><div class="block"><div class="pl">${i + 1}</div><div class="tt">${titles[i]}</div></div></div>`; };
@@ -410,7 +441,16 @@ function render() {
   $('weekNote').textContent = 'Only the week\u2019s total counts: ' + fmt(avgOf(data) * 7) + ' steps for a full week and ' + fmt(minFor(S.weeks[S.weeks.length - 1], data)) + ' for the final ' + S.weeks[S.weeks.length - 1].len + ' days. There is no daily minimum, so rest days are fine. A week is checked one day after it ends, so late screenshots can still be logged. At risk is only a heads-up that a walker would need more than ' + fmt(riskOf(data)) + ' steps a day for the rest of the week to make the total.';
 
   $('preview').textContent = standingsText(S);
-  if (document.body.classList.contains('organizer')) renderOrg(S);
+  renderWeekly(S);
+  if (document.body.classList.contains('tab-add')) renderOrg(S);
+}
+
+function renderWeekly(S) {
+  const W = S.weeks, rows = [...S.inR, ...S.outR];
+  const head = `<thead><tr><th>Walker</th>${W.map(w => `<th>${w.len === 7 ? 'Week ' + w.n : 'Final 4 days'}<br>${range(w.start, w.end)}</th>`).join('')}<th>Status</th></tr></thead>`;
+  const tag = {met: 'Met', missed: 'Out', risk: 'At risk', open: 'In progress', upcoming: 'Not started', done: ''};
+  const body = rows.map(r => `<tr><td><b>${esc(r.p.name)}</b></td>${r.wk.map(w => r.status.week && w.n > r.status.week ? `<td class="upcoming">${w.sum ? fmt(w.sum) : '–'}<span class="tag">Eliminated</span></td>` : `<td class="${w.state}">${w.state === 'upcoming' ? '–' : fmt(w.sum)}<span class="tag">${tag[w.state] || ''}${w.state === 'risk' || w.state === 'open' ? ' · ' + fmt(w.need) + ' to go' : ''}</span></td>`).join('')}<td><span class="pill s-${r.status.k}">${esc(r.status.label)}</span></td></tr>`).join('');
+  $('wtable').innerHTML = rows.length ? head + '<tbody>' + body + '</tbody>' : '<tbody><tr><td>No walkers yet. Add them in the Add steps tab.</td></tr></tbody>';
 }
 
 function standingsText(S) {
@@ -444,7 +484,7 @@ let builtFor = '';
 
 function renderOrg(S) {
   const b = $('dirty');
-  if (dirty()) { b.hidden = false; b.className = 'banner'; b.textContent = 'You have changes in this browser that are not on the live page yet. Publish them when you are done.'; }
+  if (dirty()) { b.hidden = false; b.className = 'banner'; b.textContent = 'You have changes that are not on the live page yet. Press Publish at the bottom of this tab when you are done.'; }
   else { b.hidden = false; b.className = 'banner ok'; b.textContent = 'The live page shows everything you have entered.'; }
   const key = $('dayPick').value + '|' + data.participants.map(p => p.id + ':' + p.name).join(',');
   if (key !== builtFor && !document.activeElement?.closest?.('#entryList, #plist')) buildEntry(), buildPlist(), builtFor = key;
@@ -523,7 +563,7 @@ function bindOrg() {
   });
   $('ghEdit').href = `https://github.com/${REPO}/edit/${BRANCH}/${FILE}`;
   $('tok').value = lsGet(TOK_KEY) || '';
-  $('saveTok').onclick = () => { lsSet(TOK_KEY, $('tok').value.trim() || null); $('pushNote').textContent = $('tok').value.trim() ? 'Token saved on this device.' : 'No token entered.'; };
+  $('saveTok').onclick = () => { lsSet(TOK_KEY, $('tok').value.trim() || null); $('pushNote').textContent = $('tok').value.trim() ? 'Token saved on this device. You can publish now.' : 'No token entered.'; if ($('tok').value.trim()) $('tokBox').open = false; };
   $('forgetTok').onclick = () => { lsSet(TOK_KEY, null); $('tok').value = ''; $('pushNote').textContent = 'Token removed from this device.'; };
   $('copyJson').onclick = () => copy(JSON.stringify(stamp(structuredClone(data)), null, 2) + '\n', $('pushNote'), 'Copied. On GitHub, open data.json, replace everything with what you copied, and commit.');
   $('pushGh').onclick = pushGitHub;
@@ -539,7 +579,7 @@ function stamp(d) { d.updated = new Date().toISOString(); return d; }
 function b64(s) { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
 async function pushGitHub() {
   const note = $('pushNote'), tok = ($('tok').value || lsGet(TOK_KEY) || '').trim();
-  if (!tok) { note.textContent = 'Add a GitHub token below first, or use Copy data.json and paste it on GitHub.'; return; }
+  if (!tok) { note.textContent = 'First do the one-time token setup just below, then press Publish again.'; $('tokBox').open = true; return; }
   note.textContent = 'Publishing…';
   const api = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
   const h = {Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json'};
@@ -568,16 +608,19 @@ async function copy(text, note, ok) {
 /* ---------- views ---------- */
 function route() {
   const h = location.hash.slice(1);
-  document.body.classList.toggle('organizer', h === 'organizer');
+  const tab = h === 'weekly' ? 'weekly' : (h === 'add' || h === 'organizer') ? 'add' : 'lead';
+  for (const t of ['lead', 'weekly', 'add']) document.body.classList.toggle('tab-' + t, t === tab);
   document.body.classList.toggle('shot', h === 'board');
-  if (h === 'organizer' && data && !$('dayPick').options.length) { loadDraft(); buildDays(); bindOrg(); }
+  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  if (tab === 'add' && data && !$('dayPick').options.length) { loadDraft(); buildDays(); bindOrg(); if (!lsGet(TOK_KEY)) $('tokBox').open = true; }
   builtFor = '';
   render();
 }
 $('copyText').onclick = () => copy($('preview').textContent, $('copyNote'), 'Copied. Paste it into the team chat.');
 $('shotBtn').onclick = () => { location.hash = 'board'; scrollTo(0, 0); };
-$('toBoard').onclick = e => { e.preventDefault(); window.history.replaceState(null, '', location.pathname + location.search); route(); scrollTo(0, 0); };
+document.querySelector('#tabs a[data-tab="lead"]').onclick = e => { e.preventDefault(); window.history.pushState(null, '', location.pathname + location.search); route(); };
 addEventListener('hashchange', route);
+addEventListener('popstate', route);
 
 async function load() {
   let d;
