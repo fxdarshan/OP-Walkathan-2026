@@ -38,8 +38,8 @@ a{color:inherit}
 #hero .kicker{display:inline-block;background:var(--sun);color:#141634;font-weight:800;font-size:15px;padding:4px 14px;border-radius:999px;margin-bottom:12px}
 #hero .dates{font-size:18px;font-weight:700;margin-top:10px;opacity:.95}
 #orbit{width:100%;height:auto;display:block}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.stat .num{font-size:clamp(36px,5.5vw,58px);color:var(--sun)}
+.stats{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:22px}
+.stat .num{font-size:clamp(36px,5vw,54px);color:var(--sun)}
 .stat .lab{font-weight:700;font-size:15px}
 #hero .updated{margin-top:14px;font-weight:700;font-size:15px;opacity:.9}
 @media(max-width:760px){#hero .grid{grid-template-columns:minmax(0,1fr)}#orbit{order:-1}}
@@ -567,7 +567,7 @@ function renderOrg(S) {
   if (dirty()) { b.hidden = false; b.className = 'banner'; b.textContent = 'You have changes that are not on the live page yet. Press Publish at the bottom of this tab when you are done.'; }
   else { b.hidden = false; b.className = 'banner ok'; b.textContent = 'The live page shows everything you have entered.'; }
   const key = $('dayPick').value + '|' + data.participants.map(p => p.id + ':' + p.name).join(',');
-  if (key !== builtFor && !document.activeElement?.closest?.('#entryList, #plist')) buildEntry(), buildPlist(), builtFor = key;
+  if (key !== builtFor && !document.activeElement?.matches?.('#entryList input, #plist input')) buildEntry(), buildPlist(), builtFor = key;
 }
 function buildDays() {
   const total = diff(data.start, data.end) + 1, sel = $('dayPick');
