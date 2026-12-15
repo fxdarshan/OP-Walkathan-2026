@@ -128,7 +128,7 @@ body:not(.organizer) #org{display:none}
     <div>
       <div class="kicker">One month. One challenge. Three winners.</div>
       <h1>Orbital Fitness Challenge</h1>
-      <div class="dates">16 December 2026 to 16 January 2027 · 10,000 steps a week to stay in</div>
+      <div class="dates">16 December 2026 to 16 January 2027 · average 10,000 steps a day, every week, to stay in</div>
       <div class="stats">
         <div class="stat"><div class="num" id="sDays">–</div><div class="lab" id="sDaysLab">days to go</div></div>
         <div class="stat"><div class="num" id="sTeam">0</div><div class="lab">team steps</div></div>
@@ -202,14 +202,6 @@ body:not(.organizer) #org{display:none}
         <textarea id="newNames"></textarea>
         <div class="btns"><button id="addNames" type="button">Add walkers</button></div>
         <div class="plist" id="plist"></div>
-        <h3 style="margin-top:22px">Final stretch rule</h3>
-        <p class="small">The last stretch, 13 to 16 January, is only 4 days.</p>
-        <select id="finalRule" aria-label="Final stretch rule">
-          <option value="pending">Not decided yet (no one is dropped for it)</option>
-          <option value="full">Full 10,000 steps in the 4 days</option>
-          <option value="prorated">Pro-rated: 5,715 steps in the 4 days</option>
-          <option value="none">No minimum for the last 4 days</option>
-        </select>
       </div>
       <div class="card" style="grid-column:1 / -1">
         <h3>Publish to the live page</h3>
@@ -234,7 +226,7 @@ body:not(.organizer) #org{display:none}
 
 <footer class="band">
   <div class="wrap">
-    <p><b>Rules.</b> Walk as much as you can from 16 December 2026 to 16 January 2027. 10,000 steps per week is mandatory to stay in. Every step counts toward your monthly total, and fitness tracker screenshots are the proof. The three highest totals among walkers who met every weekly minimum win: 1st Winner, 2nd Runner-up, 3rd Second Runner-up.</p>
+    <p><b>Rules.</b> Walk as much as you can from 16 December 2026 to 16 January 2027. An average of 10,000 steps a day in every week (70,000 a week, 40,000 for the final 4 days) is mandatory to stay in. Every step counts toward your monthly total, and fitness tracker screenshots are the proof. The three highest totals among walkers who met every weekly minimum win: 1st Winner, 2nd Runner-up, 3rd Second Runner-up.</p>
     <div class="links"><a href="#" id="toBoard">Leaderboard</a><a href="#board" id="toShot">Screenshot view</a><a href="#organizer">Organizer</a></div>
   </div>
 </footer>
@@ -243,7 +235,6 @@ body:not(.organizer) #org{display:none}
 {
 const REPO = 'fxdarshan/OP-Walkathan-2026', BRANCH = 'main', FILE = 'data.json';
 const DRAFT_KEY = 'ofc-draft-v1', TOK_KEY = 'ofc-gh-token';
-const RISK_PER_DAY = 2500;
 const fmt = n => Math.round(n || 0).toLocaleString('en-IN');
 const short = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(Math.round(n || 0));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -269,13 +260,9 @@ function weeksOf(cfg) {
   }
   return out;
 }
-function minFor(w, cfg) {
-  if (w.len === 7) return cfg.weeklyMin;
-  const r = cfg.finalStretchRule;
-  if (r === 'full') return cfg.weeklyMin;
-  if (r === 'prorated') return Math.ceil(cfg.weeklyMin * w.len / 7);
-  return null;
-}
+const avgOf = cfg => Number(cfg.dailyAverage) || 10000;
+const riskOf = cfg => Math.round(avgOf(cfg) * 1.25);
+function minFor(w, cfg) { return avgOf(cfg) * w.len; }
 function evalP(p, cfg, weeks, t) {
   const st = p.steps || {};
   let total = 0;
@@ -292,7 +279,7 @@ function evalP(p, cfg, weeks, t) {
     else {
       need = min - sum;
       const left = Math.max(1, diff(t, w.end) + 1);
-      state = need / left > RISK_PER_DAY ? 'risk' : 'open';
+      state = need / left > riskOf(cfg) ? 'risk' : 'open';
     }
     return {...w, sum, min, state, need: min == null ? 0 : Math.max(0, min - sum)};
   });
@@ -301,7 +288,7 @@ function evalP(p, cfg, weeks, t) {
   if (miss) status = {k:'out', label:'Out · week ' + miss.n, week: miss.n};
   else if (wk.some(w => w.state === 'risk')) status = {k:'risk', label:'At risk'};
   else if (t < cfg.start) status = {k:'ready', label:'Ready'};
-  else if (t > addDays(cfg.end, 1)) status = {k:'finished', label: cfg.finalStretchRule === 'pending' ? 'Finished' : 'Qualified'};
+  else if (t > addDays(cfg.end, 1)) status = {k:'finished', label: 'Qualified'};
   else status = {k:'track', label:'On track'};
   return {p, total, wk, status};
 }
@@ -414,13 +401,13 @@ function render() {
   $('weeks').innerHTML = S.weeks.map(w => {
     const min = minFor(w, data);
     const now = T >= w.start && T <= w.end;
-    const need = w.len === 7 ? fmt(min) + ' steps' : (min == null ? (data.finalStretchRule === 'none' ? 'No minimum' : 'Rule to be decided') : fmt(min) + ' steps');
+    const need = fmt(min) + ' steps (' + fmt(avgOf(data)) + ' a day)';
     const missed = S.all.filter(r => r.wk[w.n - 1].state === 'missed').length;
     const met = S.all.filter(r => r.wk[w.n - 1].state === 'met').length;
     const tally = T < w.start ? 'Not started' : min == null ? 'Counts toward totals' : `${met} met${missed ? ', ' + missed + ' missed' : ''}`;
     return `<div class="wcard${now ? ' now' : ''}"><div class="num">${w.len === 7 ? 'Week ' + w.n : 'Final ' + w.len + ' days'}</div><div>${range(w.start, w.end)}</div><div class="need">${need}</div><div class="small">${tally}</div></div>`;
   }).join('');
-  $('weekNote').textContent = 'A week closes for counting one day after it ends, so late screenshots can still be logged. At risk means a walker needs more than ' + fmt(RISK_PER_DAY) + ' steps a day to reach the minimum in time.';
+  $('weekNote').textContent = 'Each week needs an average of ' + fmt(avgOf(data)) + ' steps a day: ' + fmt(avgOf(data) * 7) + ' for a full week and ' + fmt(minFor(S.weeks[S.weeks.length - 1], data)) + ' for the final ' + S.weeks[S.weeks.length - 1].len + ' days. A week closes for counting one day after it ends, so late screenshots can still be logged. At risk means a walker needs more than ' + fmt(riskOf(data)) + ' steps a day to reach the minimum in time.';
 
   $('preview').textContent = standingsText(S);
   if (document.body.classList.contains('organizer')) renderOrg(S);
@@ -435,10 +422,10 @@ function standingsText(S) {
   lines.push('');
   S.inR.forEach((r, i) => lines.push(`${i < 3 && r.total > 0 && r.rank <= 3 ? medals[r.rank - 1] : r.rank + '.'} ${r.p.name} — ${fmt(r.total)}`));
   const cur = S.weeks.find(w => T >= w.start && T <= addDays(w.end, 1) && minFor(w, d) != null) || null;
-  if (cur) {
-    const risk = S.all.filter(r => r.wk[cur.n - 1].state === 'risk');
+  if (cur && S.inR.length) {
+    const risk = S.inR.filter(r => r.wk[cur.n - 1].state === 'risk');
     const wl = cur.len === 7 ? 'Week ' + cur.n : 'Final stretch';
-    lines.push('', `${wl} (${range(cur.start, cur.end)}), ${fmt(minFor(cur, d))} minimum:`);
+    lines.push('', `${wl} (${range(cur.start, cur.end)}), ${fmt(minFor(cur, d))} minimum (${fmt(avgOf(d))} a day):`);
     lines.push(risk.length ? 'Needs a push: ' + risk.map(r => `${r.p.name} (${fmt(r.wk[cur.n - 1].need)} to go)`).join(', ') : 'Everyone is on pace 💪');
   }
   if (S.outR.length) { lines.push('', 'Out of the rankings: ' + S.outR.map(r => `${r.p.name} (week ${r.status.week})`).join(', ')); }
@@ -459,7 +446,6 @@ function renderOrg(S) {
   const b = $('dirty');
   if (dirty()) { b.hidden = false; b.className = 'banner'; b.textContent = 'You have changes in this browser that are not on the live page yet. Publish them when you are done.'; }
   else { b.hidden = false; b.className = 'banner ok'; b.textContent = 'The live page shows everything you have entered.'; }
-  $('finalRule').value = data.finalStretchRule || 'pending';
   const key = $('dayPick').value + '|' + data.participants.map(p => p.id + ':' + p.name).join(',');
   if (key !== builtFor && !document.activeElement?.closest?.('#entryList, #plist')) buildEntry(), buildPlist(), builtFor = key;
 }
@@ -535,7 +521,6 @@ function bindOrg() {
     if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Tap again to remove'; return; }
     change(() => { data.participants = data.participants.filter(x => x.id !== id); }); builtFor = '';
   });
-  $('finalRule').onchange = e => change(() => { data.finalStretchRule = e.target.value; });
   $('ghEdit').href = `https://github.com/${REPO}/edit/${BRANCH}/${FILE}`;
   $('tok').value = lsGet(TOK_KEY) || '';
   $('saveTok').onclick = () => { lsSet(TOK_KEY, $('tok').value.trim() || null); $('pushNote').textContent = $('tok').value.trim() ? 'Token saved on this device.' : 'No token entered.'; };

@@ -2,8 +2,7 @@
   "title": "OFC – Orbital Fitness Challenge",
   "start": "2026-12-16",
   "end": "2027-01-16",
-  "weeklyMin": 10000,
-  "finalStretchRule": "pending",
+  "dailyAverage": 10000,
   "updated": "",
   "participants": []
 }
