@@ -179,6 +179,7 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 .runner .lg,.runner .arm,.runner .body,.runner .hd,.runner .belly{transform-box:view-box}
 
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:10px}
+.runner.idle .lg.a{transform:rotate(-24deg)}.runner.idle .lg.b{transform:rotate(26deg)}.runner.idle .arm.a{transform:rotate(38deg)}.runner.idle .arm.b{transform:rotate(-40deg)}
 .gallery figure{margin:0;text-align:center;background:var(--panel);border-radius:14px;padding:8px 4px 6px}
 .gallery svg{width:50px;height:81px;display:block;margin:0 auto}
 .gallery figcaption{font:600 13px Fredoka,sans-serif}
@@ -482,7 +483,7 @@ function runnerSVG(av, mood = 'fresh', cls = '') {
   const lw = w > 22 ? 5 : w < 15 ? 3.4 : 4;
   const leg = c => `<g class="lg ${c}" style="transform-origin:32px ${hip}px">${limb(`M32 ${hip} L32 ${hip + a.L}`, sk, lw)}<ellipse cx="34.5" cy="${hip + a.L + 2}" rx="${5 + lw / 4}" ry="3" fill="${INK}"/></g>`;
   const armL = Math.max(9, Math.min(15, a.th * .7));
-  const arm = c => `<g class="arm ${c}" style="transform-origin:32px ${sh}px">${limb(`M32 ${sh} L32 ${sh + armL}`, sk, lw)}</g>`;
+  const arm = c => `<g class="arm ${c}" style="transform-origin:32px ${sh}px">${limb(`M32 ${sh} L32 ${sh + armL}`, sk, lw)}<circle cx="32" cy="${sh + armL + 1}" r="${lw / 2 + 1.6}" fill="${sk}" stroke="${INK}" stroke-width="1.5"/></g>`;
   const x0 = 32 - w / 2;
   let torso = `<rect x="${x0}" y="${top}" width="${w}" height="${a.th}" rx="${Math.min(w, a.th) / 2.6}" fill="${shirt}" stroke="${INK}" stroke-width="2"/>`;
   if (a.belly) torso += `<g class="belly" style="transform-origin:32px ${top + a.th}px"><ellipse cx="${32 + w * .12}" cy="${top + a.th * .62}" rx="${w * .5}" ry="${a.th * .46}" fill="${shirt}" stroke="${INK}" stroke-width="2"/><path d="M${32 + w * .1} ${top + a.th * .66} q1.6 1 0 2" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/></g>`;
