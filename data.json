@@ -1,9 +1,50 @@
 {
-  "title": "OFC – Orbital Fitness Challenge",
+  "title": "OFC \u2013 Orbital Fitness Challenge",
   "start": "2026-12-16",
   "end": "2027-01-16",
   "dailyAverage": 10000,
-  "sheetCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTcREUzwsF8Q4mzV_FywVKGnWNvujIm62M9fwdULsQusH2AofkPoUVW-JzmFEZEwEH1Irw4hJ9NCdtf/pub?gid=0&single=true&output=csv",
+  "sheetCsv": "",
   "formUrl": "",
-  "participants": []
+  "participants": [
+    {
+      "id": "p0",
+      "name": "Test Comet",
+      "avatar": "Comet",
+      "steps": {
+        "2026-12-16": 12000
+      }
+    },
+    {
+      "id": "p1",
+      "name": "Test Bolt",
+      "avatar": "Bolt",
+      "steps": {
+        "2026-12-16": 10500
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Test Nova",
+      "avatar": "Nova",
+      "steps": {
+        "2026-12-16": 9000
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Test Orbit",
+      "avatar": "Orbit",
+      "steps": {
+        "2026-12-16": 7500
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Test Turbo",
+      "avatar": "Turbo",
+      "steps": {
+        "2026-12-16": 6000
+      }
+    }
+  ]
 }
