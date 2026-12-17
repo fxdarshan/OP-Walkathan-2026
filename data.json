@@ -5,5 +5,11 @@
   "dailyAverage": 10000,
   "sheetCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTcREUzwsF8Q4mzV_FywVKGnWNvujIm62M9fwdULsQusH2AofkPoUVW-JzmFEZEwEH1Irw4hJ9NCdtf/pub?gid=0&single=true&output=csv",
   "formUrl": "",
-  "participants": []
+  "participants": [],
+  "cheers": {
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSeHPkWaeDWd8OgptLa7BFPVshrztmWsbtGtFjqkSr1uVkg35Q/formResponse",
+    "walker": "entry.2125501231",
+    "reaction": "entry.1276566356",
+    "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE6ETfUdPD5iiE1_cqST3qnQK9lk4z50QAc6tI9mRdo4AaSC52yDU1nPGUejs6WSun8vrPYZE4Ce1p/pub?gid=1260618922&single=true&output=csv"
+  }
 }
