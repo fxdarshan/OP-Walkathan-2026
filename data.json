@@ -105,5 +105,11 @@
         "2026-12-17": 2500
       }
     }
-  ]
+  ],
+  "cheers": {
+    "form": "https://example.invalid/formResponse",
+    "walker": "entry.1",
+    "reaction": "entry.2",
+    "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE6ETfUdPD5iiE1_cqST3qnQK9lk4z50QAc6tI9mRdo4AaSC52yDU1nPGUejs6WSun8vrPYZE4Ce1p/pub?gid=1260618922&single=true&output=csv"
+  }
 }

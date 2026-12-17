@@ -85,7 +85,8 @@ a{color:inherit}
 
 /* board */
 #board{display:grid;gap:12px}
-.row{border:2px solid var(--line);border-radius:22px;background:var(--bg)}
+.rowbox{border:2px solid var(--line);border-radius:22px;background:var(--bg)}
+.row{border-radius:20px}
 .row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 46px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 14px}
 .row summary::-webkit-details-marker{display:none}
 .rk{font-family:Fredoka,sans-serif;font-weight:700;font-size:30px;text-align:center;line-height:1}
@@ -102,13 +103,25 @@ a{color:inherit}
 .track b.risk{background:var(--sun)}.track b.met{background:#1a9c55}
 .track svg{position:absolute;top:50%;transform:translate(-50%,-50%)}
 .goal{font-family:Fredoka,sans-serif;font-weight:700;font-size:14px;background:var(--coral);color:#141634;border-radius:999px;padding:2px 10px}
-.row.isout{opacity:.65}
-.row.isout .nm{text-decoration:line-through;text-decoration-thickness:2px}
+.rowbox.isout{opacity:.65}
+.rowbox.isout .nm{text-decoration:line-through;text-decoration-thickness:2px}
 .days{padding:4px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 .day{background:var(--panel);border-radius:12px;padding:6px 8px;font-size:13px}
 .day b{display:block;font-size:15px}
 .day.future{opacity:.45}
 .sep{margin:22px 0 8px;font-weight:800;color:var(--soft)}
+.cheers{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px 76px}
+.ch{position:relative;min-height:36px;padding:0 10px;display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-size:18px;line-height:1}
+.ch b{font-family:Fredoka,sans-serif;font-size:14px;min-width:0}
+.ch:hover{box-shadow:inset 0 0 0 2px var(--space)}
+.ch:active{transform:scale(.94);box-shadow:inset 0 0 0 2px var(--space)}
+.ch.on{background:color-mix(in srgb,var(--sun) 45%,var(--bg));box-shadow:inset 0 0 0 2px var(--sun)}
+.ch .fly{position:absolute;left:50%;top:0;pointer-events:none;font-size:22px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:560px){.cheers{padding-left:14px}}
+@media (prefers-reduced-motion:no-preference){.ch.pop{animation:chpop .35s ease}.ch .fly{animation:chfly .9s ease-out forwards}}
+@keyframes chpop{40%{transform:scale(1.18)}}
+@keyframes chfly{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-46px) scale(1.4);opacity:0}}
 
 /* weekly */
 #weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
@@ -185,7 +198,7 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:10px}
 .runner.idle .lg.a{transform:rotate(-24deg)}.runner.idle .lg.b{transform:rotate(26deg)}.runner.idle .arm.a{transform:rotate(38deg)}.runner.idle .arm.b{transform:rotate(-40deg)}
 .gallery figure{margin:0;text-align:center;background:var(--panel);border-radius:14px;padding:8px 4px 6px}
-.gallery svg{width:50px;height:81px;display:block;margin:0 auto}
+.gallery svg{width:58px;height:94px;display:block;margin:0 auto}
 .gallery figcaption{font:600 13px Fredoka,sans-serif}
 .av.face{overflow:hidden}.av.face svg{width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:no-preference){
@@ -256,7 +269,8 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
     <h2 id="podiumTitle">Top 3</h2>
     <div class="podwrap"><div id="podiumWrap"></div><canvas id="confetti" aria-hidden="true"></canvas></div>
     <h2 style="margin-top:40px">Leaderboard</h2>
-    <p class="small" style="margin-top:-4px">Ranked by total steps. The page refreshes on its own. The bar shows this week's fuel toward the weekly target. Tap a name to see each day.</p>
+    <p class="small" style="margin-top:-4px">Ranked by total steps. The page refreshes on its own. The bar shows this week's fuel toward the weekly target. Tap a name to see each day. Tap an emoji to cheer for anyone: one of each per walker a day, and everyone sees the cheers within a few minutes.</p>
+    <p class="small" id="cheerSay" aria-live="polite" style="min-height:1.5em;margin:0 0 4px"></p>
     <div id="board"></div>
   </div>
 </section>
@@ -720,14 +734,14 @@ function render() {
     const mv = !out && pr && pr !== r.rank ? `<span class="mv ${pr > r.rank ? 'up' : 'down'}" title="${pr > r.rank ? 'Up ' + (pr - r.rank) : 'Down ' + (r.rank - pr)} since the day before">${pr > r.rank ? '▲' + (pr - r.rank) : '▼' + (r.rank - pr)}</span>` : '';
     const st = r.p.steps || {};
     const grid = days.map(d => `<div class="day${d > T ? ' future' : ''}"><span>${nice(d, {weekday:'short', day:'numeric', month:'short'})}</span><b>${st[d] != null && st[d] !== '' ? fmt(st[d]) : '–'}</b></div>`).join('');
-    return `<details class="row${out ? ' isout' : ''}"><summary>
+    return `<div class="rowbox${out ? ' isout' : ''}"><details class="row"><summary>
       <div class="rk">${out ? '–' : r.rank}${mv}</div>
       ${avatar(r.p)}
       <div class="nm">${esc(r.p.name)}</div>
       <div class="tot">${fmt(r.total)}<small>steps</small></div>
       <div class="meta" style="grid-column:3 / 5">${badge(r.status)}</div>
       ${fuel}
-      </summary><div class="days">${grid}</div></details>`;
+      </summary><div class="days">${grid}</div></details>${cheersBar(r.p)}</div>`;
   };
   let html = S.inR.map(r => row(r, false)).join('');
   if (S.outR.length) html += `<div class="sep">Lost in space: missed a weekly target, so out of the rankings</div>` + S.outR.map(r => row(r, true)).join('');
@@ -778,6 +792,60 @@ function standingsText(S) {
   return lines.join('\n');
 }
 
+// cheers: emoji reactions anyone can tap; counts kept in a Google Form's sheet
+const CHEER_EMOJI = [['👏', 'Clap'], ['💪', 'Strong'], ['🔥', 'On fire'], ['🚀', 'Rocket'], ['❤️', 'Love']];
+const CH_KEY = 'ofc-cheers-v1';
+let cheerCounts = {}, cheerOn = false;
+const chKey = (name, e) => String(name).trim().toLowerCase() + '|' + e;
+function chMine() {
+  let m; try { m = JSON.parse(lsGet(CH_KEY) || '{}'); } catch { m = {}; }
+  if (m.day !== today()) m = {day: today(), taps: {}, pend: (m.pend || [])};
+  m.taps = m.taps || {}; m.pend = (m.pend || []).filter(p => Date.now() - p.t < 20 * 60e3);
+  return m;
+}
+function chShown(name, e, m) {
+  const k = chKey(name, e), csv = cheerCounts[k] || 0;
+  const mine = m.pend.filter(p => p.k === k);
+  return mine.length ? Math.max(csv, mine[0].base + mine.length) : csv;
+}
+function cheersBar(p) {
+  if (!cheerOn) return '';
+  const m = chMine();
+  return `<div class="cheers" role="group" aria-label="Cheer for ${esc(p.name)}">${CHEER_EMOJI.map(([e, lab]) => {
+    const n = chShown(p.name, e, m), done = !!m.taps[chKey(p.name, e)];
+    return `<button type="button" class="ch${done ? ' on' : ''}" data-w="${esc(p.name)}" data-e="${e}" aria-pressed="${done}" title="${done ? 'You sent this cheer today. Come back tomorrow for more.' : esc(lab) + ' for ' + esc(p.name)}"><span aria-hidden="true">${e}</span><b>${n || ''}</b><span class="vh">${esc(lab)}, ${n} so far</span></button>`;
+  }).join('')}</div>`;
+}
+async function loadCheers(cfg) {
+  const c = cfg.cheers || {};
+  cheerOn = !!(c.form && c.walker && c.reaction && c.csv);
+  if (!cheerOn) return;
+  try {
+    const r = await fetch(c.csv + (c.csv.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    const rows = parseCSV(await r.text()), next = {}, ok = new Set(CHEER_EMOJI.map(x => x[0]));
+    for (const row of rows.slice(1)) {
+      const [w, e, n] = row; if (!w || !ok.has(String(e).trim())) continue;
+      const k = chKey(w, String(e).trim()); next[k] = (next[k] || 0) + (Number(n) || 0);
+    }
+    cheerCounts = next;
+    const m = chMine(); m.pend = m.pend.filter(p => (cheerCounts[p.k] || 0) < p.base + m.pend.filter(q => q.k === p.k).length); lsSet(CH_KEY, JSON.stringify(m));
+  } catch (e) { /* keep the last counts */ }
+}
+function sendCheer(btn) {
+  const c = (data && data.cheers) || {}, name = btn.dataset.w, e = btn.dataset.e, k = chKey(name, e), m = chMine();
+  if (m.taps[k]) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); return; }
+  m.taps[k] = 1; m.pend.push({k, base: m.pend.some(p => p.k === k) ? m.pend.find(p => p.k === k).base : (cheerCounts[k] || 0), t: Date.now()});
+  lsSet(CH_KEY, JSON.stringify(m));
+  const body = new URLSearchParams(); body.set(c.walker, name); body.set(c.reaction, e);
+  fetch(c.form, {method: 'POST', mode: 'no-cors', body}).catch(() => {});
+  const n = chShown(name, e, m);
+  btn.classList.add('on', 'pop'); btn.setAttribute('aria-pressed', 'true'); btn.title = 'You sent this cheer today. Come back tomorrow for more.';
+  btn.querySelector('b').textContent = n; btn.querySelector('.vh').textContent = btn.querySelector('.vh').textContent.replace(/\d+ so far/, n + ' so far');
+  const fly = document.createElement('span'); fly.className = 'fly'; fly.textContent = e; fly.setAttribute('aria-hidden', 'true'); btn.append(fly); setTimeout(() => fly.remove(), 900);
+  const say = $('cheerSay'); if (say) say.textContent = 'Cheer sent to ' + name + '!';
+}
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('button.ch'); if (b) sendCheer(b); });
 
 /* ---------- step sheet (Google Form answers, published as CSV) ---------- */
 function parseCSV(text) {
@@ -929,6 +997,7 @@ async function load(first) {
     }
   } else loadNote = 'Waiting for the step form to be connected.';
   assignAvatars(cfg.participants);
+  await loadCheers(cfg);
   data = cfg;
   const n = new Date(); lastCheck = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
   renderEnter();
