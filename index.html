@@ -160,18 +160,22 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @media(prefers-reduced-motion:reduce){.tw{animation:none}}
 
 /* race */
-.race{position:relative;margin:6px 0 4px;border-radius:18px;background:#c4563f;background-image:repeating-linear-gradient(to bottom,transparent 0 98px,rgba(255,255,255,.75) 98px 100px);padding:0;overflow:hidden;min-height:120px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
-.race .lane{position:absolute;left:0;right:0;height:100px}
-.race .lane span{position:absolute;left:8px;bottom:6px;font:700 13px Fredoka,sans-serif;color:rgba(255,255,255,.7)}
+.race{position:relative;margin:6px 0 4px;border-radius:18px;background:#c4563f;background-image:repeating-linear-gradient(to bottom,transparent 0 62px,rgba(255,255,255,.7) 62px 64px);padding:0;overflow:hidden;min-height:120px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+.race .lane{position:absolute;left:0;right:0;height:64px}
+.race .lane span{position:absolute;left:7px;top:50%;transform:translateY(-50%);font:700 13px Fredoka,sans-serif;color:rgba(255,255,255,.75)}
 .race .finish{position:absolute;top:0;bottom:0;right:10px;width:12px;background:repeating-conic-gradient(#fff 0 25%,#141634 0 50%) 0 0/12px 12px;opacity:.9}
-.rn{position:absolute;left:calc((100% - 74px) * var(--x) / 84);width:52px;height:100px}
+.rn{position:absolute;left:calc(24px + (100% - 116px) * var(--x) / 84);width:38px;height:64px}
 .rn.go{transition:left 1.8s cubic-bezier(.3,.7,.3,1),top 1.1s ease-in-out}
-.rn .runner{position:absolute;bottom:1px;left:0;width:52px;height:84px;overflow:visible}
-.rn .tag{position:absolute;top:2px;left:-4px;white-space:nowrap;font:600 12px/1.2 Nunito,sans-serif;color:#fff;background:rgba(20,22,52,.72);padding:2px 7px;border-radius:9px}
-.rn.far .tag{left:auto;right:-14px}
-.rn .tag b{font-family:Fredoka,sans-serif;color:var(--sun)}.rn .tag small{opacity:.85;font-size:11px}
-.rn .pass{position:absolute;top:-2px;left:44px;white-space:nowrap;font:700 12px Fredoka,sans-serif;background:var(--sun);color:#141634;padding:2px 8px;border-radius:10px;opacity:0;z-index:2}
-.rn.far .pass{left:auto;right:48px}
+.rn .runner{position:absolute;bottom:1px;left:0;width:38px;height:62px;overflow:visible;z-index:1}
+.rn .tag{position:absolute;top:50%;left:42px;transform:translateY(-50%);white-space:nowrap;font:600 12px/1.25 Nunito,sans-serif;color:#fff;background:rgba(20,22,52,.74);padding:3px 8px;border-radius:9px;z-index:2}
+.rn.far .tag{left:auto;right:44px;text-align:right}
+.rn .tag span{display:block}.rn .tag b{font-family:Fredoka,sans-serif;color:var(--sun)}.rn .tag small{opacity:.85;font-size:11px}
+.rn .tag em{display:block;font:600 11px Fredoka,sans-serif;font-style:normal;color:#7ef0d8}.rn .tag em.lead{color:var(--sun)}
+.rn .zoom{position:absolute;left:-20px;top:22px;width:22px;height:26px}
+.rn .zoom b{position:absolute;right:0;height:3px;border-radius:2px;background:rgba(255,255,255,.85)}
+.rn .zoom b:nth-child(1){top:2px;width:14px}.rn .zoom b:nth-child(2){top:11px;width:20px}.rn .zoom b:nth-child(3){top:20px;width:11px}
+.rn .pass{position:absolute;top:-3px;left:40px;white-space:nowrap;font:700 12px Fredoka,sans-serif;background:var(--sun);color:#141634;padding:1px 8px;border-radius:10px;opacity:0;z-index:3}
+.rn.far .pass{left:auto;right:40px}
 .race-empty{display:flex;align-items:flex-end;gap:6px;padding:16px 18px;color:#fff}
 .race-empty .runner{width:42px;height:68px;flex:none}.race-empty p{margin:0 0 6px 8px;font-weight:600}
 .race-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:14px;color:var(--soft)}
@@ -185,19 +189,34 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 .gallery figcaption{font:600 13px Fredoka,sans-serif}
 .av.face{overflow:hidden}.av.face svg{width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:no-preference){
-.rn .runner .lg.a,.rn .runner .arm.b{animation:swA .5s ease-in-out infinite}
-.rn .runner .lg.b,.rn .runner .arm.a{animation:swB .5s ease-in-out infinite}
-.rn .runner .body,.rn .runner .hd{animation:bob .25s ease-in-out infinite alternate}
-.rn .runner .belly{animation:jig .25s ease-in-out infinite alternate}
-.rn.m-sweaty .runner *{animation-duration:.65s}.rn.m-sweaty .runner .body,.rn.m-sweaty .runner .hd{animation-duration:.33s}
-.rn.m-tired .runner .lg,.rn.m-tired .runner .arm{animation-duration:.95s}.rn.m-tired .runner .body,.rn.m-tired .runner .hd{animation-duration:.48s}
-.rn.m-tired .runner{transform:rotate(7deg);transform-origin:50% 100%}
+.rn .runner .lg.a,.rn .runner .arm.b{animation:jA .6s ease-in-out infinite}
+.rn .runner .lg.b,.rn .runner .arm.a{animation:jB .6s ease-in-out infinite}
+.rn .runner .body,.rn .runner .hd{animation:bob .3s ease-in-out infinite alternate}
+.rn .runner .belly{animation:jig .3s ease-in-out infinite alternate}
+.rn.m-sweaty .runner{transform:rotate(4deg);transform-origin:50% 100%}
+.rn.m-fresh .runner .lg.a,.rn.m-fresh .runner .arm.b{animation:wA 1.15s ease-in-out infinite}
+.rn.m-fresh .runner .lg.b,.rn.m-fresh .runner .arm.a{animation:wB 1.15s ease-in-out infinite}
+.rn.m-fresh .runner .body,.rn.m-fresh .runner .hd,.rn.m-fresh .runner .belly{animation-duration:.575s}
+.rn.m-fresh .runner .hd{animation-name:nod;transform-origin:32px 40px}
+.rn.m-tired .runner .lg.a,.rn.m-tired .runner .arm.b{animation:sA .32s linear infinite}
+.rn.m-tired .runner .lg.b,.rn.m-tired .runner .arm.a{animation:sB .32s linear infinite}
+.rn.m-tired .runner .body,.rn.m-tired .runner .hd,.rn.m-tired .runner .belly{animation-duration:.16s}
+.rn.m-tired .runner{transform:rotate(12deg);transform-origin:50% 100%}
+.rn .zoom b{animation:zoom .4s linear infinite}.rn .zoom b:nth-child(2){animation-delay:.13s}.rn .zoom b:nth-child(3){animation-delay:.26s}
+.rn .spark{animation:twinkle 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .rn .pass{animation:passpop 3.6s ease .9s both}
 }
-@keyframes swA{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(30deg)}}
-@keyframes swB{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-32deg)}}
+@keyframes wA{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}}
+@keyframes wB{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
+@keyframes jA{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(28deg)}}
+@keyframes jB{0%,100%{transform:rotate(28deg)}50%{transform:rotate(-30deg)}}
+@keyframes sA{0%,100%{transform:rotate(-46deg)}50%{transform:rotate(44deg)}}
+@keyframes sB{0%,100%{transform:rotate(44deg)}50%{transform:rotate(-46deg)}}
 @keyframes jig{from{transform:scale(1,1)}to{transform:scale(1.06,.94)}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+@keyframes nod{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-1.5px) rotate(2deg)}}
+@keyframes zoom{0%{transform:translateX(6px);opacity:0}30%{opacity:1}100%{transform:translateX(-10px);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.15);opacity:1}}
 @keyframes passpop{0%{opacity:0;transform:translateY(6px) scale(.7)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.rn.go{transition:none}.rn .pass{opacity:1}}
 </style>
@@ -231,9 +250,9 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 <section class="band" id="lead">
   <div class="wrap">
     <div id="hl"></div>
-    <h2>The race: top 5</h2>
+    <h2>The race: top 10</h2>
     <div class="race" id="race" role="img" aria-label="Race of the top walkers"></div>
-    <p class="race-key"><span><i data-m="fresh"></i>Fresh: up with the leader</span><span><i data-m="sweaty"></i>Sweating: a bit behind</span><span><i data-m="tired"></i>Running on empty: well behind or short of this week's target</span></p>
+    <p class="race-key"><span><i data-m="fresh"></i>Cruising: nearest the finish, strolling in with a smile</span><span><i data-m="sweaty"></i>Chasing: right in the hunt, jogging with a grin</span><span><i data-m="tired"></i>Turbo mode: furthest back, sprinting to catch up</span></p>
     <h2 id="podiumTitle">Top 3</h2>
     <div class="podwrap"><div id="podiumWrap"></div><canvas id="confetti" aria-hidden="true"></canvas></div>
     <h2 style="margin-top:40px">Leaderboard</h2>
@@ -374,7 +393,7 @@ function standings(d, t) {
 const INK = '#141634';
 const SKIN = ['#f6d2b1', '#e8b48a', '#c98c5f', '#8d5a3b', '#5c3a24'];
 const AV = [
-  {k:'Rocket', skin:1, hair:'short',   hc:'#5a3a1e', shirt:'#e63946', shorts:INK,       band:'#ffd23f', L:15, w:18, th:16, hs:1,    sx:1,    sy:1,    shape:'round'},
+  {k:'Rocket', skin:1, hair:'short',   hc:'#5a3a1e', shirt:'#e63946', shorts:INK,       phones:'#ffd23f', L:15, w:18, th:16, hs:1,    sx:1,    sy:1,    shape:'round'},
   {k:'Comet',  skin:0, hair:'spiky',   hc:'#f2c94c', shirt:'#2340e8', shorts:INK, L:24, w:13, th:20, hs:.9,   sx:.82,  sy:1.18, shape:'round'},
   {k:'Bolt',   skin:2, hair:'bald',    hc:'#3b2a1a', shirt:'#ffd23f', shorts:'#2340e8', beard:true, L:8,  w:25, th:15, hs:1.12, sx:1.22, sy:.88,  shape:'square'},
   {k:'Nova',   skin:4, hair:'afro',    hc:'#1b1b1b', shirt:'#1a9c55', shorts:INK, L:11, w:15, th:13, hs:1.28, sx:1,    sy:1,    shape:'round'},
@@ -432,34 +451,44 @@ function hairFront(a) {
   }
   return '';
 }
+// Faces by gap to the leader.
+// fresh: out front, strolling in with a big confident smile.
+// sweaty: in the chase, determined grin.
+// tired: furthest back, sprinting in turbo mode with a "let's go!" shout. Fired up, never sad.
 function face(a, mood) {
   let s = '';
-  if (a.freckles) s += [24, 26, 38, 40].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 26 : 25}" r=".9" fill="#b5651d"/>`).join('');
-  if (mood !== 'fresh') s += `<circle cx="22.5" cy="27" r="3" fill="#ff6a6a" opacity="${mood === 'tired' ? .75 : .4}"/><circle cx="41.5" cy="27" r="3" fill="#ff6a6a" opacity="${mood === 'tired' ? .75 : .4}"/>`;
-  // eyes
-  if (a.shades) s += `<rect x="21" y="18" width="9" height="6" rx="3" fill="${INK}"/><rect x="34" y="18" width="9" height="6" rx="3" fill="${INK}"/><path d="M30 20 H34" stroke="${INK}" stroke-width="2"/>`;
-  else if (mood === 'tired') s += `<path d="M24 19 L29 21.5 L24 24 M40 19 L35 21.5 L40 24" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const blush = mood === 'tired' ? .62 : .4;
+  s += `<ellipse cx="22.2" cy="26.6" rx="3.2" ry="2.1" fill="#ff7a9a" opacity="${blush}"/><ellipse cx="41.8" cy="26.6" rx="3.2" ry="2.1" fill="#ff7a9a" opacity="${blush}"/>`;
+  if (a.freckles) s += [24, 26, 38, 40].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 26.6 : 25.6}" r=".9" fill="#b5651d"/>`).join('');
+  // eyes: big and shiny
+  if (a.shades) s += `<path d="M20.5 18 H30.5 Q30.5 25 25.5 25 Q20.5 25 20.5 18Z M33.5 18 H43.5 Q43.5 25 38.5 25 Q33.5 25 33.5 18Z" fill="${INK}"/><path d="M30 19 H34" stroke="${INK}" stroke-width="2"/><path d="M22.5 19.6 H25.5 M35.5 19.6 H38.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>`;
   else {
-    s += `<circle cx="27" cy="21" r="2" fill="${INK}"/><circle cx="37" cy="21" r="2" fill="${INK}"/>`;
-    if (mood === 'sweaty') s += `<path d="M23.5 16.5 L29 17.5 M40.5 16.5 L35 17.5" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
+    const ry = mood === 'tired' ? 2.3 : 3, ey = mood === 'tired' ? 21.6 : 21;
+    for (const x of [27, 37]) s += `<ellipse cx="${x}" cy="${ey}" rx="2.5" ry="${ry}" fill="${INK}"/><circle cx="${x + .9}" cy="${ey - 1.1}" r="1" fill="#fff"/>`;
+    if (a.she) s += `<path d="M24.3 19.4 L23 18.3 M24.9 18.4 L24.2 17 M39.7 19.4 L41 18.3 M39.1 18.4 L39.8 17" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`;
   }
-  if (a.she && !a.shades && mood !== 'tired') s += `<path d="M24.5 19 L23.5 17.5 M39.5 19 L40.5 17.5" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/>`;
-  if (a.glasses) s += `<circle cx="27" cy="21" r="4.2" fill="none" stroke="${INK}" stroke-width="1.6"/><circle cx="37" cy="21" r="4.2" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M31.2 21 H32.8" stroke="${INK}" stroke-width="1.6"/>`;
+  // brows: relaxed arch, set, or fired-up
+  const brows = mood === 'fresh' ? 'M24.2 16.2 Q27 14.2 29.8 16 M39.8 16.2 Q37 14.2 34.2 16'
+    : mood === 'sweaty' ? 'M24 15.4 L29.8 16.8 M40 15.4 L34.2 16.8' : 'M23.6 14.4 L29.9 17.6 M40.4 14.4 L34.1 17.6';
+  if (!a.shades) s += `<path d="${brows}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
+  if (a.glasses) s += `<circle cx="27" cy="21" r="4.4" fill="none" stroke="${INK}" stroke-width="1.6"/><circle cx="37" cy="21" r="4.4" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M31.4 21 H32.6" stroke="${INK}" stroke-width="1.6"/>`;
   if (a.beard) s += `<path d="M19 25 Q20 37 32 38 Q44 37 45 25 Q42 31 32 31 Q22 31 19 25Z" fill="${a.hc}" stroke="${INK}" stroke-width="1.5"/>`;
   // mouth
-  const lip = a.she ? '#c2185b' : INK;
-  if (mood === 'fresh') s += `<path d="M25.5 27 Q32 34.5 38.5 27Z" fill="${lip}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><path d="M27.5 27.6 H36.5" stroke="#fff" stroke-width="1.6"/>`;
-  else if (mood === 'sweaty') s += `<ellipse cx="32" cy="30" rx="2.6" ry="3" fill="${lip}" stroke="${INK}" stroke-width="1.2"/>`;
-  else s += `<ellipse cx="32" cy="29.5" rx="4.6" ry="3.6" fill="${INK}"/><path d="M30 30.5 Q31 37 33.5 37 Q36 36 35 30Z" fill="#ff7aa8" stroke="${INK}" stroke-width="1.1"/>`;
-  if (a.stache) s += `<path d="M25 27 Q28.5 24 32 26 Q35.5 24 39 27 Q35 27.5 32 27 Q29 27.5 25 27Z" fill="${a.stache}" stroke="${INK}" stroke-width="1"/>`;
+  const lip = a.she ? '#c2185b' : '#7a1d3a';
+  if (mood === 'fresh') s += `<path d="M25.8 26.8 Q32 34.2 38.2 26.8Z" fill="${lip}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M27.4 27.4 H36.6" stroke="#fff" stroke-width="1.6"/><path d="M29.4 30.9 Q32 32.6 34.6 30.9" fill="none" stroke="#ff8fab" stroke-width="1.4" stroke-linecap="round"/>`;
+  else if (mood === 'sweaty') s += `<path d="M26.6 27.2 Q32 32 37.4 27.2Z" fill="#fff" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M32 27.6 V30" stroke="${INK}" stroke-width=".8"/>`;
+  else s += `<path d="M27.4 26.8 H36.6 Q36.6 33.6 32 33.6 Q27.4 33.6 27.4 26.8Z" fill="${lip}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M28.4 27.5 H35.6" stroke="#fff" stroke-width="1.5"/><ellipse cx="32" cy="31.8" rx="2.2" ry="1.1" fill="#ff8fab"/>`;
+  if (a.stache) s += `<path d="M25 26.6 Q28.5 23.6 32 25.6 Q35.5 23.6 39 26.6 Q35 27.1 32 26.6 Q29 27.1 25 26.6Z" fill="${a.stache}" stroke="${INK}" stroke-width="1"/>`;
   if (a.she) s += `<circle cx="18.6" cy="27" r="1.6" fill="#ffd23f" stroke="${INK}" stroke-width=".8"/><circle cx="45.4" cy="27" r="1.6" fill="#ffd23f" stroke="${INK}" stroke-width=".8"/>`;
   if (a.band && a.hair !== 'cap') s += `<path d="M18.5 14.5 Q32 8.5 45.5 14.5" fill="none" stroke="${a.band}" stroke-width="3.2" stroke-linecap="round"/>`;
-  // sweat
+  if (a.phones) s += `<path d="M16.5 22 Q16.5 3.5 32 3.5 Q47.5 3.5 47.5 22" fill="none" stroke="${INK}" stroke-width="2.4"/><rect x="13.5" y="18" width="6" height="9.5" rx="3" fill="${a.phones}" stroke="${INK}" stroke-width="1.4"/><rect x="44.5" y="18" width="6" height="9.5" rx="3" fill="${a.phones}" stroke="${INK}" stroke-width="1.4"/>`;
   const drop = (x, y, sc = 1) => `<path class="drop" d="M${x} ${y} q${-2.6 * sc} ${4 * sc} 0 ${5.4 * sc} q${2.6 * sc} ${-1.4 * sc} 0 ${-5.4 * sc}Z" fill="#4fc3f7" stroke="${INK}" stroke-width=".8"/>`;
-  if (mood === 'sweaty') s += drop(47, 10) + drop(16, 15, .8);
-  if (mood === 'tired') s += drop(48, 8) + drop(15, 12, .9) + drop(50, 20, .8);
+  if (mood === 'sweaty') s += drop(47, 11, .9);
+  if (mood === 'tired') s += drop(48.5, 8) + drop(51, 18, .8);
+  if (mood === 'fresh') s += `<path class="spark" d="M50 5 l1.1 2.5 2.5 1.1 -2.5 1.1 -1.1 2.5 -1.1 -2.5 -2.5 -1.1 2.5 -1.1Z" fill="#ffd23f" stroke="${INK}" stroke-width=".6"/>`;
   return s;
 }
+
 // Head outlines, all drawn around (32,22) and then stretched per character.
 function skull(a) {
   const f = `fill="${SKIN[a.skin]}" stroke="${INK}" stroke-width="2"`;
@@ -479,17 +508,21 @@ const limb = (d, skin, w = 4) => `<path d="${d}" fill="none" stroke="${INK}" str
 // Everyone is drawn at the same scale, so tall ones really are taller.
 function runnerSVG(av, mood = 'fresh', cls = '') {
   const a = av.a, sk = SKIN[a.skin], shirt = av.shirt || a.shirt;
-  const hip = 98 - a.L, top = hip - 2 - a.th, sh = top + 5, w = a.w;
-  const lw = w > 22 ? 5 : w < 15 ? 3.4 : 4;
-  const leg = c => `<g class="lg ${c}" style="transform-origin:32px ${hip}px">${limb(`M32 ${hip} L32 ${hip + a.L}`, sk, lw)}<ellipse cx="34.5" cy="${hip + a.L + 2}" rx="${5 + lw / 4}" ry="3" fill="${INK}"/></g>`;
-  const armL = Math.max(9, Math.min(15, a.th * .7));
-  const arm = c => `<g class="arm ${c}" style="transform-origin:32px ${sh}px">${limb(`M32 ${sh} L32 ${sh + armL}`, sk, lw)}<circle cx="32" cy="${sh + armL + 1}" r="${lw / 2 + 1.6}" fill="${sk}" stroke="${INK}" stroke-width="1.5"/></g>`;
+  // Chibi build: shorter legs and bodies, bigger heads. Each character keeps its own height and width.
+  const L = Math.round(a.L * .72 + 3), th = Math.round(a.th * .82), w = a.w * .92;
+  const hip = 98 - L, top = hip - 2 - th, sh = top + 4;
+  const lw = w > 21 ? 5 : w < 14 ? 3.4 : 4;
+  const shoe = `<path d="M28.6 ${hip + L + 3.6} Q28.6 ${hip + L - 1.2} 33 ${hip + L - 1.2} Q40.6 ${hip + L - .4} 40.6 ${hip + L + 3.6}Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M31 ${hip + L + .4} L37.4 ${hip + L + 1.8}" stroke="${shirt}" stroke-width="1.8" stroke-linecap="round"/>`;
+  const leg = c => `<g class="lg ${c}" style="transform-origin:32px ${hip}px">${limb(`M32 ${hip} L32 ${hip + L}`, sk, lw)}${shoe}</g>`;
+  const armL = Math.max(8, Math.min(13, th * .78));
+  const arm = c => `<g class="arm ${c}" style="transform-origin:32px ${sh}px">${limb(`M32 ${sh} L32 ${sh + armL}`, sk, lw)}<circle cx="32" cy="${sh + armL + 1}" r="${lw / 2 + 1.7}" fill="${sk}" stroke="${INK}" stroke-width="1.5"/><path d="M${32 - lw / 2 - .6} ${sh + armL - 2.6} H${32 + lw / 2 + .6}" stroke="${a.band || '#fff'}" stroke-width="2.4"/></g>`;
   const x0 = 32 - w / 2;
-  let torso = `<rect x="${x0}" y="${top}" width="${w}" height="${a.th}" rx="${Math.min(w, a.th) / 2.6}" fill="${shirt}" stroke="${INK}" stroke-width="2"/>`;
-  if (a.belly) torso += `<g class="belly" style="transform-origin:32px ${top + a.th}px"><ellipse cx="${32 + w * .12}" cy="${top + a.th * .62}" rx="${w * .5}" ry="${a.th * .46}" fill="${shirt}" stroke="${INK}" stroke-width="2"/><path d="M${32 + w * .1} ${top + a.th * .66} q1.6 1 0 2" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/></g>`;
-  if (a.k === 'Turbo') torso += `<path d="M${x0 + 1} ${top + a.th * .45} H${x0 + w - 1}" stroke="#e63946" stroke-width="3"/>`;
-  const shorts = `<rect x="${x0 + .5}" y="${hip - 5}" width="${w - 1}" height="9" rx="3.5" fill="${a.shorts}" stroke="${INK}" stroke-width="2"/>`;
-  const k = a.hs, cy = top - 14 * k * a.sy + 3.5;
+  let torso = `<rect x="${x0}" y="${top}" width="${w}" height="${th}" rx="${Math.min(w, th) / 2.2}" fill="${shirt}" stroke="${INK}" stroke-width="2"/>`;
+  if (a.belly) torso += `<g class="belly" style="transform-origin:32px ${top + th}px"><ellipse cx="${32 + w * .12}" cy="${top + th * .62}" rx="${w * .5}" ry="${th * .46}" fill="${shirt}" stroke="${INK}" stroke-width="2"/><path d="M${32 + w * .1} ${top + th * .66} q1.6 1 0 2" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/></g>`;
+  else torso += `<rect x="${32 - w * .27}" y="${top + th * .26}" width="${w * .54}" height="${Math.max(6, th * .42)}" rx="1.6" fill="#fff" stroke="${INK}" stroke-width="1"/><path d="M32 ${top + th * .26 + 1.6} l1 2 2.2 .3 -1.6 1.5 .4 2.2 -2 -1.1 -2 1.1 .4 -2.2 -1.6 -1.5 2.2 -.3Z" fill="#ffd23f" stroke="${INK}" stroke-width=".5"/>`;
+  if (a.k === 'Turbo') torso += `<path d="M${x0 + 1} ${top + 2.4} H${x0 + w - 1}" stroke="#e63946" stroke-width="2.6"/>`;
+  const shorts = `<rect x="${x0 + .5}" y="${hip - 5}" width="${w - 1}" height="8.5" rx="3.5" fill="${a.shorts}" stroke="${INK}" stroke-width="2"/>`;
+  const k = a.hs * 1.3, cy = top - 14 * k * a.sy + 4.5;
   return `<svg class="runner ${cls}" viewBox="0 0 64 104" aria-hidden="true"><g class="hd">${headAt(a, cy, k, hairBack(a))}</g>${leg('b')}${arm('b')}<g class="body">${shorts}${torso}</g>${leg('a')}${arm('a')}<g class="hd">${headAt(a, cy, k, headFront(a, mood))}</g></svg>`;
 }
 // Head and shoulders only, for the podium and the leaderboard rows.
@@ -577,36 +610,41 @@ function confetti() {
 
 
 /* ---------- the race: top 5 as runners ---------- */
-const RACE_KEY = 'ofc-race-v1';
+const RACE_KEY = 'ofc-race-v2';
 let raceSig = '';
+// Gait and face come from the gap to the leader: the closest walk it in with a smile,
+// the chasers jog, and the ones furthest back sprint in turbo mode.
 function moodOf(r, lead) {
   if (!(r.total > 0) || !(lead > 0)) return 'fresh';
   const q = r.total / lead;
-  if (r.status.k === 'risk') return q < .8 ? 'tired' : 'sweaty';
-  return q >= .92 ? 'fresh' : q >= .75 ? 'sweaty' : 'tired';
+  return q >= .85 ? 'fresh' : q >= .6 ? 'sweaty' : 'tired';
 }
+const CHEERS = ["Let's go!", 'Catching up!', 'Turbo mode!', 'Never give up!', 'Here I come!', 'Watch me fly!', 'Full speed!'];
 function drawRace(S) {
-  const box = $('race'), top = S.inR.slice(0, 5);
-  document.querySelectorAll('.race-key i[data-m]').forEach(i => { if (!i.firstChild) i.innerHTML = faceSVG({a: AV[2]}, i.dataset.m); });
-  if (!top.length) { raceSig = ''; box.innerHTML = `<div class="race-empty">${AUTO.slice(0, 3).map(a => runnerSVG({a}, 'fresh', 'idle')).join('')}<p>The runners line up here once walkers are added to the step log.</p></div>`; return; }
-  const lead = top[0].total, LANE = 100;
-  const pos = top.map((r, i) => ({r, key: nameKey(r.p.name), y: i * LANE, x: lead > 0 ? 4 + 80 * r.total / lead : 4, mood: moodOf(r, lead)}));
+  const box = $('race'), top = S.inR.slice(0, 10);
+  document.querySelectorAll('.race-key i[data-m]').forEach(i => { if (!i.firstChild) i.innerHTML = faceSVG({a: AV[0]}, i.dataset.m); });
+  if (!top.length) { raceSig = ''; box.style.height = ''; box.innerHTML = `<div class="race-empty">${AUTO.slice(0, 3).map(a => runnerSVG({a}, 'fresh', 'idle')).join('')}<p>The runners line up here once walkers are added to the step log.</p></div>`; return; }
+  const lead = top[0].total, LANE = 64;
+  const pos = top.map((r, i) => ({r, i, key: nameKey(r.p.name), y: i * LANE, x: lead > 0 ? 4 + 80 * r.total / lead : 4, mood: moodOf(r, lead)}));
   const sig = pos.map(p => p.key + ':' + p.y + ':' + p.x.toFixed(2) + ':' + p.mood + ':' + (p.r.p.av ? p.r.p.av.a.k + (p.r.p.av.shirt || '') : '')).join('|');
   if (sig === raceSig) return;
   raceSig = sig;
   let before = {}; try { before = JSON.parse(lsGet(RACE_KEY) || '{}') || {}; } catch {}
   const showing = document.body.classList.contains('tab-lead') && !reduced();
   const lanes = top.map((_, i) => `<div class="lane" style="top:${i * LANE}px"><span>${i + 1}</span></div>`).join('');
+  let n = 0;
   const runners = pos.map(p => {
     const was = before[p.key], from = showing && was ? was : null;
     const passed = was && was.y > p.y;
     const x = from ? from.x : p.x, y = from ? from.y : p.y;
+    const note = p.i === 0 && lead > 0 ? '<em class="lead">Leading the pack</em>' : p.mood === 'tired' ? `<em>${CHEERS[n++ % CHEERS.length]}</em>` : '';
     return `<div class="rn m-${p.mood}${p.x > 50 ? ' far' : ''}" data-k="${esc(p.key)}" style="--x:${x.toFixed(2)};top:${y}px">
-      <div class="tag"><b>${p.r.rank}</b> ${esc(p.r.p.name)} <small>${short(p.r.total)}</small></div>
-      ${passed && showing ? '<div class="pass">Overtake!</div>' : ''}
-      ${runnerSVG(p.r.p.av || {a: AUTO[0]}, p.mood)}</div>`;
+      ${p.mood === 'tired' ? '<i class="zoom" aria-hidden="true"><b></b><b></b><b></b></i>' : ''}
+      ${runnerSVG(p.r.p.av || {a: AUTO[0]}, p.mood)}
+      <div class="tag"><span><b>${p.r.rank}</b> ${esc(p.r.p.name)} <small>${short(p.r.total)}</small></span>${note}</div>
+      ${passed && showing ? '<div class="pass">Overtake!</div>' : ''}</div>`;
   }).join('');
-  box.style.height = (top.length * LANE + 14) + 'px';
+  box.style.height = (top.length * LANE) + 'px';
   box.innerHTML = lanes + `<div class="finish" aria-hidden="true"></div>` + runners;
   box.setAttribute('aria-label', 'Race of the top ' + top.length + ': ' + pos.map(p => p.r.rank + '. ' + p.r.p.name + ', ' + fmt(p.r.total) + ' steps').join('; '));
   const moved = pos.some(p => before[p.key] && (before[p.key].x !== p.x || before[p.key].y !== p.y));
