@@ -103,8 +103,8 @@ a{color:inherit}
 .track b.risk{background:var(--sun)}.track b.met{background:#1a9c55}
 .track svg{position:absolute;top:50%;transform:translate(-50%,-50%)}
 .goal{font-family:Fredoka,sans-serif;font-weight:700;font-size:14px;background:var(--coral);color:#141634;border-radius:999px;padding:2px 10px}
-.rowbox.isout{opacity:.65}
-.rowbox.isout .nm{text-decoration:line-through;text-decoration-thickness:2px}
+.rowbox.isout{background:var(--panel)}
+.sep a{color:var(--space);font-weight:800}
 .days{padding:4px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 .day{background:var(--panel);border-radius:12px;padding:6px 8px;font-size:13px}
 .day b{display:block;font-size:15px}
@@ -167,6 +167,7 @@ footer{background:var(--space);color:#fff}
 body:not(.tab-lead) #lead,body:not(.tab-lead) #share{display:none}
 body:not(.tab-lead) #weeksBand{display:none}
 body:not(.tab-enter) #enter{display:none}
+body:not(.tab-walking) #walking{display:none}
 body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @media(prefers-reduced-motion:no-preference){.track b,.track svg{transition:all .6s ease}.pod{animation:pop .5s ease both}.p1{animation-delay:.15s}.p3{animation-delay:.3s}}
 @keyframes pop{from{transform:translateY(24px);opacity:0}}
@@ -232,6 +233,29 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @keyframes twinkle{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.15);opacity:1}}
 @keyframes passpop{0%{opacity:0;transform:translateY(6px) scale(.7)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.rn.go{transition:none}.rn .pass{opacity:1}}
+
+/* still walking: the Moonwalk Club */
+.tabrow .cnt:not(:empty){margin-left:6px;background:rgba(255,255,255,.22);border-radius:999px;padding:0 8px;font-size:14px}
+.tabrow a.on .cnt:not(:empty){background:rgba(20,22,52,.14)}
+.moon{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;padding:26px 14px 34px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 85% 12%,#fff6c9 0 26px,transparent 27px),radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 25% 55%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 92% 60%,#fff 50%,transparent 51%),linear-gradient(#141634,#2a2f74);color:#fff}
+.moon::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:110px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#b9bbd0 0 9px,transparent 10px),radial-gradient(circle at 62% 22%,#b9bbd0 0 6px,transparent 7px),#d9dbeb}
+.moon .mw{position:relative;z-index:1;margin:0;width:104px;text-align:center}
+.moon .mw svg{width:62px;height:100px;display:block;margin:0 auto;overflow:visible}
+.moon figcaption{display:block;font:600 12px/1.25 Nunito,sans-serif;background:rgba(20,22,52,.74);border-radius:10px;padding:4px 6px;margin-top:2px}
+.moon figcaption b{display:block;font:700 14px Fredoka,sans-serif;color:var(--sun)}
+.moon figcaption span{display:block}
+.moon figcaption em{display:block;font:600 11px Fredoka,sans-serif;font-style:normal;color:#7ef0d8}
+.moon-empty{position:relative;z-index:1;margin:20px 0 40px;font-weight:700}
+.moon .runner .lg.a{transform:rotate(-16deg)}.moon .runner .lg.b{transform:rotate(18deg)}.moon .runner .arm.a{transform:rotate(-120deg)}.moon .runner .arm.b{transform:rotate(40deg)}
+@media(prefers-reduced-motion:no-preference){
+.moon .mw svg{animation:float 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.moon .runner .lg.a{animation:mlA 2.4s ease-in-out infinite}.moon .runner .lg.b{animation:mlB 2.4s ease-in-out infinite}
+.moon .runner .arm.a{animation:wave 1.2s ease-in-out infinite alternate}
+}
+@keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+@keyframes mlA{50%{transform:rotate(14deg)}}
+@keyframes mlB{50%{transform:rotate(-12deg)}}
+@keyframes wave{from{transform:rotate(-140deg)}to{transform:rotate(-105deg)}}
 </style>
 </head>
 <body>
@@ -256,6 +280,7 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 <nav id="tabs" class="band" aria-label="Sections">
   <div class="wrap tabrow">
     <a href="#" data-tab="lead">Leaderboard</a>
+    <a href="#walking" data-tab="walking">Still walking <span class="cnt" id="walkN"></span></a>
     <a href="#enter" data-tab="enter">Enter steps</a>
   </div>
 </nav>
@@ -302,6 +327,17 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 </section>
 
 
+
+<section class="band" id="walking">
+  <div class="wrap">
+    <h2>Still walking: the Moonwalk Club</h2>
+    <p>These walkers missed a weekly target, so they are out of the race for the prizes. They are still walking, and every step still counts toward the team total. Send them a cheer!</p>
+    <div class="moon" id="parade" role="img" aria-label="Walkers who are still walking"></div>
+    <h3 style="font-size:24px;margin:28px 0 4px">Their steps</h3>
+    <p class="small" style="margin-top:0">Sorted by total steps. Tap a name to see each day. The bar shows this week's steps.</p>
+    <div id="walkBoard"></div>
+  </div>
+</section>
 
 <section class="band" id="enter">
   <div class="wrap" style="max-width:760px">
@@ -372,7 +408,7 @@ function evalP(p, cfg, weeks, t) {
     if (t < w.start) state = 'upcoming';
     else if (min == null) state = t > w.end ? 'done' : 'open';
     else if (sum >= min) state = 'met';
-    else if (t > addDays(w.end, 1)) state = 'missed';
+    else if (t > w.end) state = 'missed';
     else {
       need = min - sum;
       const left = Math.max(1, diff(t, w.end) + 1);
@@ -471,25 +507,26 @@ function hairFront(a) {
 // tired: furthest back, sprinting in turbo mode with a "let's go!" shout. Fired up, never sad.
 function face(a, mood) {
   let s = '';
-  const blush = mood === 'tired' ? .62 : .4;
+  const blush = mood === 'tired' || mood === 'moon' ? .62 : .4;
   s += `<ellipse cx="22.2" cy="26.6" rx="3.2" ry="2.1" fill="#ff7a9a" opacity="${blush}"/><ellipse cx="41.8" cy="26.6" rx="3.2" ry="2.1" fill="#ff7a9a" opacity="${blush}"/>`;
   if (a.freckles) s += [24, 26, 38, 40].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 26.6 : 25.6}" r=".9" fill="#b5651d"/>`).join('');
   // eyes: big and shiny
   if (a.shades) s += `<path d="M20.5 18 H30.5 Q30.5 25 25.5 25 Q20.5 25 20.5 18Z M33.5 18 H43.5 Q43.5 25 38.5 25 Q33.5 25 33.5 18Z" fill="${INK}"/><path d="M30 19 H34" stroke="${INK}" stroke-width="2"/><path d="M22.5 19.6 H25.5 M35.5 19.6 H38.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>`;
   else {
     const ry = mood === 'tired' ? 2.3 : 3, ey = mood === 'tired' ? 21.6 : 21;
-    for (const x of [27, 37]) s += `<ellipse cx="${x}" cy="${ey}" rx="2.5" ry="${ry}" fill="${INK}"/><circle cx="${x + .9}" cy="${ey - 1.1}" r="1" fill="#fff"/>`;
+    if (mood === 'moon') for (const x of [27, 37]) s += `<path d="M${x - 2.8} 22.2 Q${x} 18.4 ${x + 2.8} 22.2" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+    else for (const x of [27, 37]) s += `<ellipse cx="${x}" cy="${ey}" rx="2.5" ry="${ry}" fill="${INK}"/><circle cx="${x + .9}" cy="${ey - 1.1}" r="1" fill="#fff"/>`;
     if (a.she) s += `<path d="M24.3 19.4 L23 18.3 M24.9 18.4 L24.2 17 M39.7 19.4 L41 18.3 M39.1 18.4 L39.8 17" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`;
   }
   // brows: relaxed arch, set, or fired-up
-  const brows = mood === 'fresh' ? 'M24.2 16.2 Q27 14.2 29.8 16 M39.8 16.2 Q37 14.2 34.2 16'
+  const brows = mood === 'fresh' || mood === 'moon' ? 'M24.2 16.2 Q27 14.2 29.8 16 M39.8 16.2 Q37 14.2 34.2 16'
     : mood === 'sweaty' ? 'M24 15.4 L29.8 16.8 M40 15.4 L34.2 16.8' : 'M23.6 14.4 L29.9 17.6 M40.4 14.4 L34.1 17.6';
   if (!a.shades) s += `<path d="${brows}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
   if (a.glasses) s += `<circle cx="27" cy="21" r="4.4" fill="none" stroke="${INK}" stroke-width="1.6"/><circle cx="37" cy="21" r="4.4" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M31.4 21 H32.6" stroke="${INK}" stroke-width="1.6"/>`;
   if (a.beard) s += `<path d="M19 25 Q20 37 32 38 Q44 37 45 25 Q42 31 32 31 Q22 31 19 25Z" fill="${a.hc}" stroke="${INK}" stroke-width="1.5"/>`;
   // mouth
   const lip = a.she ? '#c2185b' : '#7a1d3a';
-  if (mood === 'fresh') s += `<path d="M25.8 26.8 Q32 34.2 38.2 26.8Z" fill="${lip}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M27.4 27.4 H36.6" stroke="#fff" stroke-width="1.6"/><path d="M29.4 30.9 Q32 32.6 34.6 30.9" fill="none" stroke="#ff8fab" stroke-width="1.4" stroke-linecap="round"/>`;
+  if (mood === 'fresh' || mood === 'moon') s += `<path d="M25.8 26.8 Q32 34.2 38.2 26.8Z" fill="${lip}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M27.4 27.4 H36.6" stroke="#fff" stroke-width="1.6"/><path d="M29.4 30.9 Q32 32.6 34.6 30.9" fill="none" stroke="#ff8fab" stroke-width="1.4" stroke-linecap="round"/>`;
   else if (mood === 'sweaty') s += `<path d="M26.6 27.2 Q32 32 37.4 27.2Z" fill="#fff" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M32 27.6 V30" stroke="${INK}" stroke-width=".8"/>`;
   else s += `<path d="M27.4 26.8 H36.6 Q36.6 33.6 32 33.6 Q27.4 33.6 27.4 26.8Z" fill="${lip}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M28.4 27.5 H35.6" stroke="#fff" stroke-width="1.5"/><ellipse cx="32" cy="31.8" rx="2.2" ry="1.1" fill="#ff8fab"/>`;
   if (a.stache) s += `<path d="M25 26.6 Q28.5 23.6 32 25.6 Q35.5 23.6 39 26.6 Q35 27.1 32 26.6 Q29 27.1 25 26.6Z" fill="${a.stache}" stroke="${INK}" stroke-width="1"/>`;
@@ -502,6 +539,9 @@ function face(a, mood) {
   if (mood === 'fresh') s += `<path class="spark" d="M50 5 l1.1 2.5 2.5 1.1 -2.5 1.1 -1.1 2.5 -1.1 -2.5 -2.5 -1.1 2.5 -1.1Z" fill="#ffd23f" stroke="${INK}" stroke-width=".6"/>`;
   return s;
 }
+
+// Out walkers become space tourists: a round glass helmet with a little star on an antenna. Happy, never sad.
+const helmet = (cx, cy, r, ant = true) => `<g class="helm">${ant ? `<path d="M${cx} ${cy - r} V${cy - r - 6}" stroke="${INK}" stroke-width="1.6"/><path d="M${cx} ${cy - r - 12} l1.7 3.6 3.9.5 -2.9 2.7.8 3.9 -3.5 -1.9 -3.5 1.9.8 -3.9 -2.9 -2.7 3.9 -.5Z" fill="#ffd23f" stroke="${INK}" stroke-width="1"/>` : ''}<circle cx="${cx}" cy="${cy}" r="${r}" fill="#bfe9ff" fill-opacity=".22" stroke="${INK}" stroke-width="2"/><path d="M${cx - r * .62} ${cy - r * .38} Q${cx - r * .42} ${cy - r * .72} ${cx - r * .05} ${cy - r * .8}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-opacity=".9"/></g>`;
 
 // Head outlines, all drawn around (32,22) and then stretched per character.
 function skull(a) {
@@ -537,20 +577,20 @@ function runnerSVG(av, mood = 'fresh', cls = '') {
   if (a.k === 'Turbo') torso += `<path d="M${x0 + 1} ${top + 2.4} H${x0 + w - 1}" stroke="#e63946" stroke-width="2.6"/>`;
   const shorts = `<rect x="${x0 + .5}" y="${hip - 5}" width="${w - 1}" height="8.5" rx="3.5" fill="${a.shorts}" stroke="${INK}" stroke-width="2"/>`;
   const k = (1 + (a.hs - 1) * .5) * 1.28, cy = top - 14 * k * a.sy + 4.5;
-  return `<svg class="runner ${cls}" viewBox="0 0 64 104" aria-hidden="true"><g class="hd">${headAt(a, cy, k, hairBack(a))}</g>${leg('b')}${arm('b')}<g class="body">${shorts}${torso}</g>${leg('a')}${arm('a')}<g class="hd">${headAt(a, cy, k, headFront(a, mood))}</g></svg>`;
+  return `<svg class="runner ${cls}" viewBox="0 0 64 104" aria-hidden="true"><g class="hd">${headAt(a, cy, k, hairBack(a))}</g>${leg('b')}${arm('b')}<g class="body">${shorts}${torso}</g>${leg('a')}${arm('a')}<g class="hd">${headAt(a, cy, k, headFront(a, mood))}</g>${mood === 'moon' ? `<g class="hd">${headAt(a, cy, k, helmet(32, 19.5, 20.5))}</g>` : ''}</svg>`;
 }
 // Head and shoulders only, for the podium and the leaderboard rows.
-const faceSVG = (av, mood = 'fresh') => `<svg viewBox="4 -4 56 56" aria-hidden="true"><rect x="${32 - av.a.w * .7}" y="36" width="${av.a.w * 1.4}" height="20" rx="8" fill="${av.shirt || av.a.shirt}" stroke="${INK}" stroke-width="2"/>${headAt(av.a, 22, 1, head(av.a, mood))}</svg>`;
+const faceSVG = (av, mood = 'fresh') => `<svg viewBox="4 -4 56 56" aria-hidden="true"><rect x="${32 - av.a.w * .7}" y="36" width="${av.a.w * 1.4}" height="20" rx="8" fill="${av.shirt || av.a.shirt}" stroke="${INK}" stroke-width="2"/>${headAt(av.a, 22, 1, head(av.a, mood))}${mood === 'moon' ? headAt(av.a, 22, 1, helmet(32, 19.5, 20.5, false)) : ''}</svg>`;
 const avBg = av => `color-mix(in srgb, ${av.shirt || av.a.shirt} 28%, #ffffff)`;
 
 /* ---------- look and feel ---------- */
 const FUN = {ready:'On the launchpad', track:'In orbit', risk:'Low fuel', finished:'Landed'};
-const funLabel = st => st.k === 'out' ? 'Lost in space · W' + st.week : FUN[st.k] || st.label;
+const funLabel = st => st.k === 'out' ? 'Still walking · out in week ' + st.week : FUN[st.k] || st.label;
 const badge = st => `<span class="badge s-${st.k}"><i></i>${esc(funLabel(st))}</span>`;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function hue(name) { let h = 0; for (const c of String(name)) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
 function initials(name) { const w = String(name).trim().split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
-const avatar = (p, cls = '') => p.av ? `<span class="av face ${cls}" style="background:${avBg(p.av)}" aria-hidden="true">${faceSVG(p.av)}</span>` : `<span class="av ${cls}" style="background:hsl(${hue(p.name)} 62% 38%)" aria-hidden="true">${esc(initials(p.name))}</span>`;
+const avatar = (p, cls = '', mood = 'fresh') => p.av ? `<span class="av face ${cls}" style="background:${avBg(p.av)}" aria-hidden="true">${faceSVG(p.av, mood)}</span>` : `<span class="av ${cls}" style="background:hsl(${hue(p.name)} 62% 38%)" aria-hidden="true">${esc(initials(p.name))}</span>`;
 const wkName = w => w.len === 7 ? 'Week ' + w.n : 'Final ' + w.len + ' days';
 const CROWN = `<svg class="crown" width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 26 L6 8 L15 17 L22 3 L29 17 L38 8 L41 26 Z" fill="#ffd23f" stroke="#141634" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="3.5" r="2.5" fill="#ff6a3d"/></svg>`;
 const ROCKET = (sz = 26) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(90 16 16)"><path d="M16 2 C22 8 22 18 20 24 L12 24 C10 18 10 8 16 2Z" fill="#fff" stroke="#141634" stroke-width="2"/><circle cx="16" cy="12" r="3" fill="#2340e8" stroke="#141634" stroke-width="1.5"/><path d="M12 18 L7 25 L12 24Z M20 18 L25 25 L20 24Z" fill="#ff6a3d" stroke="#141634" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 25 L16 31 L19 25Z" fill="#ffd23f"/></g></svg>`;
@@ -686,7 +726,7 @@ function render() {
   $('sTeam').textContent = fmt(S.team);
   $('sIn').textContent = S.inR.length;
   const wk = S.inR.length === 1 ? 'walker in orbit' : 'walkers in orbit';
-  $('sInLab').textContent = S.outR.length ? `${wk}, ${S.outR.length} lost in space` : wk;
+  $('sInLab').textContent = S.outR.length ? `${wk}, ${S.outR.length} still walking` : wk;
   $('sUpdated').textContent = loadNote ? loadNote : (S.last ? 'Steps logged through ' + nice(S.last, {weekday:'long', day:'numeric', month:'long'}) : ppl.length ? 'No steps logged yet. The first update comes after day one.' : 'Walkers appear here once their first steps are entered.') + (lastCheck ? ' · checked ' + lastCheck : '');
 
   // highlights
@@ -726,7 +766,7 @@ function render() {
   const days = Array.from({length: total}, (_, i) => addDays(data.start, i));
   const row = (r, out) => {
     let w = cw ? r.wk[cw.n - 1] : null, lbl;
-    if (out) { w = r.wk[r.status.week - 1]; lbl = `Missed ${wkName(w).toLowerCase()}: ${fmt(w.sum)} of ${fmt(w.min)}`; }
+    if (out) { const ow = r.wk[r.status.week - 1]; lbl = `Out in ${wkName(ow).toLowerCase()} with ${fmt(ow.sum)} of ${fmt(ow.min)}` + (w && w.n !== ow.n && w.state !== 'upcoming' ? `. ${wkName(w)} so far: ${fmt(w.sum)}` : ''); if (!w || w.n === ow.n) w = ow; }
     else if (w) lbl = w.state === 'met' ? `${wkName(w)}: target hit with ${fmt(w.sum)} steps` : w.state === 'upcoming' ? `${wkName(w)} starts ${nice(w.start, {day:'numeric', month:'short'})}` : `${wkName(w)} fuel: ${fmt(w.sum)} of ${fmt(w.min)}, ${fmt(w.need)} to go`;
     const pct = w ? Math.min(100, w.sum / w.min * 100) : 100;
     const fuel = w ? `<div class="fuel"><span class="lbl">${esc(lbl)}</span><div class="track"><b class="${w.state === 'met' ? 'met' : w.state === 'risk' ? 'risk' : ''}" style="width:${pct.toFixed(1)}%"></b>${out ? '' : ROCKET(26).replace('<svg ', `<svg style="left:${pct.toFixed(1)}%" `)}</div><span class="goal">${short(w.min)}</span></div>` : '';
@@ -736,7 +776,7 @@ function render() {
     const grid = days.map(d => `<div class="day${d > T ? ' future' : ''}"><span>${nice(d, {weekday:'short', day:'numeric', month:'short'})}</span><b>${st[d] != null && st[d] !== '' ? fmt(st[d]) : '–'}</b></div>`).join('');
     return `<div class="rowbox${out ? ' isout' : ''}"><details class="row"><summary>
       <div class="rk">${out ? '–' : r.rank}${mv}</div>
-      ${avatar(r.p)}
+      ${avatar(r.p, '', out ? 'moon' : 'fresh')}
       <div class="nm">${esc(r.p.name)}</div>
       <div class="tot">${fmt(r.total)}<small>steps</small></div>
       <div class="meta" style="grid-column:3 / 5">${badge(r.status)}</div>
@@ -744,31 +784,47 @@ function render() {
       </summary><div class="days">${grid}</div></details>${cheersBar(r.p)}</div>`;
   };
   let html = S.inR.map(r => row(r, false)).join('');
-  if (S.outR.length) html += `<div class="sep">Lost in space: missed a weekly target, so out of the rankings</div>` + S.outR.map(r => row(r, true)).join('');
+  if (S.outR.length) html += `<p class="sep">${S.outR.length} ${S.outR.length === 1 ? 'walker missed a weekly target and is' : 'walkers missed a weekly target and are'} still walking in the Moonwalk Club. <a href="#walking">See their steps and cheer them on</a></p>`;
   if (!html) html = `<p class="small">The leaderboard fills in as soon as walkers are added.</p>`;
   $('board').innerHTML = html;
+  renderWalking(S, row);
 
   // weekly cards
   $('weeks').innerHTML = S.weeks.map(w => {
     const min = minFor(w, data), now = T >= w.start && T <= w.end;
     const c = k => S.all.filter(r => !(r.status.week && w.n > r.status.week) && r.wk[w.n - 1].state === k).length;
     const tally = T < w.start ? '<span class="small">Not started</span>'
-      : [['met', 'hit it', 's-finished'], ['risk', 'low fuel', 's-risk'], ['missed', 'lost', 's-out']].filter(([k]) => c(k)).map(([k, t, cl]) => `<span class="badge ${cl}">${c(k)} ${t}</span>`).join('') || `<span class="small">${now ? 'Under way' : 'Being checked'}</span>`;
+      : [['met', 'hit it', 's-finished'], ['risk', 'low fuel', 's-risk'], ['missed', 'out', 's-out']].filter(([k]) => c(k)).map(([k, t, cl]) => `<span class="badge ${cl}">${c(k)} ${t}</span>`).join('') || `<span class="small">${now ? 'Under way' : 'Being checked'}</span>`;
     return `<div class="wcard${now ? ' now' : ''}"><div class="num">${wkName(w)}</div><div>${range(w.start, w.end)}</div><div class="need">${fmt(min)} steps in total</div><div class="cnt">${tally}</div></div>`;
   }).join('');
   const lastW = S.weeks[S.weeks.length - 1];
-  $('weekNote').textContent = 'Only the week’s total counts: ' + fmt(avgOf(data) * 7) + ' steps for a full week and ' + fmt(minFor(lastW, data)) + ' for the final ' + lastW.len + ' days. There is no daily minimum, so rest days are fine. A week is checked one day after it ends, so late screenshots can still be logged. Miss a week’s total and you are out.';
-  $('legend').innerHTML = [['track', 'In orbit', 'in the race and on pace'], ['risk', 'Low fuel', 'still in, but needs more than ' + fmt(riskOf(data)) + ' a day for the rest of the week'], ['out', 'Lost in space', 'missed a weekly total, out'], ['ready', 'On the launchpad', 'the challenge has not started'], ['finished', 'Landed', 'finished every week']].map(([k, n, t]) => `<span><span class="badge s-${k}"><i></i>${n}</span> <span class="small">${esc(t)}</span></span>`).join('');
+  $('weekNote').textContent = 'Only the week’s total counts: ' + fmt(avgOf(data) * 7) + ' steps for a full week and ' + fmt(minFor(lastW, data)) + ' for the final ' + lastW.len + ' days. There is no daily minimum, so rest days are fine. A week is checked the day after it ends. Miss a week’s total and you are out of the prizes, but you keep walking in the Moonwalk Club. Steps entered late still count, so a walker who reaches the total after all is back in.';
+  $('legend').innerHTML = [['track', 'In orbit', 'in the race and on pace'], ['risk', 'Low fuel', 'still in, but needs more than ' + fmt(riskOf(data)) + ' a day for the rest of the week'], ['out', 'Still walking', 'missed a weekly total, out of the prizes but still walking'], ['ready', 'On the launchpad', 'the challenge has not started'], ['finished', 'Landed', 'finished every week']].map(([k, n, t]) => `<span><span class="badge s-${k}"><i></i>${n}</span> <span class="small">${esc(t)}</span></span>`).join('');
 
   $('preview').textContent = standingsText(S);
   renderWeekly(S);
+}
+
+/* ---------- still walking: walkers who missed a week ---------- */
+const MOON_NOTES = ['Still walking!', 'Moonwalking on', 'Steps still count', 'Space tourist', 'Enjoying the view', 'Here for the fun'];
+function renderWalking(S, row) {
+  const n = S.outR.length;
+  $('walkN').textContent = n ? n : '';
+  if (!n) {
+    $('parade').innerHTML = `<p class="moon-empty">Nobody here yet. Every walker has met every weekly target so far.</p>`;
+    $('walkBoard').innerHTML = '';
+    return;
+  }
+  $('parade').innerHTML = S.outR.map((r, i) => `<figure class="mw" style="--d:${(i % 5) * .4}s">${runnerSVG(r.p.av || {a: AUTO[0]}, 'moon')}<figcaption><b>${esc(r.p.name)}</b><span>${fmt(r.total)} steps</span><em>${MOON_NOTES[i % MOON_NOTES.length]}</em></figcaption></figure>`).join('');
+  $('parade').setAttribute('aria-label', 'Still walking: ' + S.outR.map(r => r.p.name + ', ' + fmt(r.total) + ' steps').join('; '));
+  $('walkBoard').innerHTML = S.outR.map(r => row(r, true)).join('');
 }
 
 function renderWeekly(S) {
   const W = S.weeks, rows = [...S.inR, ...S.outR];
   const head = `<thead><tr><th>Walker</th>${W.map(w => `<th>${wkName(w)}<br>${range(w.start, w.end)}</th>`).join('')}<th>Status</th></tr></thead>`;
   const tag = {met: 'Target hit', missed: 'Out', risk: 'Low fuel', open: 'In progress', upcoming: 'Not started', done: ''};
-  const body = rows.map(r => `<tr><td><b>${esc(r.p.name)}</b></td>${r.wk.map(w => r.status.week && w.n > r.status.week ? `<td class="upcoming">${w.sum ? fmt(w.sum) : '–'}<span class="tag">Eliminated</span></td>` : `<td class="${w.state}">${w.state === 'upcoming' ? '–' : fmt(w.sum)}<span class="tag">${tag[w.state] || ''}${w.state === 'risk' || w.state === 'open' ? ' · ' + fmt(w.need) + ' to go' : ''}</span></td>`).join('')}<td>${badge(r.status)}</td></tr>`).join('');
+  const body = rows.map(r => `<tr><td><b>${esc(r.p.name)}</b></td>${r.wk.map(w => r.status.week && w.n > r.status.week ? `<td class="upcoming">${w.sum ? fmt(w.sum) : '–'}<span class="tag">Still walking</span></td>` : `<td class="${w.state}">${w.state === 'upcoming' ? '–' : fmt(w.sum)}<span class="tag">${tag[w.state] || ''}${w.state === 'risk' || w.state === 'open' ? ' · ' + fmt(w.need) + ' to go' : ''}</span></td>`).join('')}<td>${badge(r.status)}</td></tr>`).join('');
   $('wtable').innerHTML = rows.length ? head + '<tbody>' + body + '</tbody>' : '<tbody><tr><td>No walkers yet. They appear once their first steps are entered.</td></tr></tbody>';
 }
 
@@ -780,13 +836,13 @@ function standingsText(S) {
   else lines.push(T < d.start ? `Launch day: ${nice(d.start, {weekday:'long', day:'numeric', month:'long'})}` : 'No steps logged yet');
   lines.push('');
   S.inR.forEach(r => lines.push(`${r.total > 0 && r.rank <= 3 ? medals[r.rank - 1] : r.rank + '.'} ${r.p.name} — ${fmt(r.total)}`));
-  const cur = S.weeks.find(w => T >= w.start && T <= addDays(w.end, 1)) || null;
+  const cur = S.weeks.find(w => T >= w.start && T <= w.end) || null;
   if (cur && S.inR.length) {
     const risk = S.inR.filter(r => r.wk[cur.n - 1].state === 'risk');
     lines.push('', `${cur.len === 7 ? 'Week ' + cur.n : 'Final stretch'} (${range(cur.start, cur.end)}): ${fmt(minFor(cur, d))} steps needed to stay in orbit`);
     lines.push(risk.length ? '⛽ Low fuel: ' + risk.map(r => `${r.p.name} (${fmt(r.wk[cur.n - 1].need)} to go)`).join(', ') : 'Everyone is on pace 💪');
   }
-  if (S.outR.length) lines.push('', '🌌 Lost in space: ' + S.outR.map(r => `${r.p.name} (week ${r.status.week})`).join(', '));
+  if (S.outR.length) lines.push('', '🌙 Still walking in the Moonwalk Club: ' + S.outR.map(r => `${r.p.name} (out in week ${r.status.week}, ${fmt(r.total)})`).join(', '));
   lines.push('', `Team total: ${fmt(S.team)} steps, about ${fmt(S.team * 0.75 / 1000)} km`);
   if (T >= d.start && T <= d.end) lines.push(`${diff(T, d.end) + 1} days to go. Keep walking! 🚶`);
   return lines.join('\n');
@@ -813,7 +869,7 @@ function cheersBar(p) {
   const m = chMine();
   return `<div class="cheers" role="group" aria-label="Cheer for ${esc(p.name)}">${CHEER_EMOJI.map(([e, lab]) => {
     const n = chShown(p.name, e, m), done = !!m.taps[chKey(p.name, e)];
-    return `<button type="button" class="ch${done ? ' on' : ''}" data-w="${esc(p.name)}" data-e="${e}" aria-pressed="${done}" title="${done ? 'You sent this cheer today. Come back tomorrow for more.' : esc(lab) + ' for ' + esc(p.name)}"><span aria-hidden="true">${e}</span><b>${n || ''}</b><span class="vh">${esc(lab)}, ${n} so far</span></button>`;
+    return `<button type="button" class="ch${done ? ' on' : ''}" data-w="${esc(p.name)}" data-e="${e}" aria-pressed="${done}" title="${done ? 'You sent this cheer today. Come back tomorrow for more.' : esc(lab) + ' for ' + esc(p.name)}"><span aria-hidden="true">${e}</span><b aria-hidden="true">${n || ''}</b><span class="vh">${esc(lab)}, ${n} so far</span></button>`;
   }).join('')}</div>`;
 }
 async function loadCheers(cfg) {
@@ -955,8 +1011,8 @@ function renderEnter() {
 /* ---------- views ---------- */
 function route() {
   const h = location.hash.slice(1);
-  const tab = (h === 'enter' || h === 'add') ? 'enter' : 'lead';
-  for (const t of ['lead', 'enter']) document.body.classList.toggle('tab-' + t, t === tab);
+  const tab = (h === 'enter' || h === 'add') ? 'enter' : h === 'walking' ? 'walking' : 'lead';
+  for (const t of ['lead', 'enter', 'walking']) document.body.classList.toggle('tab-' + t, t === tab);
   document.body.classList.toggle('shot', h === 'board');
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   if (h === 'weekly') $('weeksBand').scrollIntoView();

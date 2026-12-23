@@ -1,115 +1,15 @@
 {
-  "title": "OFC \u2013 Orbital Fitness Challenge",
+  "title": "OFC – Orbital Fitness Challenge",
   "start": "2026-12-16",
   "end": "2027-01-16",
   "dailyAverage": 10000,
-  "sheetCsv": "",
+  "sheetCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTcREUzwsF8Q4mzV_FywVKGnWNvujIm62M9fwdULsQusH2AofkPoUVW-JzmFEZEwEH1Irw4hJ9NCdtf/pub?gid=0&single=true&output=csv",
   "formUrl": "",
-  "participants": [
-    {
-      "id": "p0",
-      "name": "Test Rocket",
-      "avatar": "Rocket",
-      "steps": {
-        "2026-12-16": 10300,
-        "2026-12-17": 10300
-      }
-    },
-    {
-      "id": "p1",
-      "name": "Test Stella",
-      "avatar": "Stella",
-      "steps": {
-        "2026-12-16": 9600,
-        "2026-12-17": 9600
-      }
-    },
-    {
-      "id": "p2",
-      "name": "Test Comet",
-      "avatar": "Comet",
-      "steps": {
-        "2026-12-16": 7400,
-        "2026-12-17": 7400
-      }
-    },
-    {
-      "id": "p3",
-      "name": "Test Bolt",
-      "avatar": "Bolt",
-      "steps": {
-        "2026-12-16": 6300,
-        "2026-12-17": 6300
-      }
-    },
-    {
-      "id": "p4",
-      "name": "Test Luna",
-      "avatar": "Luna",
-      "steps": {
-        "2026-12-16": 5950,
-        "2026-12-17": 5950
-      }
-    },
-    {
-      "id": "p5",
-      "name": "Test Orbit",
-      "avatar": "Orbit",
-      "steps": {
-        "2026-12-16": 5300,
-        "2026-12-17": 5300
-      }
-    },
-    {
-      "id": "p6",
-      "name": "Test Nova",
-      "avatar": "Nova",
-      "steps": {
-        "2026-12-16": 5150,
-        "2026-12-17": 5150
-      }
-    },
-    {
-      "id": "p7",
-      "name": "Test Astro",
-      "avatar": "Astro",
-      "steps": {
-        "2026-12-16": 5100,
-        "2026-12-17": 5100
-      }
-    },
-    {
-      "id": "p8",
-      "name": "Test Quasar",
-      "avatar": "Quasar",
-      "steps": {
-        "2026-12-16": 4100,
-        "2026-12-17": 4100
-      }
-    },
-    {
-      "id": "p9",
-      "name": "Test Blaze",
-      "avatar": "Blaze",
-      "steps": {
-        "2026-12-16": 3200,
-        "2026-12-17": 3200
-      }
-    },
-    {
-      "id": "p10",
-      "name": "Test Turbo",
-      "avatar": "Turbo",
-      "steps": {
-        "2026-12-16": 2500,
-        "2026-12-17": 2500
-      }
-    }
-  ],
+  "participants": [],
   "cheers": {
-    "form": "https://example.invalid/formResponse",
-    "walker": "entry.1",
-    "reaction": "entry.2",
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSeHPkWaeDWd8OgptLa7BFPVshrztmWsbtGtFjqkSr1uVkg35Q/formResponse",
+    "walker": "entry.2125501231",
+    "reaction": "entry.1276566356",
     "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE6ETfUdPD5iiE1_cqST3qnQK9lk4z50QAc6tI9mRdo4AaSC52yDU1nPGUejs6WSun8vrPYZE4Ce1p/pub?gid=1260618922&single=true&output=csv"
   }
 }
