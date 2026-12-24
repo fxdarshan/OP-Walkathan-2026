@@ -629,7 +629,7 @@ function fringe(a, d) {
     case 'cap': case 'beanie': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .55)} Q32 ${f1(fy - fh * .4)} ${x0} ${f1(fy - fh * .55)}Z" ${f}/>`; break;
     default: o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .5)} Q${f1(32 + fw * .3)} ${f1(fy - fh * .32)} ${f1(32 - fw * .1)} ${f1(fy - fh * .6)} Q${f1(32 - fw * .5)} ${f1(fy - fh * .3)} ${x0} ${f1(fy - fh * .45)}Z" ${f}/>`;
   }
-  if (a.beard) o += `<path d="M${x0} ${f1(fy + fh * .3)} Q${f1(32 - fw * .5)} ${f1(fy + fh * .6)} 32 ${f1(fy + fh * .92)} Q${f1(32 + fw * .5)} ${f1(fy + fh * .6)} ${x1} ${f1(fy + fh * .3)} V${f1(fy + fh + 2)} H${x0}Z" ${f}/>`;
+  if (a.beard) o += `<path d="M${x0} ${f1(fy + fh * .15)} Q${f1(32 - fw * .5)} ${f1(fy + fh * .5)} 32 ${f1(fy + fh * .8)} Q${f1(32 + fw * .5)} ${f1(fy + fh * .5)} ${x1} ${f1(fy + fh * .15)} V${f1(fy + fh + 2)} H${x0}Z" ${f}/>`;
   return o;
 }
 function blobFace(a, d, mood) {
