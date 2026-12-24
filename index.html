@@ -77,8 +77,8 @@ a{color:inherit}
 .empty h3{font-size:28px;margin:8px 0 6px}
 
 /* avatars and badges */
-.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:18px;color:#fff;position:relative}
-.av.lg{width:64px;height:64px;font-size:24px}
+.av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:18px;color:#fff;position:relative}
+.av.lg{width:96px;height:96px;font-size:30px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:4px 12px 4px 8px;border-radius:999px;white-space:nowrap}
 .badge i{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block}
 .s-track{background:var(--space);color:#fff}.s-risk{background:var(--sun);color:#141634}.s-out{background:var(--out);color:#fff}.s-ready{background:var(--coral);color:#141634}.s-finished{background:var(--gold);color:#141634}
@@ -87,7 +87,7 @@ a{color:inherit}
 #board{display:grid;gap:12px}
 .rowbox{border:2px solid var(--line);border-radius:22px;background:var(--bg)}
 .row{border-radius:20px}
-.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 46px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 14px}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 56px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 14px}
 .row summary::-webkit-details-marker{display:none}
 .rk{font-family:Fredoka,sans-serif;font-weight:700;font-size:30px;text-align:center;line-height:1}
 .mv{display:block;font-size:12px;font-weight:800;font-family:Nunito,sans-serif}
@@ -174,48 +174,54 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @media(prefers-reduced-motion:reduce){.tw{animation:none}}
 
 /* race */
-.race{position:relative;margin:6px 0 4px;border-radius:18px;background:#c4563f;background-image:repeating-linear-gradient(to bottom,transparent 0 74px,rgba(255,255,255,.7) 74px 76px);padding:0;overflow:hidden;min-height:120px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
-.race .lane{position:absolute;left:0;right:0;height:76px}
+.race{position:relative;margin:6px 0 4px;border-radius:18px;background:#c4563f;background-image:repeating-linear-gradient(to bottom,transparent 0 98px,rgba(255,255,255,.7) 98px 100px);padding:0;overflow:hidden;min-height:120px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+.race .lane{position:absolute;left:0;right:0;height:100px}
 .race .lane span{position:absolute;left:7px;top:50%;transform:translateY(-50%);font:700 13px Fredoka,sans-serif;color:rgba(255,255,255,.75)}
 .race .finish{position:absolute;top:0;bottom:0;right:10px;width:12px;background:repeating-conic-gradient(#fff 0 25%,#141634 0 50%) 0 0/12px 12px;opacity:.9}
-.rn{position:absolute;left:calc(24px + (100% - 132px) * var(--x) / 84);width:54px;height:76px}
+.rn{position:absolute;left:calc(20px + (100% - 152px) * var(--x) / 84);width:70px;height:100px}
 .rn.go{transition:left 1.8s cubic-bezier(.3,.7,.3,1),top 1.1s ease-in-out}
-.rn .runner{position:absolute;bottom:2px;left:0;width:54px;height:88px;overflow:visible;z-index:1}
-.rn .tag{position:absolute;top:50%;left:56px;transform:translateY(-50%);white-space:nowrap;font:600 12px/1.25 Nunito,sans-serif;color:#fff;background:rgba(20,22,52,.74);padding:3px 8px;border-radius:9px;z-index:2}
-.rn.far .tag{left:auto;right:58px;text-align:right}
+.rn .runner{position:absolute;bottom:0;left:0;width:70px;height:114px;overflow:visible;z-index:1}
+.rn .tag{position:absolute;top:56%;left:70px;transform:translateY(-50%);white-space:nowrap;font:600 12px/1.25 Nunito,sans-serif;color:#fff;background:rgba(20,22,52,.74);padding:3px 8px;border-radius:9px;z-index:2}
+.rn.far .tag{left:auto;right:70px;text-align:right}
 .rn .tag span{display:block}.rn .tag b{font-family:Fredoka,sans-serif;color:var(--sun)}.rn .tag small{opacity:.85;font-size:11px}
 .rn .tag em{display:block;font:600 11px Fredoka,sans-serif;font-style:normal;color:#7ef0d8}.rn .tag em.lead{color:var(--sun)}
-.rn .zoom{position:absolute;left:-14px;top:38px;width:22px;height:26px}
+.rn .zoom{position:absolute;left:-16px;top:52px;width:22px;height:26px}
 .rn .zoom b{position:absolute;right:0;height:3px;border-radius:2px;background:rgba(255,255,255,.85)}
 .rn .zoom b:nth-child(1){top:2px;width:14px}.rn .zoom b:nth-child(2){top:11px;width:20px}.rn .zoom b:nth-child(3){top:20px;width:11px}
-.rn .pass{position:absolute;top:-2px;left:54px;white-space:nowrap;font:700 12px Fredoka,sans-serif;background:var(--sun);color:#141634;padding:1px 8px;border-radius:10px;opacity:0;z-index:3}
-.rn.far .pass{left:auto;right:56px}.rn.far .zoom{display:none}
+.rn .pass{position:absolute;top:4px;left:68px;white-space:nowrap;font:700 12px Fredoka,sans-serif;background:var(--sun);color:#141634;padding:1px 8px;border-radius:10px;opacity:0;z-index:3}
+.rn.far .pass{left:auto;right:68px}.rn.far .zoom{display:none}
 .race-empty{display:flex;align-items:flex-end;gap:6px;padding:16px 18px;color:#fff}
-.race-empty .runner{width:42px;height:68px;flex:none}.race-empty p{margin:0 0 6px 8px;font-weight:600}
+.race-empty .runner{width:56px;height:91px;flex:none}.race-empty p{margin:0 0 6px 8px;font-weight:600}
 .race-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:14px;color:var(--soft)}
-.race-key span{display:inline-flex;align-items:center}.race-key i{display:inline-block;width:26px;height:26px;margin-right:6px;flex:none}.race-key i svg{width:100%;height:100%}
-.runner .lg,.runner .arm,.runner .body,.runner .hd,.runner .belly{transform-box:view-box}
+.race-key span{display:inline-flex;align-items:center}.race-key i{display:inline-block;width:34px;height:34px;margin-right:6px;flex:none}.race-key i svg{width:100%;height:100%}
+.runner .lg,.runner .arm,.runner .body,.runner .hd,.runner .belly,.runner .hop,.runner .pony{transform-box:view-box}
+.runner .shd{transform-box:fill-box;transform-origin:center}
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:10px}
 .runner.idle .lg.a{transform:rotate(-24deg)}.runner.idle .lg.b{transform:rotate(26deg)}.runner.idle .arm.a{transform:rotate(38deg)}.runner.idle .arm.b{transform:rotate(-40deg)}
 .gallery figure{margin:0;text-align:center;background:var(--panel);border-radius:14px;padding:8px 4px 6px}
-.gallery svg{width:58px;height:94px;display:block;margin:0 auto}
+.gallery svg{width:70px;height:114px;display:block;margin:0 auto;overflow:visible}
 .gallery figcaption{font:600 13px Fredoka,sans-serif}
 .av.face{overflow:hidden}.av.face svg{width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:no-preference){
-.rn .runner .lg.a,.rn .runner .arm.b{animation:jA .6s ease-in-out infinite}
-.rn .runner .lg.b,.rn .runner .arm.a{animation:jB .6s ease-in-out infinite}
-.rn .runner .body,.rn .runner .hd{animation:bob .3s ease-in-out infinite alternate}
-.rn .runner .belly{animation:jig .3s ease-in-out infinite alternate}
-.rn.m-sweaty .runner{transform:rotate(4deg);transform-origin:50% 100%}
-.rn.m-fresh .runner .lg.a,.rn.m-fresh .runner .arm.b{animation:wA 1.15s ease-in-out infinite}
-.rn.m-fresh .runner .lg.b,.rn.m-fresh .runner .arm.a{animation:wB 1.15s ease-in-out infinite}
-.rn.m-fresh .runner .body,.rn.m-fresh .runner .hd,.rn.m-fresh .runner .belly{animation-duration:.575s}
-.rn.m-fresh .runner .hd{animation-name:nod;transform-origin:32px 40px}
-.rn.m-tired .runner .lg.a,.rn.m-tired .runner .arm.b{animation:sA .32s linear infinite}
-.rn.m-tired .runner .lg.b,.rn.m-tired .runner .arm.a{animation:sB .32s linear infinite}
-.rn.m-tired .runner .body,.rn.m-tired .runner .hd,.rn.m-tired .runner .belly{animation-duration:.16s}
-.rn.m-tired .runner{transform:rotate(12deg);transform-origin:50% 100%}
+.rn .runner .hop{animation:hopF .58s ease-in-out infinite}
+.rn .runner .shd{animation:shd .58s ease-in-out infinite}
+.rn .runner .belly{animation:tum .29s ease-in-out infinite alternate}
+.rn .runner .pony{animation:pony .58s ease-in-out infinite}
+.rn .runner .lg.a,.rn .runner .arm.b{animation:wA 1.16s ease-in-out infinite}
+.rn .runner .lg.b,.rn .runner .arm.a{animation:wB 1.16s ease-in-out infinite}
+.rn.m-sweaty .runner{transform:rotate(5deg);transform-origin:50% 100%}
+.rn.m-sweaty .runner .hop,.rn.m-sweaty .runner .shd,.rn.m-sweaty .runner .pony{animation-duration:.38s}.rn.m-sweaty .runner .hop{animation-name:hopS}
+.rn.m-sweaty .runner .belly{animation-duration:.19s}
+.rn.m-sweaty .runner .lg.a,.rn.m-sweaty .runner .arm.b{animation:jA .76s ease-in-out infinite}
+.rn.m-sweaty .runner .lg.b,.rn.m-sweaty .runner .arm.a{animation:jB .76s ease-in-out infinite}
+.rn.m-tired .runner{transform:rotate(10deg);transform-origin:50% 100%}
+.rn.m-tired .runner .hop,.rn.m-tired .runner .shd,.rn.m-tired .runner .pony{animation-duration:.26s}.rn.m-tired .runner .hop{animation-name:hopT}
+.rn.m-tired .runner .belly{animation-duration:.13s}
+.rn.m-tired .runner .lg.a,.rn.m-tired .runner .arm.b{animation:sA .52s linear infinite}
+.rn.m-tired .runner .lg.b,.rn.m-tired .runner .arm.a{animation:sB .52s linear infinite}
+.gallery .runner .hop{animation:hopF 1.2s ease-in-out infinite}.gallery .runner .belly{animation:tum .6s ease-in-out infinite alternate}
+.gallery figure:nth-child(2n) .runner .hop{animation-delay:-.4s}.gallery figure:nth-child(3n) .runner .hop{animation-delay:-.8s}
 .rn .zoom b{animation:zoom .4s linear infinite}.rn .zoom b:nth-child(2){animation-delay:.13s}.rn .zoom b:nth-child(3){animation-delay:.26s}
 .rn .spark{animation:twinkle 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .rn .pass{animation:passpop 3.6s ease .9s both}
@@ -226,6 +232,12 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @keyframes jB{0%,100%{transform:rotate(28deg)}50%{transform:rotate(-30deg)}}
 @keyframes sA{0%,100%{transform:rotate(-46deg)}50%{transform:rotate(44deg)}}
 @keyframes sB{0%,100%{transform:rotate(44deg)}50%{transform:rotate(-46deg)}}
+@keyframes hopF{0%,100%{transform:translateY(0) scale(1.05,.95)}50%{transform:translateY(-7px) scale(.97,1.04)}}
+@keyframes hopS{0%,100%{transform:translateY(0) scale(1.08,.92)}45%{transform:translateY(-13px) scale(.95,1.06)}}
+@keyframes hopT{0%,100%{transform:translateY(0) scale(1.12,.88)}40%{transform:translateY(-20px) scale(.92,1.09)}}
+@keyframes tum{from{transform:scale(1,1)}to{transform:scale(1.1,.88)}}
+@keyframes shd{50%{transform:scale(.68);opacity:.08}}
+@keyframes pony{50%{transform:rotate(-14deg)}}
 @keyframes jig{from{transform:scale(1,1)}to{transform:scale(1.06,.94)}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
 @keyframes nod{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-1.5px) rotate(2deg)}}
@@ -239,8 +251,8 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 .tabrow a.on .cnt:not(:empty){background:rgba(20,22,52,.14)}
 .moon{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;padding:26px 14px 34px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 85% 12%,#fff6c9 0 26px,transparent 27px),radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 25% 55%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 92% 60%,#fff 50%,transparent 51%),linear-gradient(#141634,#2a2f74);color:#fff}
 .moon::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:110px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#b9bbd0 0 9px,transparent 10px),radial-gradient(circle at 62% 22%,#b9bbd0 0 6px,transparent 7px),#d9dbeb}
-.moon .mw{position:relative;z-index:1;margin:0;width:104px;text-align:center}
-.moon .mw svg{width:62px;height:100px;display:block;margin:0 auto;overflow:visible}
+.moon .mw{position:relative;z-index:1;margin:0;width:112px;text-align:center}
+.moon .mw svg{width:76px;height:124px;display:block;margin:0 auto;overflow:visible}
 .moon figcaption{display:block;font:600 12px/1.25 Nunito,sans-serif;background:rgba(20,22,52,.74);border-radius:10px;padding:4px 6px;margin-top:2px}
 .moon figcaption b{display:block;font:700 14px Fredoka,sans-serif;color:var(--sun)}
 .moon figcaption span{display:block}
@@ -396,7 +408,8 @@ function weeksOf(cfg) {
 const avgOf = cfg => Number(cfg.dailyAverage) || 10000;
 const riskOf = cfg => Math.round(avgOf(cfg) * 1.25);
 function minFor(w, cfg) { return avgOf(cfg) * w.len; }
-function evalP(p, cfg, weeks, t) {
+// A week is judged once its last day is in the step log, or two days after it ends at the latest.
+function evalP(p, cfg, weeks, t, last = '') {
   const st = p.steps || {};
   let total = 0;
   for (const k in st) if (k >= cfg.start && k <= cfg.end) total += Number(st[k]) || 0;
@@ -408,7 +421,7 @@ function evalP(p, cfg, weeks, t) {
     if (t < w.start) state = 'upcoming';
     else if (min == null) state = t > w.end ? 'done' : 'open';
     else if (sum >= min) state = 'met';
-    else if (t > w.end) state = 'missed';
+    else if (t > w.end && (last >= w.end || t > addDays(w.end, 1))) state = 'missed';
     else {
       need = min - sum;
       const left = Math.max(1, diff(t, w.end) + 1);
@@ -427,14 +440,14 @@ function evalP(p, cfg, weeks, t) {
 }
 function standings(d, t) {
   const weeks = weeksOf(d);
-  const all = (d.participants || []).map(p => evalP(p, d, weeks, t));
+  let last = '';
+  for (const p of d.participants || []) for (const k in (p.steps || {})) if (k > last && k <= d.end && (Number(p.steps[k]) || 0) > 0) last = k;
+  const all = (d.participants || []).map(p => evalP(p, d, weeks, t, last));
   const inR = all.filter(r => r.status.k !== 'out').sort((a, b) => b.total - a.total || a.p.name.localeCompare(b.p.name));
   const outR = all.filter(r => r.status.k === 'out').sort((a, b) => b.total - a.total);
   let rank = 0, prev = null;
   inR.forEach((r, i) => { if (r.total !== prev) { rank = i + 1; prev = r.total; } r.rank = rank; });
   const team = all.reduce((s, r) => s + r.total, 0);
-  let last = '';
-  for (const p of d.participants || []) for (const k in (p.steps || {})) if (k > last && k <= d.end && (Number(p.steps[k]) || 0) > 0) last = k;
   return {weeks, inR, outR, all, team, last};
 }
 
@@ -558,30 +571,127 @@ const headFront = (a, mood) => skull(a) + face(a, mood) + hairFront(a);
 const head = (a, mood) => hairBack(a) + headFront(a, mood);
 const headAt = (a, cy, k, inner) => `<g transform="translate(32 ${cy.toFixed(1)}) scale(${(k * a.sx).toFixed(3)} ${(k * a.sy).toFixed(3)}) translate(-32 -22)">${inner}</g>`;
 const limb = (d, skin, w = 4) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="${w}" stroke-linecap="round"/>`;
-// A whole runner, mid-stride, feet on the ground at the bottom. mood: fresh, sweaty or tired.
-// Everyone is drawn at the same scale, so tall ones really are taller.
+/* ---------- round plush runners (v3) ----------
+   Each walker is a chubby, toy-like blob in their own colour: a hood with a face window,
+   big shiny eyes, rosy cheeks, a bouncy tummy, nubby arms and stubby legs in sneakers.
+   Height, width, hair, skin and accessories come from the character list above. */
+let UID = 0;
+const f1 = n => +n.toFixed(1);
+function dims(a) {
+  const W = 22.5 + (a.w - 12) * .4;                                      // half width, 22.5..29
+  const T = Math.max(20, Math.min(36, 37 - (a.L - 7) * .55 - (a.th - 12) * .3)); // top of the hood
+  const B = 86, H = B - T;
+  const fy = T + H * .37, fw = W * .76, fh = Math.max(12.5, H * .24);
+  return {W, T, B, H, fy, fw, fh};
+}
+const lighten = (c, k) => `color-mix(in srgb, ${c} ${100 - k}%, #ffffff)`;
+function eggPath(W, T, B) {
+  const H = B - T;
+  return `M32 ${f1(T)} C${f1(32 + W * .9)} ${f1(T)} ${f1(32 + W)} ${f1(T + H * .42)} ${f1(32 + W)} ${f1(T + H * .64)} C${f1(32 + W)} ${f1(B - 3)} ${f1(32 + W * .62)} ${B} 32 ${B} C${f1(32 - W * .62)} ${B} ${f1(32 - W)} ${f1(B - 3)} ${f1(32 - W)} ${f1(T + H * .64)} C${f1(32 - W)} ${f1(T + H * .42)} ${f1(32 - W * .9)} ${f1(T)} 32 ${f1(T)}Z`;
+}
+// hair or hats that stick out of the hood: behind (back) or in front (front)
+function hoodBack(a, d) {
+  const {W, T} = d, c = a.hc, s = `fill="${c}" stroke="${INK}" stroke-width="2"`;
+  if (a.hair === 'afro') return `<circle cx="${f1(32 - W * .55)}" cy="${f1(T + 6)}" r="9" ${s}/><circle cx="${f1(32 + W * .55)}" cy="${f1(T + 6)}" r="9" ${s}/><circle cx="32" cy="${f1(T - 1)}" r="10" ${s}/>`;
+  if (a.hair === 'topknot') return `<circle cx="32" cy="${f1(T - 3)}" r="6.5" ${s}/>`;
+  if (a.hair === 'ponytail') return `<path class="pony" style="transform-origin:${f1(32 + W * .5)}px ${f1(T + 9)}px" d="M${f1(32 + W * .45)} ${f1(T + 6)} Q${f1(32 + W + 14)} ${f1(T + 2)} ${f1(32 + W + 8)} ${f1(T + 26)} Q${f1(32 + W + 2)} ${f1(T + 15)} ${f1(32 + W * .6)} ${f1(T + 14)}Z" ${s} stroke-linejoin="round"/>`;
+  if (a.hair === 'long') return `<path d="M${f1(32 - W * .8)} ${f1(T + 10)} Q${f1(32 - W - 5)} ${f1(T + 30)} ${f1(32 - W + 1)} ${f1(T + 40)} L${f1(32 - W * .6)} ${f1(T + 26)}Z M${f1(32 + W * .8)} ${f1(T + 10)} Q${f1(32 + W + 5)} ${f1(T + 30)} ${f1(32 + W - 1)} ${f1(T + 40)} L${f1(32 + W * .6)} ${f1(T + 26)}Z" ${s} stroke-linejoin="round"/>`;
+  return '';
+}
+function hoodFront(a, d) {
+  const {W, T, fy, fw, fh} = d, c = a.hc, s = `fill="${c}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"`;
+  let o = '';
+  switch (a.hair) {
+    case 'mohawk': o += `<path d="M24 ${f1(T + 3)} L26 ${f1(T - 8)} L29.5 ${f1(T + 1)} L32 ${f1(T - 11)} L34.5 ${f1(T + 1)} L38 ${f1(T - 8)} L40 ${f1(T + 3)}Z" ${s}/>`; break;
+    case 'spiky': o += `<path d="M22 ${f1(T + 5)} Q20 ${f1(T - 4)} 26 ${f1(T - 6)} Q25 ${f1(T - 1)} 29 ${f1(T + 1)} Q29 ${f1(T - 8)} 35 ${f1(T - 9)} Q33 ${f1(T - 3)} 36 ${f1(T + 1)} Q38 ${f1(T - 6)} 43 ${f1(T - 4)} Q40 ${f1(T)} 42 ${f1(T + 5)}Z" ${s}/>`; break;
+    case 'cap': o += `<path d="M${f1(32 - W * .78)} ${f1(T + 9)} Q${f1(32 - W * .7)} ${f1(T - 4)} 32 ${f1(T - 4)} Q${f1(32 + W * .7)} ${f1(T - 4)} ${f1(32 + W * .78)} ${f1(T + 9)}Z" ${s}/><path d="M${f1(32 + W * .55)} ${f1(T + 7)} Q${f1(32 + W + 10)} ${f1(T + 6)} ${f1(32 + W + 12)} ${f1(T + 10)} Q${f1(32 + W + 4)} ${f1(T + 12)} ${f1(32 + W * .55)} ${f1(T + 10)}Z" ${s}/><circle cx="32" cy="${f1(T - 4)}" r="2" fill="${INK}"/>`; break;
+    case 'beanie': o += `<path d="M${f1(32 - W * .8)} ${f1(T + 10)} Q${f1(32 - W * .72)} ${f1(T - 3)} 32 ${f1(T - 3)} Q${f1(32 + W * .72)} ${f1(T - 3)} ${f1(32 + W * .8)} ${f1(T + 10)}Z" ${s}/><rect x="${f1(32 - W * .86)}" y="${f1(T + 6)}" width="${f1(W * 1.72)}" height="7" rx="3.5" ${s}/><circle cx="32" cy="${f1(T - 6)}" r="5" ${s}/>`; break;
+    case 'messy': o += `<path d="M25 ${f1(T + 3)} Q22 ${f1(T - 6)} 29 ${f1(T - 3)} Q31 ${f1(T - 10)} 36 ${f1(T - 4)} Q42 ${f1(T - 7)} 40 ${f1(T + 3)}Z" ${s}/>`; break;
+    case 'flattop': o += `<rect x="24" y="${f1(T - 6)}" width="16" height="9" rx="2" ${s}/>`; break;
+    case 'bald': break;
+    default: o += `<path d="M29 ${f1(T + 2)} Q27 ${f1(T - 7)} 34 ${f1(T - 8)} Q31 ${f1(T - 4)} 35 ${f1(T + 2)}Z" ${s}/>`;
+  }
+  if (a.band && a.hair !== 'cap') o += `<path d="M${f1(32 - W * .8)} ${f1(T + 9)} Q32 ${f1(T + 2)} ${f1(32 + W * .8)} ${f1(T + 9)}" fill="none" stroke="${a.band}" stroke-width="3.6" stroke-linecap="round"/>`;
+  if (a.she) o += `<g transform="translate(${f1(32 + W * .5)} ${f1(T + 5)}) rotate(20)"><path d="M0 0 L-5 -4 L-5 4Z M0 0 L5 -4 L5 4Z" fill="#ff5fa2" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><circle r="1.6" fill="#ffd23f" stroke="${INK}" stroke-width="1"/></g>`;
+  if (a.phones) o += `<path d="M${f1(32 - W * .92)} ${f1(fy)} Q${f1(32 - W * .95)} ${f1(T - 5)} 32 ${f1(T - 5)} Q${f1(32 + W * .95)} ${f1(T - 5)} ${f1(32 + W * .92)} ${f1(fy)}" fill="none" stroke="${INK}" stroke-width="2.6"/><rect x="${f1(32 - W - 3)}" y="${f1(fy - 6)}" width="7" height="12" rx="3.5" fill="${a.phones}" stroke="${INK}" stroke-width="1.5"/><rect x="${f1(32 + W - 4)}" y="${f1(fy - 6)}" width="7" height="12" rx="3.5" fill="${a.phones}" stroke="${INK}" stroke-width="1.5"/>`;
+  return o;
+}
+// hair fringe, beard and the like, drawn inside the face window
+function fringe(a, d) {
+  const {fy, fw, fh} = d, c = a.hc, x0 = 32 - fw - 2, x1 = 32 + fw + 2, y0 = fy - fh - 2;
+  const f = `fill="${c}"`;
+  let o = '';
+  switch (a.hair) {
+    case 'bald': case 'mohawk': break;
+    case 'afro': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .3)} Q${f1(32 + fw * .7)} ${f1(fy - fh * .55)} ${f1(32 + fw * .4)} ${f1(fy - fh * .35)} Q32 ${f1(fy - fh * .7)} ${f1(32 - fw * .4)} ${f1(fy - fh * .35)} Q${f1(32 - fw * .7)} ${f1(fy - fh * .55)} ${x0} ${f1(fy - fh * .3)}Z" ${f}/>`; break;
+    case 'spiky': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .45)} L${f1(32 + fw * .55)} ${f1(fy - fh * .62)} L${f1(32 + fw * .3)} ${f1(fy - fh * .3)} L32 ${f1(fy - fh * .62)} L${f1(32 - fw * .3)} ${f1(fy - fh * .32)} L${f1(32 - fw * .6)} ${f1(fy - fh * .62)} L${x0} ${f1(fy - fh * .4)}Z" ${f}/>`; break;
+    case 'long': case 'ponytail': case 'part': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy + (a.hair === 'long' ? fh * .5 : -fh * .2))} Q${f1(32 + fw * .5)} ${f1(fy - fh * .75)} ${f1(32 + fw * .08)} ${f1(fy - fh * .78)} Q${f1(32 - fw * .5)} ${f1(fy - fh * .7)} ${x0} ${f1(fy + (a.hair === 'long' ? fh * .5 : -fh * .25))}Z" ${f}/>`; break;
+    case 'cap': case 'beanie': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .55)} Q32 ${f1(fy - fh * .4)} ${x0} ${f1(fy - fh * .55)}Z" ${f}/>`; break;
+    default: o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .5)} Q${f1(32 + fw * .3)} ${f1(fy - fh * .32)} ${f1(32 - fw * .1)} ${f1(fy - fh * .6)} Q${f1(32 - fw * .5)} ${f1(fy - fh * .3)} ${x0} ${f1(fy - fh * .45)}Z" ${f}/>`;
+  }
+  if (a.beard) o += `<path d="M${x0} ${f1(fy + fh * .3)} Q${f1(32 - fw * .5)} ${f1(fy + fh * .6)} 32 ${f1(fy + fh * .92)} Q${f1(32 + fw * .5)} ${f1(fy + fh * .6)} ${x1} ${f1(fy + fh * .3)} V${f1(fy + fh + 2)} H${x0}Z" ${f}/>`;
+  return o;
+}
+function blobFace(a, d, mood) {
+  const {fy, fw, fh} = d, ex = fw * .44, ey = fy + fh * .02;
+  let o = '';
+  // cheeks
+  o += `<ellipse cx="${f1(32 - fw * .68)}" cy="${f1(fy + fh * .42)}" rx="3.4" ry="2.2" fill="#ff7a9a" opacity="${mood === 'tired' ? .75 : .55}"/><ellipse cx="${f1(32 + fw * .68)}" cy="${f1(fy + fh * .42)}" rx="3.4" ry="2.2" fill="#ff7a9a" opacity="${mood === 'tired' ? .75 : .55}"/>`;
+  if (a.freckles) o += [-1, 1].map(sg => `<circle cx="${f1(32 + sg * fw * .6)}" cy="${f1(fy + fh * .2)}" r=".8" fill="#b5651d"/><circle cx="${f1(32 + sg * fw * .72)}" cy="${f1(fy + fh * .28)}" r=".8" fill="#b5651d"/>`).join('');
+  // eyes
+  if (a.shades) o += `<path d="M${f1(32 - ex - 5)} ${f1(ey - 3.5)} H${f1(32 - 1.5)} Q${f1(32 - 1.5)} ${f1(ey + 4.5)} ${f1(32 - ex)} ${f1(ey + 4.5)} Q${f1(32 - ex - 5)} ${f1(ey + 4.5)} ${f1(32 - ex - 5)} ${f1(ey - 3.5)}Z M${f1(32 + 1.5)} ${f1(ey - 3.5)} H${f1(32 + ex + 5)} Q${f1(32 + ex + 5)} ${f1(ey + 4.5)} ${f1(32 + ex)} ${f1(ey + 4.5)} Q${f1(32 + 1.5)} ${f1(ey + 4.5)} ${f1(32 + 1.5)} ${f1(ey - 3.5)}Z" fill="${INK}"/><path d="M${f1(32 - ex - 3)} ${f1(ey - 2)} h3 M${f1(32 + ex - 2)} ${f1(ey - 2)} h3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`;
+  else if (mood === 'moon') o += [-1, 1].map(sg => `<path d="M${f1(32 + sg * ex - 3.2)} ${f1(ey + 1)} Q${f1(32 + sg * ex)} ${f1(ey - 3.4)} ${f1(32 + sg * ex + 3.2)} ${f1(ey + 1)}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+  else {
+    const ry = mood === 'tired' ? 3.4 : 4.1, rx = 3.3;
+    o += [-1, 1].map(sg => `<ellipse cx="${f1(32 + sg * ex)}" cy="${f1(ey)}" rx="${rx}" ry="${ry}" fill="${INK}"/><circle cx="${f1(32 + sg * ex + 1.1)}" cy="${f1(ey - 1.5)}" r="1.4" fill="#fff"/><circle cx="${f1(32 + sg * ex - 1.1)}" cy="${f1(ey + 1.6)}" r=".7" fill="#fff"/>`).join('');
+    if (a.she) o += [-1, 1].map(sg => `<path d="M${f1(32 + sg * (ex + 2.6))} ${f1(ey - 2.6)} l${sg * 1.8} -1.4 M${f1(32 + sg * (ex + 3.1))} ${f1(ey - .9)} l${sg * 2} -.4" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`).join('');
+  }
+  // brows: relaxed, set, or fired up
+  if (!a.shades) {
+    const by = ey - 6.2;
+    const br = mood === 'sweaty' ? [`M${f1(32 - ex - 3)} ${f1(by - .8)} L${f1(32 - ex + 3)} ${f1(by + .6)}`, `M${f1(32 + ex + 3)} ${f1(by - .8)} L${f1(32 + ex - 3)} ${f1(by + .6)}`]
+      : mood === 'tired' ? [`M${f1(32 - ex - 3.4)} ${f1(by - 1.6)} L${f1(32 - ex + 3)} ${f1(by + 1.2)}`, `M${f1(32 + ex + 3.4)} ${f1(by - 1.6)} L${f1(32 + ex - 3)} ${f1(by + 1.2)}`]
+      : [`M${f1(32 - ex - 3)} ${f1(by + .4)} Q${f1(32 - ex)} ${f1(by - 1.8)} ${f1(32 - ex + 3)} ${f1(by + .2)}`, `M${f1(32 + ex + 3)} ${f1(by + .4)} Q${f1(32 + ex)} ${f1(by - 1.8)} ${f1(32 + ex - 3)} ${f1(by + .2)}`];
+    o += `<path d="${br.join(' ')}" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/>`;
+  }
+  if (a.glasses) o += [-1, 1].map(sg => `<circle cx="${f1(32 + sg * ex)}" cy="${f1(ey)}" r="5.4" fill="none" stroke="${INK}" stroke-width="1.6"/>`).join('') + `<path d="M${f1(32 - ex + 5.4)} ${f1(ey)} H${f1(32 + ex - 5.4)}" stroke="${INK}" stroke-width="1.6"/>`;
+  // mouth
+  const my = fy + fh * .5, lip = '#7a1d3a';
+  if (mood === 'fresh' || mood === 'moon') o += `<path d="M27.6 ${f1(my - 1)} Q32 ${f1(my + 6.4)} 36.4 ${f1(my - 1)}Z" fill="${lip}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M29.6 ${f1(my + 2.6)} Q32 ${f1(my + 1)} 34.4 ${f1(my + 2.6)} Q32 ${f1(my + 4.4)} 29.6 ${f1(my + 2.6)}Z" fill="#ff6f8e"/>`;
+  else if (mood === 'sweaty') o += `<path d="M27.4 ${f1(my - 1)} Q32 ${f1(my + 5)} 36.6 ${f1(my - 1)}Z" fill="#fff" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M32 ${f1(my - .8)} V${f1(my + 1.9)}" stroke="${INK}" stroke-width=".8"/>`;
+  else o += `<ellipse cx="32" cy="${f1(my + 1.6)}" rx="4.2" ry="3.8" fill="${lip}" stroke="${INK}" stroke-width="1.3"/><ellipse cx="32" cy="${f1(my + 3.2)}" rx="2.4" ry="1.4" fill="#ff6f8e"/>`;
+  if (a.stache) o += `<path d="M27 ${f1(my - 1.6)} Q29.5 ${f1(my - 4.4)} 32 ${f1(my - 2.4)} Q34.5 ${f1(my - 4.4)} 37 ${f1(my - 1.6)} Q34.5 ${f1(my - 1)} 32 ${f1(my - 1.6)} Q29.5 ${f1(my - 1)} 27 ${f1(my - 1.6)}Z" fill="${a.stache}" stroke="${INK}" stroke-width=".9"/>`;
+  return o;
+}
+function blobParts(av, mood, legs = true) {
+  const a = av.a, d = dims(a), {W, T, B, H, fy, fw, fh} = d, shirt = av.shirt || a.shirt, sk = SKIN[a.skin];
+  const id = 'fw' + (++UID);
+  const egg = eggPath(W, T, B);
+  // arms: little nubs hanging from the shoulders, a dot of skin for a hand
+  const shY = T + H * .52;
+  const arm = (side, cls) => { const x = 32 + side * (W - 2.5);
+    return `<g class="arm ${cls}" style="transform-origin:${f1(x)}px ${f1(shY)}px"><ellipse cx="${f1(x + side * 2.4)}" cy="${f1(shY + 7)}" rx="5" ry="8.6" fill="${shirt}" stroke="${INK}" stroke-width="2"/><circle cx="${f1(x + side * 3)}" cy="${f1(shY + 14.5)}" r="3.4" fill="${sk}" stroke="${INK}" stroke-width="1.5"/></g>`; };
+  const leg = (side, cls) => { const x = 32 + side * W * .4;
+    return `<g class="lg ${cls}" style="transform-origin:${f1(x)}px ${B - 4}px"><rect x="${f1(x - 5)}" y="${B - 5}" width="10" height="13" rx="5" fill="${a.shorts}" stroke="${INK}" stroke-width="2"/><path d="M${f1(x - 5.4)} ${B + 12.6} Q${f1(x - 5.4)} ${B + 6} ${f1(x + 1)} ${B + 6} Q${f1(x + 8)} ${B + 6.4} ${f1(x + 8)} ${B + 12.6}Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${f1(x - 5)} ${B + 10.8} H${f1(x + 7.6)}" stroke="${a.phones || '#ff6a3d'}" stroke-width="1.4"/></g>`; };
+  const tumR = a.belly ? .72 : .6, tumY = T + H * .74;
+  const tummy = `<g class="belly" style="transform-origin:32px ${B}px"><ellipse cx="32" cy="${f1(tumY)}" rx="${f1(W * tumR)}" ry="${f1(H * .18)}" fill="#fff" opacity=".42"/><path d="M30.6 ${f1(tumY + 1)} q1.4 1.6 2.8 0" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round" opacity=".55"/></g>`;
+  const shine = `<ellipse cx="${f1(32 - W * .5)}" cy="${f1(T + H * .22)}" rx="${f1(W * .2)}" ry="${f1(H * .1)}" fill="#fff" opacity=".5" transform="rotate(-24 ${f1(32 - W * .5)} ${f1(T + H * .22)})"/><path d="${egg}" fill="none" stroke="${INK}" stroke-opacity=".12" stroke-width="7" transform="translate(2.6 2.6)" clip-path="url(#${id}b)"/>`;
+  const sweat = mood === 'sweaty' || mood === 'tired' ? `<path class="drop" d="M${f1(32 + W - 1)} ${f1(T + 6)} q-2.6 4 0 5.4 q2.6 -1.4 0 -5.4Z" fill="#4fc3f7" stroke="${INK}" stroke-width=".8"/>` + (mood === 'tired' ? `<path class="drop" d="M${f1(32 + W + 4)} ${f1(T + 14)} q-2 3 0 4.2 q2 -1.1 0 -4.2Z" fill="#4fc3f7" stroke="${INK}" stroke-width=".8"/>` : '') : '';
+  const defs = `<defs><clipPath id="${id}"><ellipse cx="32" cy="${f1(fy)}" rx="${f1(fw)}" ry="${f1(fh)}"/></clipPath><clipPath id="${id}b"><path d="${egg}"/></clipPath></defs>`;
+  const helm = mood === 'moon' ? helmet(32, fy - 1, Math.max(fw, fh) + 9, legs) : '';
+  const body = hoodBack(a, d) + arm(-1, 'b') + `<path d="${egg}" fill="${shirt}" stroke="${INK}" stroke-width="2.2"/>` + shine + tummy +
+    `<ellipse cx="32" cy="${f1(fy)}" rx="${f1(fw)}" ry="${f1(fh)}" fill="${sk}"/><g clip-path="url(#${id})">${fringe(a, d)}</g><ellipse cx="32" cy="${f1(fy)}" rx="${f1(fw)}" ry="${f1(fh)}" fill="none" stroke="${INK}" stroke-width="1.8"/>` +
+    blobFace(a, d, mood) + hoodFront(a, d) + arm(1, 'a') + sweat + helm;
+  return {d, defs, body, legs: legs ? leg(-1, 'b') + leg(1, 'a') : ''};
+}
+// A whole runner, feet on the ground at the bottom. mood: fresh, sweaty, tired or moon.
 function runnerSVG(av, mood = 'fresh', cls = '') {
-  const a = av.a, sk = SKIN[a.skin], shirt = av.shirt || a.shirt;
-  // Chibi build: shorter legs and bodies, bigger heads. Each character keeps its own height and width.
-  const L = Math.round(a.L * .72 + 3), th = Math.round(a.th * .82), w = a.w * .92;
-  const hip = 98 - L, top = hip - 2 - th, sh = top + 4;
-  const lw = w > 21 ? 5 : w < 14 ? 3.4 : 4;
-  const shoe = `<path d="M28.6 ${hip + L + 3.6} Q28.6 ${hip + L - 1.2} 33 ${hip + L - 1.2} Q40.6 ${hip + L - .4} 40.6 ${hip + L + 3.6}Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M31 ${hip + L + .4} L37.4 ${hip + L + 1.8}" stroke="${shirt}" stroke-width="1.8" stroke-linecap="round"/>`;
-  const leg = c => `<g class="lg ${c}" style="transform-origin:32px ${hip}px">${limb(`M32 ${hip} L32 ${hip + L}`, sk, lw)}${shoe}</g>`;
-  const armL = Math.max(8, Math.min(13, th * .78));
-  const arm = c => `<g class="arm ${c}" style="transform-origin:32px ${sh}px">${limb(`M32 ${sh} L32 ${sh + armL}`, sk, lw)}<circle cx="32" cy="${sh + armL + 1}" r="${lw / 2 + 1.7}" fill="${sk}" stroke="${INK}" stroke-width="1.5"/><path d="M${32 - lw / 2 - .6} ${sh + armL - 2.6} H${32 + lw / 2 + .6}" stroke="${a.band || '#fff'}" stroke-width="2.4"/></g>`;
-  const x0 = 32 - w / 2;
-  let torso = `<rect x="${x0}" y="${top}" width="${w}" height="${th}" rx="${Math.min(w, th) / 2.2}" fill="${shirt}" stroke="${INK}" stroke-width="2"/>`;
-  if (a.belly) torso += `<g class="belly" style="transform-origin:32px ${top + th}px"><ellipse cx="${32 + w * .12}" cy="${top + th * .62}" rx="${w * .5}" ry="${th * .46}" fill="${shirt}" stroke="${INK}" stroke-width="2"/><path d="M${32 + w * .1} ${top + th * .66} q1.6 1 0 2" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/></g>`;
-  else torso += `<rect x="${32 - w * .27}" y="${top + th * .26}" width="${w * .54}" height="${Math.max(6, th * .42)}" rx="1.6" fill="#fff" stroke="${INK}" stroke-width="1"/><path d="M32 ${top + th * .26 + 1.6} l1 2 2.2 .3 -1.6 1.5 .4 2.2 -2 -1.1 -2 1.1 .4 -2.2 -1.6 -1.5 2.2 -.3Z" fill="#ffd23f" stroke="${INK}" stroke-width=".5"/>`;
-  if (a.k === 'Turbo') torso += `<path d="M${x0 + 1} ${top + 2.4} H${x0 + w - 1}" stroke="#e63946" stroke-width="2.6"/>`;
-  const shorts = `<rect x="${x0 + .5}" y="${hip - 5}" width="${w - 1}" height="8.5" rx="3.5" fill="${a.shorts}" stroke="${INK}" stroke-width="2"/>`;
-  const k = (1 + (a.hs - 1) * .5) * 1.28, cy = top - 14 * k * a.sy + 4.5;
-  return `<svg class="runner ${cls}" viewBox="0 0 64 104" aria-hidden="true"><g class="hd">${headAt(a, cy, k, hairBack(a))}</g>${leg('b')}${arm('b')}<g class="body">${shorts}${torso}</g>${leg('a')}${arm('a')}<g class="hd">${headAt(a, cy, k, headFront(a, mood))}</g>${mood === 'moon' ? `<g class="hd">${headAt(a, cy, k, helmet(32, 19.5, 20.5))}</g>` : ''}</svg>`;
+  const {d, defs, body, legs} = blobParts(av, mood);
+  return `<svg class="runner blob ${cls}" viewBox="0 0 64 104" aria-hidden="true">${defs}<ellipse class="shd" cx="32" cy="${d.B + 13}" rx="${f1(d.W * .8)}" ry="2.6" fill="#000" opacity=".18"/><g class="hop" style="transform-origin:32px ${d.B + 13}px">${legs}${body}</g></svg>`;
 }
 // Head and shoulders only, for the podium and the leaderboard rows.
-const faceSVG = (av, mood = 'fresh') => `<svg viewBox="4 -4 56 56" aria-hidden="true"><rect x="${32 - av.a.w * .7}" y="36" width="${av.a.w * 1.4}" height="20" rx="8" fill="${av.shirt || av.a.shirt}" stroke="${INK}" stroke-width="2"/>${headAt(av.a, 22, 1, head(av.a, mood))}${mood === 'moon' ? headAt(av.a, 22, 1, helmet(32, 19.5, 20.5, false)) : ''}</svg>`;
-const avBg = av => `color-mix(in srgb, ${av.shirt || av.a.shirt} 28%, #ffffff)`;
+const faceSVG = (av, mood = 'fresh') => { const {d, defs, body} = blobParts(av, mood, false); return `<svg viewBox="${f1(32 - 28)} ${f1(d.fy - 25)} 56 56" aria-hidden="true">${defs}${body}</svg>`; };
+const avBg = av => `color-mix(in srgb, ${av.shirt || av.a.shirt} 16%, #ffffff)`;
 
 /* ---------- look and feel ---------- */
 const FUN = {ready:'On the launchpad', track:'In orbit', risk:'Low fuel', finished:'Landed'};
@@ -678,7 +788,7 @@ function drawRace(S) {
   const box = $('race'), top = S.inR.slice(0, 10);
   document.querySelectorAll('.race-key i[data-m]').forEach(i => { if (!i.firstChild) i.innerHTML = faceSVG({a: AV[0]}, i.dataset.m); });
   if (!top.length) { raceSig = ''; box.style.height = ''; box.innerHTML = `<div class="race-empty">${AUTO.slice(0, 3).map(a => runnerSVG({a}, 'fresh', 'idle')).join('')}<p>The runners line up here once walkers are added to the step log.</p></div>`; return; }
-  const lead = top[0].total, LANE = 76;
+  const lead = top[0].total, LANE = 100;
   const pos = top.map((r, i) => ({r, i, key: nameKey(r.p.name), y: i * LANE, x: lead > 0 ? 4 + 80 * r.total / lead : 4, mood: moodOf(r, lead)}));
   const sig = pos.map(p => p.key + ':' + p.y + ':' + p.x.toFixed(2) + ':' + p.mood + ':' + (p.r.p.av ? p.r.p.av.a.k + (p.r.p.av.shirt || '') : '')).join('|');
   if (sig === raceSig) return;
@@ -798,7 +908,7 @@ function render() {
     return `<div class="wcard${now ? ' now' : ''}"><div class="num">${wkName(w)}</div><div>${range(w.start, w.end)}</div><div class="need">${fmt(min)} steps in total</div><div class="cnt">${tally}</div></div>`;
   }).join('');
   const lastW = S.weeks[S.weeks.length - 1];
-  $('weekNote').textContent = 'Only the week’s total counts: ' + fmt(avgOf(data) * 7) + ' steps for a full week and ' + fmt(minFor(lastW, data)) + ' for the final ' + lastW.len + ' days. There is no daily minimum, so rest days are fine. A week is checked the day after it ends. Miss a week’s total and you are out of the prizes, but you keep walking in the Moonwalk Club. Steps entered late still count, so a walker who reaches the total after all is back in.';
+  $('weekNote').textContent = 'Only the week’s total counts: ' + fmt(avgOf(data) * 7) + ' steps for a full week and ' + fmt(minFor(lastW, data)) + ' for the final ' + lastW.len + ' days. There is no daily minimum, so rest days are fine. A week is checked as soon as its last day’s steps are in, or two days after it ends at the latest. Miss a week’s total and you are out of the prizes, but you keep walking in the Moonwalk Club. Steps entered late still count, so a walker who reaches the total after all is back in.';
   $('legend').innerHTML = [['track', 'In orbit', 'in the race and on pace'], ['risk', 'Low fuel', 'still in, but needs more than ' + fmt(riskOf(data)) + ' a day for the rest of the week'], ['out', 'Still walking', 'missed a weekly total, out of the prizes but still walking'], ['ready', 'On the launchpad', 'the challenge has not started'], ['finished', 'Landed', 'finished every week']].map(([k, n, t]) => `<span><span class="badge s-${k}"><i></i>${n}</span> <span class="small">${esc(t)}</span></span>`).join('');
 
   $('preview').textContent = standingsText(S);
