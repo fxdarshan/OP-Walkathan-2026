@@ -174,22 +174,22 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @media(prefers-reduced-motion:reduce){.tw{animation:none}}
 
 /* race */
-.race{position:relative;margin:6px 0 4px;border-radius:18px;background:#c4563f;background-image:repeating-linear-gradient(to bottom,transparent 0 98px,rgba(255,255,255,.7) 98px 100px);padding:0;overflow:hidden;min-height:120px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
-.race .lane{position:absolute;left:0;right:0;height:100px}
+.race{position:relative;margin:6px 0 4px;border-radius:18px;background:#c4563f;background-image:repeating-linear-gradient(to bottom,transparent 0 110px,rgba(255,255,255,.7) 110px 112px);padding:0;overflow:hidden;min-height:120px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+.race .lane{position:absolute;left:0;right:0;height:112px}
 .race .lane span{position:absolute;left:7px;top:50%;transform:translateY(-50%);font:700 13px Fredoka,sans-serif;color:rgba(255,255,255,.75)}
 .race .finish{position:absolute;top:0;bottom:0;right:10px;width:12px;background:repeating-conic-gradient(#fff 0 25%,#141634 0 50%) 0 0/12px 12px;opacity:.9}
-.rn{position:absolute;left:calc(20px + (100% - 152px) * var(--x) / 84);width:70px;height:100px}
+.rn{position:absolute;left:calc(18px + (100% - 162px) * var(--x) / 84);width:80px;height:112px}
 .rn.go{transition:left 1.8s cubic-bezier(.3,.7,.3,1),top 1.1s ease-in-out}
-.rn .runner{position:absolute;bottom:0;left:0;width:70px;height:114px;overflow:visible;z-index:1}
-.rn .tag{position:absolute;top:56%;left:70px;transform:translateY(-50%);white-space:nowrap;font:600 12px/1.25 Nunito,sans-serif;color:#fff;background:rgba(20,22,52,.74);padding:3px 8px;border-radius:9px;z-index:2}
-.rn.far .tag{left:auto;right:70px;text-align:right}
+.rn .runner{position:absolute;bottom:0;left:0;width:80px;height:130px;overflow:visible;z-index:1}
+.rn .tag{position:absolute;top:58%;left:78px;transform:translateY(-50%);white-space:nowrap;font:600 12px/1.25 Nunito,sans-serif;color:#fff;background:rgba(20,22,52,.74);padding:3px 8px;border-radius:9px;z-index:2}
+.rn.far .tag{left:auto;right:78px;text-align:right}
 .rn .tag span{display:block}.rn .tag b{font-family:Fredoka,sans-serif;color:var(--sun)}.rn .tag small{opacity:.85;font-size:11px}
 .rn .tag em{display:block;font:600 11px Fredoka,sans-serif;font-style:normal;color:#7ef0d8}.rn .tag em.lead{color:var(--sun)}
-.rn .zoom{position:absolute;left:-16px;top:52px;width:22px;height:26px}
+.rn .zoom{position:absolute;left:-14px;top:62px;width:22px;height:26px}
 .rn .zoom b{position:absolute;right:0;height:3px;border-radius:2px;background:rgba(255,255,255,.85)}
 .rn .zoom b:nth-child(1){top:2px;width:14px}.rn .zoom b:nth-child(2){top:11px;width:20px}.rn .zoom b:nth-child(3){top:20px;width:11px}
-.rn .pass{position:absolute;top:4px;left:68px;white-space:nowrap;font:700 12px Fredoka,sans-serif;background:var(--sun);color:#141634;padding:1px 8px;border-radius:10px;opacity:0;z-index:3}
-.rn.far .pass{left:auto;right:68px}.rn.far .zoom{display:none}
+.rn .pass{position:absolute;top:10px;left:76px;white-space:nowrap;font:700 12px Fredoka,sans-serif;background:var(--sun);color:#141634;padding:1px 8px;border-radius:10px;opacity:0;z-index:3}
+.rn.far .pass{left:auto;right:76px}.rn.far .zoom{display:none}
 .race-empty{display:flex;align-items:flex-end;gap:6px;padding:16px 18px;color:#fff}
 .race-empty .runner{width:56px;height:91px;flex:none}.race-empty p{margin:0 0 6px 8px;font-weight:600}
 .race-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:14px;color:var(--soft)}
@@ -788,7 +788,7 @@ function drawRace(S) {
   const box = $('race'), top = S.inR.slice(0, 10);
   document.querySelectorAll('.race-key i[data-m]').forEach(i => { if (!i.firstChild) i.innerHTML = faceSVG({a: AV[0]}, i.dataset.m); });
   if (!top.length) { raceSig = ''; box.style.height = ''; box.innerHTML = `<div class="race-empty">${AUTO.slice(0, 3).map(a => runnerSVG({a}, 'fresh', 'idle')).join('')}<p>The runners line up here once walkers are added to the step log.</p></div>`; return; }
-  const lead = top[0].total, LANE = 100;
+  const lead = top[0].total, LANE = 112;
   const pos = top.map((r, i) => ({r, i, key: nameKey(r.p.name), y: i * LANE, x: lead > 0 ? 4 + 80 * r.total / lead : 4, mood: moodOf(r, lead)}));
   const sig = pos.map(p => p.key + ':' + p.y + ':' + p.x.toFixed(2) + ':' + p.mood + ':' + (p.r.p.av ? p.r.p.av.a.k + (p.r.p.av.shirt || '') : '')).join('|');
   if (sig === raceSig) return;
