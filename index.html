@@ -174,7 +174,7 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @media(prefers-reduced-motion:reduce){.tw{animation:none}}
 
 /* race */
-.race{position:relative;margin:6px 0 4px;border-radius:18px;background:#c4563f;background-image:repeating-linear-gradient(to bottom,transparent 0 110px,rgba(255,255,255,.7) 110px 112px);padding:0;overflow:hidden;min-height:120px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+.race{position:relative;margin:6px 0 4px;border-radius:18px;background:#c4563f;background-image:repeating-linear-gradient(to bottom,transparent 0 110px,rgba(255,255,255,.7) 110px 112px);background-position:0 30px;padding:0;overflow:hidden;min-height:120px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
 .race .lane{position:absolute;left:0;right:0;height:112px}
 .race .lane span{position:absolute;left:7px;top:50%;transform:translateY(-50%);font:700 13px Fredoka,sans-serif;color:rgba(255,255,255,.75)}
 .race .finish{position:absolute;top:0;bottom:0;right:10px;width:12px;background:repeating-conic-gradient(#fff 0 25%,#141634 0 50%) 0 0/12px 12px;opacity:.9}
@@ -924,16 +924,16 @@ function drawRace(S) {
   const box = $('race'), top = S.inR.slice(0, 10);
   document.querySelectorAll('.race-key i[data-m]').forEach(i => { if (!i.firstChild) i.innerHTML = faceSVG({a: AV[0]}, i.dataset.m); });
   if (!top.length) { raceSig = ''; box.style.height = ''; box.innerHTML = `<div class="race-empty">${AUTO.slice(0, 3).map(a => runnerSVG({a}, 'fresh', 'idle')).join('')}<p>The runners line up here once walkers are added to the step log.</p></div>`; return; }
-  const lead = top[0].total, LANE = 112;
+  const lead = top[0].total, LANE = 112, HEAD = 30;
   const nRun = top.length;
   // fit: the leader is the leanest, the walker furthest back the roundest
-  const pos = top.map((r, i) => ({r, i, key: nameKey(r.p.name), y: i * LANE, x: lead > 0 ? 4 + 80 * r.total / lead : 4, mood: moodOf(r, lead), fit: nRun > 1 ? 1 - i / (nRun - 1) : 1}));
+  const pos = top.map((r, i) => ({r, i, key: nameKey(r.p.name), y: HEAD + i * LANE, x: lead > 0 ? 4 + 80 * r.total / lead : 4, mood: moodOf(r, lead), fit: nRun > 1 ? 1 - i / (nRun - 1) : 1}));
   const sig = pos.map(p => p.key + ':' + p.y + ':' + p.x.toFixed(2) + ':' + p.mood + ':' + (p.r.p.av ? p.r.p.av.a.k + (p.r.p.av.shirt || '') : '')).join('|');
   if (sig === raceSig) return;
   raceSig = sig;
   let before = {}; try { before = JSON.parse(lsGet(RACE_KEY) || '{}') || {}; } catch {}
   const showing = document.body.classList.contains('tab-lead') && !reduced();
-  const lanes = top.map((_, i) => `<div class="lane" style="top:${i * LANE}px"><span>${i + 1}</span></div>`).join('');
+  const lanes = top.map((_, i) => `<div class="lane" style="top:${HEAD + i * LANE}px"><span>${i + 1}</span></div>`).join('');
   let n = 0;
   const runners = pos.map(p => {
     const was = before[p.key], from = showing && was ? was : null;
@@ -946,7 +946,7 @@ function drawRace(S) {
       <div class="tag"><span><b>${p.r.rank}</b> ${esc(p.r.p.name)} <small>${short(p.r.total)}</small></span>${note}</div>
       ${passed && showing ? '<div class="pass">Overtake!</div>' : ''}</div>`;
   }).join('');
-  box.style.height = (top.length * LANE) + 'px';
+  box.style.height = (HEAD + top.length * LANE) + 'px';
   box.innerHTML = lanes + `<div class="finish" aria-hidden="true"></div>` + runners;
   box.setAttribute('aria-label', 'Race of the top ' + top.length + ': ' + pos.map(p => p.r.rank + '. ' + p.r.p.name + ', ' + fmt(p.r.total) + ' steps').join('; '));
   const moved = pos.some(p => before[p.key] && (before[p.key].x !== p.x || before[p.key].y !== p.y));
