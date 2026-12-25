@@ -204,22 +204,18 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 .gallery figcaption{font:600 13px Fredoka,sans-serif}
 .av.face{overflow:hidden}.av.face svg{width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:no-preference){
-.rn .runner .hop{animation:hopF .58s ease-in-out infinite}
-.rn .runner .shd{animation:shd .58s ease-in-out infinite}
-.rn .runner .belly{animation:tum .29s ease-in-out infinite alternate}
-.rn .runner .pony{animation:pony .58s ease-in-out infinite}
-.rn .runner .lg.a,.rn .runner .arm.b{animation:wA 1.16s ease-in-out infinite}
-.rn .runner .lg.b,.rn .runner .arm.a{animation:wB 1.16s ease-in-out infinite}
+.rn .runner .hop{animation:var(--hop,hopA) var(--hd,.5s) ease-in-out var(--dl,0s) infinite}
+.rn .runner .shd{animation:shd var(--hd,.5s) ease-in-out var(--dl,0s) infinite}
+.rn .runner .belly{animation:tum calc(var(--hd,.5s) / 2) ease-in-out var(--dl,0s) infinite alternate}
+.rn .runner .pony,.rn .runner .ear{animation:pony var(--hd,.5s) ease-in-out var(--dl,0s) infinite}
+.rn .runner .lg.a,.rn .runner .arm.b{animation:wA calc(var(--hd,.5s) * 2) ease-in-out var(--dl,0s) infinite}
+.rn .runner .lg.b,.rn .runner .arm.a{animation:wB calc(var(--hd,.5s) * 2) ease-in-out var(--dl,0s) infinite}
 .rn.m-sweaty .runner{transform:rotate(5deg);transform-origin:50% 100%}
-.rn.m-sweaty .runner .hop,.rn.m-sweaty .runner .shd,.rn.m-sweaty .runner .pony{animation-duration:.38s}.rn.m-sweaty .runner .hop{animation-name:hopS}
-.rn.m-sweaty .runner .belly{animation-duration:.19s}
-.rn.m-sweaty .runner .lg.a,.rn.m-sweaty .runner .arm.b{animation:jA .76s ease-in-out infinite}
-.rn.m-sweaty .runner .lg.b,.rn.m-sweaty .runner .arm.a{animation:jB .76s ease-in-out infinite}
+.rn.m-sweaty .runner .lg.a,.rn.m-sweaty .runner .arm.b{animation-name:jA}
+.rn.m-sweaty .runner .lg.b,.rn.m-sweaty .runner .arm.a{animation-name:jB}
 .rn.m-tired .runner{transform:rotate(10deg);transform-origin:50% 100%}
-.rn.m-tired .runner .hop,.rn.m-tired .runner .shd,.rn.m-tired .runner .pony{animation-duration:.26s}.rn.m-tired .runner .hop{animation-name:hopT}
-.rn.m-tired .runner .belly{animation-duration:.13s}
-.rn.m-tired .runner .lg.a,.rn.m-tired .runner .arm.b{animation:sA .52s linear infinite}
-.rn.m-tired .runner .lg.b,.rn.m-tired .runner .arm.a{animation:sB .52s linear infinite}
+.rn.m-tired .runner .lg.a,.rn.m-tired .runner .arm.b{animation-name:sA;animation-timing-function:linear}
+.rn.m-tired .runner .lg.b,.rn.m-tired .runner .arm.a{animation-name:sB;animation-timing-function:linear}
 .gallery .runner .hop{animation:hopF 1.2s ease-in-out infinite}.gallery .runner .belly{animation:tum .6s ease-in-out infinite alternate}
 .gallery figure:nth-child(2n) .runner .hop{animation-delay:-.4s}.gallery figure:nth-child(3n) .runner .hop{animation-delay:-.8s}
 .rn .zoom b{animation:zoom .4s linear infinite}.rn .zoom b:nth-child(2){animation-delay:.13s}.rn .zoom b:nth-child(3){animation-delay:.26s}
@@ -233,8 +229,10 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 @keyframes sA{0%,100%{transform:rotate(-46deg)}50%{transform:rotate(44deg)}}
 @keyframes sB{0%,100%{transform:rotate(44deg)}50%{transform:rotate(-46deg)}}
 @keyframes hopF{0%,100%{transform:translateY(0) scale(1.05,.95)}50%{transform:translateY(-7px) scale(.97,1.04)}}
-@keyframes hopS{0%,100%{transform:translateY(0) scale(1.08,.92)}45%{transform:translateY(-13px) scale(.95,1.06)}}
-@keyframes hopT{0%,100%{transform:translateY(0) scale(1.12,.88)}40%{transform:translateY(-20px) scale(.92,1.09)}}
+@keyframes hopA{0%,100%{transform:translateY(0) scale(1.08,.92)}50%{transform:translateY(calc(var(--hh,8px) * -1)) scale(.96,1.05)}}
+@keyframes hopB{0%,100%{transform:translateY(0) scale(1.08,.92)}22%{transform:translateY(calc(var(--hh,8px) * -.4)) scale(.98,1.02)}42%{transform:translateY(0) scale(1.1,.9)}70%{transform:translateY(calc(var(--hh,8px) * -1.15)) scale(.95,1.06) rotate(var(--tilt,4deg))}}
+@keyframes hopC{0%,100%{transform:translateY(0) scale(1.07,.93) rotate(calc(var(--tilt,4deg) * -1))}50%{transform:translateY(calc(var(--hh,8px) * -.85)) scale(.97,1.04) rotate(var(--tilt,4deg))}}
+@keyframes hopD{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(2px) scale(1.14,.86)}55%{transform:translateY(calc(var(--hh,8px) * -1.3)) scale(.92,1.1)}85%{transform:translateY(0) scale(1.12,.88)}}
 @keyframes tum{from{transform:scale(1,1)}to{transform:scale(1.1,.88)}}
 @keyframes shd{50%{transform:scale(.68);opacity:.08}}
 @keyframes pony{50%{transform:rotate(-14deg)}}
@@ -260,11 +258,11 @@ body.shot #share,body.shot #tabs,body.shot footer{display:none}
 .moon-empty{position:relative;z-index:1;margin:20px 0 40px;font-weight:700}
 .moon .runner .lg.a{transform:rotate(-16deg)}.moon .runner .lg.b{transform:rotate(18deg)}.moon .runner .arm.a{transform:rotate(-120deg)}.moon .runner .arm.b{transform:rotate(40deg)}
 @media(prefers-reduced-motion:no-preference){
-.moon .mw svg{animation:float 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
-.moon .runner .lg.a{animation:mlA 2.4s ease-in-out infinite}.moon .runner .lg.b{animation:mlB 2.4s ease-in-out infinite}
-.moon .runner .arm.a{animation:wave 1.2s ease-in-out infinite alternate}
+.moon .mw svg{animation:float var(--hd,3.2s) ease-in-out var(--dl,0s) infinite}
+.moon .runner .lg.a{animation:mlA calc(var(--hd,3s) * .7) ease-in-out var(--dl,0s) infinite}.moon .runner .lg.b{animation:mlB calc(var(--hd,3s) * .7) ease-in-out var(--dl,0s) infinite}
+.moon .runner .arm.a{animation:wave calc(var(--hd,3s) * .4) ease-in-out var(--dl,0s) infinite alternate}
 }
-@keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+@keyframes float{50%{transform:translateY(calc(var(--hh,12px) * -1)) rotate(var(--tilt,-3deg))}}
 @keyframes mlA{50%{transform:rotate(14deg)}}
 @keyframes mlB{50%{transform:rotate(-12deg)}}
 @keyframes wave{from{transform:rotate(-140deg)}to{transform:rotate(-105deg)}}
@@ -571,126 +569,256 @@ const headFront = (a, mood) => skull(a) + face(a, mood) + hairFront(a);
 const head = (a, mood) => hairBack(a) + headFront(a, mood);
 const headAt = (a, cy, k, inner) => `<g transform="translate(32 ${cy.toFixed(1)}) scale(${(k * a.sx).toFixed(3)} ${(k * a.sy).toFixed(3)}) translate(-32 -22)">${inner}</g>`;
 const limb = (d, skin, w = 4) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="${w}" stroke-linecap="round"/>`;
-/* ---------- round plush runners (v3) ----------
-   Each walker is a chubby, toy-like blob in their own colour: a hood with a face window,
-   big shiny eyes, rosy cheeks, a bouncy tummy, nubby arms and stubby legs in sneakers.
-   Height, width, hair, skin and accessories come from the character list above. */
+/* ---------- character runners (v4) ----------
+   Every avatar is its own original creature, each loosely styled after one of the organizer's
+   reference pictures (flat kawaii kid, dino hoodie, smooth bean, fuzzy cat-ear ball, puppy,
+   googly-eyed gobbler, antenna ninja, horned fluff monster, bunny, cloud in a beanie,
+   yarn-fluff, cool marshmallow, kitty, koala). Nothing is copied from a real mascot or brand.
+   fit goes from 0 (furthest from the finish: roundest and chubbiest) to 1 (leader: lean,
+   taller, V-shaped, with abs and little biceps). */
 let UID = 0;
-const f1 = n => +n.toFixed(1);
-function dims(a) {
-  const W = 22.5 + (a.w - 12) * .4;                                      // half width, 22.5..29
-  const T = Math.max(20, Math.min(36, 37 - (a.L - 7) * .55 - (a.th - 12) * .3)); // top of the hood
-  const B = 86, H = B - T;
-  const fy = T + H * .37, fw = W * .76, fh = Math.max(12.5, H * .24);
-  return {W, T, B, H, fy, fw, fh};
+const f1 = n => +(+n).toFixed(1);
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp01 = t => Math.max(0, Math.min(1, t));
+function mixHex(a, b, t) {
+  const p = h => { h = String(h).replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const x = p(a), y = p(b);
+  if (x.some(isNaN) || y.some(isNaN)) return a;
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
-const lighten = (c, k) => `color-mix(in srgb, ${c} ${100 - k}%, #ffffff)`;
-function eggPath(W, T, B) {
+const KIND = {Rocket: 'kid', Comet: 'dino', Bolt: 'bean', Nova: 'fuzz', Orbit: 'pup', Meteor: 'gobo', Astro: 'ninja', Zoom: 'horn', Pulsar: 'bunny', Quasar: 'cloud', Turbo: 'yarn', Blaze: 'mallow', Stella: 'kitty', Luna: 'koala'};
+const FURRY = {fuzz: 1, horn: 1, yarn: 1, koala: 1};
+function bodyColor(kind, base) {
+  switch (kind) {
+    case 'bean': return mixHex(base, '#ffffff', .35);
+    case 'cloud': return mixHex(base, '#ffffff', .8);
+    case 'mallow': return mixHex(base, '#fff6e6', .72);
+    case 'ninja': return mixHex(base, '#b9a6ff', .45);
+    case 'horn': return mixHex(base, '#ff6b6b', .6);
+    case 'yarn': return mixHex(base, '#ff8a3d', .62);
+    case 'bunny': return mixHex(base, '#ffffff', .4);
+    case 'kitty': return mixHex(base, '#ffffff', .22);
+    case 'koala': return mixHex(base, '#a7abc0', .5);
+    case 'fuzz': return mixHex(base, '#ffffff', .15);
+  }
+  return base;
+}
+function geo(a, kind, fit) {
+  const k = 1 - clamp01(fit);                                // 1 = chubbiest
+  const W0 = 20 + (a.w - 12) * .28;
+  let W = W0 * lerp(.96, 1.34, k);
+  const B = lerp(81, 86, k);                                  // lean ones stand on longer legs
+  let T = lerp(25, 34, k) - (a.L - 7) * .22;
+  if (kind === 'ninja' || kind === 'mallow') T -= 4;
+  if (kind === 'cloud' || kind === 'bean') W *= 1.06;
   const H = B - T;
-  return `M32 ${f1(T)} C${f1(32 + W * .9)} ${f1(T)} ${f1(32 + W)} ${f1(T + H * .42)} ${f1(32 + W)} ${f1(T + H * .64)} C${f1(32 + W)} ${f1(B - 3)} ${f1(32 + W * .62)} ${B} 32 ${B} C${f1(32 - W * .62)} ${B} ${f1(32 - W)} ${f1(B - 3)} ${f1(32 - W)} ${f1(T + H * .64)} C${f1(32 - W)} ${f1(T + H * .42)} ${f1(32 - W * .9)} ${f1(T)} 32 ${f1(T)}Z`;
+  return {k, W, T, B, H, v: clamp01(fit), fy: T + H * (kind === 'kid' ? .2 : .36)};
 }
-// hair or hats that stick out of the hood: behind (back) or in front (front)
-function hoodBack(a, d) {
-  const {W, T} = d, c = a.hc, s = `fill="${c}" stroke="${INK}" stroke-width="2"`;
-  if (a.hair === 'afro') return `<circle cx="${f1(32 - W * .55)}" cy="${f1(T + 6)}" r="9" ${s}/><circle cx="${f1(32 + W * .55)}" cy="${f1(T + 6)}" r="9" ${s}/><circle cx="32" cy="${f1(T - 1)}" r="10" ${s}/>`;
-  if (a.hair === 'topknot') return `<circle cx="32" cy="${f1(T - 3)}" r="6.5" ${s}/>`;
-  if (a.hair === 'ponytail') return `<path class="pony" style="transform-origin:${f1(32 + W * .5)}px ${f1(T + 9)}px" d="M${f1(32 + W * .45)} ${f1(T + 6)} Q${f1(32 + W + 14)} ${f1(T + 2)} ${f1(32 + W + 8)} ${f1(T + 26)} Q${f1(32 + W + 2)} ${f1(T + 15)} ${f1(32 + W * .6)} ${f1(T + 14)}Z" ${s} stroke-linejoin="round"/>`;
-  if (a.hair === 'long') return `<path d="M${f1(32 - W * .8)} ${f1(T + 10)} Q${f1(32 - W - 5)} ${f1(T + 30)} ${f1(32 - W + 1)} ${f1(T + 40)} L${f1(32 - W * .6)} ${f1(T + 26)}Z M${f1(32 + W * .8)} ${f1(T + 10)} Q${f1(32 + W + 5)} ${f1(T + 30)} ${f1(32 + W - 1)} ${f1(T + 40)} L${f1(32 + W * .6)} ${f1(T + 26)}Z" ${s} stroke-linejoin="round"/>`;
-  return '';
+function bodyPath(W, T, B, v) {
+  const H = B - T, yW = T + H * lerp(.66, .4, v), bw = W * lerp(.68, .5, v);
+  return `M32 ${f1(T)} C${f1(32 + W * .86)} ${f1(T)} ${f1(32 + W)} ${f1(lerp(T, yW, .45))} ${f1(32 + W)} ${f1(yW)} C${f1(32 + W)} ${f1(lerp(yW, B, .7))} ${f1(32 + bw + 3)} ${f1(B)} 32 ${f1(B)} C${f1(32 - bw - 3)} ${f1(B)} ${f1(32 - W)} ${f1(lerp(yW, B, .7))} ${f1(32 - W)} ${f1(yW)} C${f1(32 - W)} ${f1(lerp(T, yW, .45))} ${f1(32 - W * .86)} ${f1(T)} 32 ${f1(T)}Z`;
 }
-function hoodFront(a, d) {
-  const {W, T, fy, fw, fh} = d, c = a.hc, s = `fill="${c}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"`;
-  let o = '';
-  switch (a.hair) {
-    case 'mohawk': o += `<path d="M24 ${f1(T + 3)} L26 ${f1(T - 8)} L29.5 ${f1(T + 1)} L32 ${f1(T - 11)} L34.5 ${f1(T + 1)} L38 ${f1(T - 8)} L40 ${f1(T + 3)}Z" ${s}/>`; break;
-    case 'spiky': o += `<path d="M22 ${f1(T + 5)} Q20 ${f1(T - 4)} 26 ${f1(T - 6)} Q25 ${f1(T - 1)} 29 ${f1(T + 1)} Q29 ${f1(T - 8)} 35 ${f1(T - 9)} Q33 ${f1(T - 3)} 36 ${f1(T + 1)} Q38 ${f1(T - 6)} 43 ${f1(T - 4)} Q40 ${f1(T)} 42 ${f1(T + 5)}Z" ${s}/>`; break;
-    case 'cap': o += `<path d="M${f1(32 - W * .78)} ${f1(T + 9)} Q${f1(32 - W * .7)} ${f1(T - 4)} 32 ${f1(T - 4)} Q${f1(32 + W * .7)} ${f1(T - 4)} ${f1(32 + W * .78)} ${f1(T + 9)}Z" ${s}/><path d="M${f1(32 + W * .55)} ${f1(T + 7)} Q${f1(32 + W + 10)} ${f1(T + 6)} ${f1(32 + W + 12)} ${f1(T + 10)} Q${f1(32 + W + 4)} ${f1(T + 12)} ${f1(32 + W * .55)} ${f1(T + 10)}Z" ${s}/><circle cx="32" cy="${f1(T - 4)}" r="2" fill="${INK}"/>`; break;
-    case 'beanie': o += `<path d="M${f1(32 - W * .8)} ${f1(T + 10)} Q${f1(32 - W * .72)} ${f1(T - 3)} 32 ${f1(T - 3)} Q${f1(32 + W * .72)} ${f1(T - 3)} ${f1(32 + W * .8)} ${f1(T + 10)}Z" ${s}/><rect x="${f1(32 - W * .86)}" y="${f1(T + 6)}" width="${f1(W * 1.72)}" height="7" rx="3.5" ${s}/><circle cx="32" cy="${f1(T - 6)}" r="5" ${s}/>`; break;
-    case 'messy': o += `<path d="M25 ${f1(T + 3)} Q22 ${f1(T - 6)} 29 ${f1(T - 3)} Q31 ${f1(T - 10)} 36 ${f1(T - 4)} Q42 ${f1(T - 7)} 40 ${f1(T + 3)}Z" ${s}/>`; break;
-    case 'flattop': o += `<rect x="24" y="${f1(T - 6)}" width="16" height="9" rx="2" ${s}/>`; break;
-    case 'bald': break;
-    default: o += `<path d="M29 ${f1(T + 2)} Q27 ${f1(T - 7)} 34 ${f1(T - 8)} Q31 ${f1(T - 4)} 35 ${f1(T + 2)}Z" ${s}/>`;
+// eyes and mouths
+function eyes(type, cx, cy, ex, mood, o = {}) {
+  let s = '';
+  if (mood === 'moon') return [-1, 1].map(sg => `<path d="M${f1(cx + sg * ex - 3.2)} ${f1(cy + 1)} Q${f1(cx + sg * ex)} ${f1(cy - 3.4)} ${f1(cx + sg * ex + 3.2)} ${f1(cy + 1)}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+  if (type === 'dot') return [-1, 1].map(sg => `<ellipse cx="${f1(cx + sg * ex)}" cy="${f1(cy)}" rx="2" ry="${mood === 'tired' ? 2.2 : 2.7}" fill="${INK}"/><circle cx="${f1(cx + sg * ex + .6)}" cy="${f1(cy - .9)}" r=".7" fill="#fff"/>`).join('');
+  if (type === 'googly') {
+    const look = mood === 'tired' ? [1.6, 0] : mood === 'sweaty' ? [1, -1.2] : [-1, -1.6];
+    return [-1, 1].map(sg => `<circle cx="${f1(cx + sg * ex)}" cy="${f1(cy)}" r="5.6" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="${f1(cx + sg * ex + look[0])}" cy="${f1(cy + look[1])}" r="2.6" fill="${INK}"/><circle cx="${f1(cx + sg * ex + look[0] + .9)}" cy="${f1(cy + look[1] - .9)}" r=".8" fill="#fff"/>`).join('');
   }
-  if (a.band && a.hair !== 'cap') o += `<path d="M${f1(32 - W * .8)} ${f1(T + 9)} Q32 ${f1(T + 2)} ${f1(32 + W * .8)} ${f1(T + 9)}" fill="none" stroke="${a.band}" stroke-width="3.6" stroke-linecap="round"/>`;
-  if (a.she) o += `<g transform="translate(${f1(32 + W * .5)} ${f1(T + 5)}) rotate(20)"><path d="M0 0 L-5 -4 L-5 4Z M0 0 L5 -4 L5 4Z" fill="#ff5fa2" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><circle r="1.6" fill="#ffd23f" stroke="${INK}" stroke-width="1"/></g>`;
-  if (a.phones) o += `<path d="M${f1(32 - W * .92)} ${f1(fy)} Q${f1(32 - W * .95)} ${f1(T - 5)} 32 ${f1(T - 5)} Q${f1(32 + W * .95)} ${f1(T - 5)} ${f1(32 + W * .92)} ${f1(fy)}" fill="none" stroke="${INK}" stroke-width="2.6"/><rect x="${f1(32 - W - 3)}" y="${f1(fy - 6)}" width="7" height="12" rx="3.5" fill="${a.phones}" stroke="${INK}" stroke-width="1.5"/><rect x="${f1(32 + W - 4)}" y="${f1(fy - 6)}" width="7" height="12" rx="3.5" fill="${a.phones}" stroke="${INK}" stroke-width="1.5"/>`;
-  return o;
+  const ry = mood === 'tired' ? 3.3 : 4, rx = 3.2;
+  s += [-1, 1].map(sg => `<ellipse cx="${f1(cx + sg * ex)}" cy="${f1(cy)}" rx="${rx}" ry="${ry}" fill="${INK}"/><circle cx="${f1(cx + sg * ex + 1.1)}" cy="${f1(cy - 1.5)}" r="1.4" fill="#fff"/><circle cx="${f1(cx + sg * ex - 1.1)}" cy="${f1(cy + 1.6)}" r=".7" fill="#fff"/>`).join('');
+  if (o.lash) s += [-1, 1].map(sg => `<path d="M${f1(cx + sg * (ex + 2.6))} ${f1(cy - 2.6)} l${sg * 1.8} -1.4 M${f1(cx + sg * (ex + 3.1))} ${f1(cy - .9)} l${sg * 2} -.4" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`).join('');
+  return s;
 }
-// hair fringe, beard and the like, drawn inside the face window
-function fringe(a, d) {
-  const {fy, fw, fh} = d, c = a.hc, x0 = 32 - fw - 2, x1 = 32 + fw + 2, y0 = fy - fh - 2;
-  const f = `fill="${c}"`;
-  let o = '';
-  switch (a.hair) {
-    case 'bald': case 'mohawk': break;
-    case 'afro': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .3)} Q${f1(32 + fw * .7)} ${f1(fy - fh * .55)} ${f1(32 + fw * .4)} ${f1(fy - fh * .35)} Q32 ${f1(fy - fh * .7)} ${f1(32 - fw * .4)} ${f1(fy - fh * .35)} Q${f1(32 - fw * .7)} ${f1(fy - fh * .55)} ${x0} ${f1(fy - fh * .3)}Z" ${f}/>`; break;
-    case 'spiky': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .45)} L${f1(32 + fw * .55)} ${f1(fy - fh * .62)} L${f1(32 + fw * .3)} ${f1(fy - fh * .3)} L32 ${f1(fy - fh * .62)} L${f1(32 - fw * .3)} ${f1(fy - fh * .32)} L${f1(32 - fw * .6)} ${f1(fy - fh * .62)} L${x0} ${f1(fy - fh * .4)}Z" ${f}/>`; break;
-    case 'long': case 'ponytail': case 'part': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy + (a.hair === 'long' ? fh * .5 : -fh * .2))} Q${f1(32 + fw * .5)} ${f1(fy - fh * .75)} ${f1(32 + fw * .08)} ${f1(fy - fh * .78)} Q${f1(32 - fw * .5)} ${f1(fy - fh * .7)} ${x0} ${f1(fy + (a.hair === 'long' ? fh * .5 : -fh * .25))}Z" ${f}/>`; break;
-    case 'cap': case 'beanie': o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .55)} Q32 ${f1(fy - fh * .4)} ${x0} ${f1(fy - fh * .55)}Z" ${f}/>`; break;
-    default: o += `<path d="M${x0} ${y0} H${x1} V${f1(fy - fh * .5)} Q${f1(32 + fw * .3)} ${f1(fy - fh * .32)} ${f1(32 - fw * .1)} ${f1(fy - fh * .6)} Q${f1(32 - fw * .5)} ${f1(fy - fh * .3)} ${x0} ${f1(fy - fh * .45)}Z" ${f}/>`;
-  }
-  if (a.beard) o += `<path d="M${x0} ${f1(fy + fh * .15)} Q${f1(32 - fw * .5)} ${f1(fy + fh * .5)} 32 ${f1(fy + fh * .8)} Q${f1(32 + fw * .5)} ${f1(fy + fh * .5)} ${x1} ${f1(fy + fh * .15)} V${f1(fy + fh + 2)} H${x0}Z" ${f}/>`;
-  return o;
+function brows(cx, cy, ex, mood) {
+  if (mood === 'moon') return '';
+  const by = cy - 6.2;
+  const d = mood === 'sweaty' ? [`M${f1(cx - ex - 3)} ${f1(by - .8)} L${f1(cx - ex + 3)} ${f1(by + .6)}`, `M${f1(cx + ex + 3)} ${f1(by - .8)} L${f1(cx + ex - 3)} ${f1(by + .6)}`]
+    : mood === 'tired' ? [`M${f1(cx - ex - 3.4)} ${f1(by - 1.6)} L${f1(cx - ex + 3)} ${f1(by + 1.2)}`, `M${f1(cx + ex + 3.4)} ${f1(by - 1.6)} L${f1(cx + ex - 3)} ${f1(by + 1.2)}`]
+    : [`M${f1(cx - ex - 3)} ${f1(by + .4)} Q${f1(cx - ex)} ${f1(by - 1.8)} ${f1(cx - ex + 3)} ${f1(by + .2)}`, `M${f1(cx + ex + 3)} ${f1(by + .4)} Q${f1(cx + ex)} ${f1(by - 1.8)} ${f1(cx + ex - 3)} ${f1(by + .2)}`];
+  return `<path d="${d.join(' ')}" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/>`;
 }
-function blobFace(a, d, mood) {
-  const {fy, fw, fh} = d, ex = fw * .44, ey = fy + fh * .02;
-  let o = '';
-  // cheeks
-  o += `<ellipse cx="${f1(32 - fw * .68)}" cy="${f1(fy + fh * .42)}" rx="3.4" ry="2.2" fill="#ff7a9a" opacity="${mood === 'tired' ? .75 : .55}"/><ellipse cx="${f1(32 + fw * .68)}" cy="${f1(fy + fh * .42)}" rx="3.4" ry="2.2" fill="#ff7a9a" opacity="${mood === 'tired' ? .75 : .55}"/>`;
-  if (a.freckles) o += [-1, 1].map(sg => `<circle cx="${f1(32 + sg * fw * .6)}" cy="${f1(fy + fh * .2)}" r=".8" fill="#b5651d"/><circle cx="${f1(32 + sg * fw * .72)}" cy="${f1(fy + fh * .28)}" r=".8" fill="#b5651d"/>`).join('');
-  // eyes
-  if (a.shades) o += `<path d="M${f1(32 - ex - 5)} ${f1(ey - 3.5)} H${f1(32 - 1.5)} Q${f1(32 - 1.5)} ${f1(ey + 4.5)} ${f1(32 - ex)} ${f1(ey + 4.5)} Q${f1(32 - ex - 5)} ${f1(ey + 4.5)} ${f1(32 - ex - 5)} ${f1(ey - 3.5)}Z M${f1(32 + 1.5)} ${f1(ey - 3.5)} H${f1(32 + ex + 5)} Q${f1(32 + ex + 5)} ${f1(ey + 4.5)} ${f1(32 + ex)} ${f1(ey + 4.5)} Q${f1(32 + 1.5)} ${f1(ey + 4.5)} ${f1(32 + 1.5)} ${f1(ey - 3.5)}Z" fill="${INK}"/><path d="M${f1(32 - ex - 3)} ${f1(ey - 2)} h3 M${f1(32 + ex - 2)} ${f1(ey - 2)} h3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`;
-  else if (mood === 'moon') o += [-1, 1].map(sg => `<path d="M${f1(32 + sg * ex - 3.2)} ${f1(ey + 1)} Q${f1(32 + sg * ex)} ${f1(ey - 3.4)} ${f1(32 + sg * ex + 3.2)} ${f1(ey + 1)}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
-  else {
-    const ry = mood === 'tired' ? 3.4 : 4.1, rx = 3.3;
-    o += [-1, 1].map(sg => `<ellipse cx="${f1(32 + sg * ex)}" cy="${f1(ey)}" rx="${rx}" ry="${ry}" fill="${INK}"/><circle cx="${f1(32 + sg * ex + 1.1)}" cy="${f1(ey - 1.5)}" r="1.4" fill="#fff"/><circle cx="${f1(32 + sg * ex - 1.1)}" cy="${f1(ey + 1.6)}" r=".7" fill="#fff"/>`).join('');
-    if (a.she) o += [-1, 1].map(sg => `<path d="M${f1(32 + sg * (ex + 2.6))} ${f1(ey - 2.6)} l${sg * 1.8} -1.4 M${f1(32 + sg * (ex + 3.1))} ${f1(ey - .9)} l${sg * 2} -.4" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`).join('');
-  }
-  // brows: relaxed, set, or fired up
-  if (!a.shades) {
-    const by = ey - 6.2;
-    const br = mood === 'sweaty' ? [`M${f1(32 - ex - 3)} ${f1(by - .8)} L${f1(32 - ex + 3)} ${f1(by + .6)}`, `M${f1(32 + ex + 3)} ${f1(by - .8)} L${f1(32 + ex - 3)} ${f1(by + .6)}`]
-      : mood === 'tired' ? [`M${f1(32 - ex - 3.4)} ${f1(by - 1.6)} L${f1(32 - ex + 3)} ${f1(by + 1.2)}`, `M${f1(32 + ex + 3.4)} ${f1(by - 1.6)} L${f1(32 + ex - 3)} ${f1(by + 1.2)}`]
-      : [`M${f1(32 - ex - 3)} ${f1(by + .4)} Q${f1(32 - ex)} ${f1(by - 1.8)} ${f1(32 - ex + 3)} ${f1(by + .2)}`, `M${f1(32 + ex + 3)} ${f1(by + .4)} Q${f1(32 + ex)} ${f1(by - 1.8)} ${f1(32 + ex - 3)} ${f1(by + .2)}`];
-    o += `<path d="${br.join(' ')}" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/>`;
-  }
-  if (a.glasses) o += [-1, 1].map(sg => `<circle cx="${f1(32 + sg * ex)}" cy="${f1(ey)}" r="5.4" fill="none" stroke="${INK}" stroke-width="1.6"/>`).join('') + `<path d="M${f1(32 - ex + 5.4)} ${f1(ey)} H${f1(32 + ex - 5.4)}" stroke="${INK}" stroke-width="1.6"/>`;
-  // mouth
-  const my = fy + fh * .5, lip = '#7a1d3a';
-  if (mood === 'fresh' || mood === 'moon') o += `<path d="M27.6 ${f1(my - 1)} Q32 ${f1(my + 6.4)} 36.4 ${f1(my - 1)}Z" fill="${lip}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M29.6 ${f1(my + 2.6)} Q32 ${f1(my + 1)} 34.4 ${f1(my + 2.6)} Q32 ${f1(my + 4.4)} 29.6 ${f1(my + 2.6)}Z" fill="#ff6f8e"/>`;
-  else if (mood === 'sweaty') o += `<path d="M27.4 ${f1(my - 1)} Q32 ${f1(my + 5)} 36.6 ${f1(my - 1)}Z" fill="#fff" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M32 ${f1(my - .8)} V${f1(my + 1.9)}" stroke="${INK}" stroke-width=".8"/>`;
-  else o += `<ellipse cx="32" cy="${f1(my + 1.6)}" rx="4.2" ry="3.8" fill="${lip}" stroke="${INK}" stroke-width="1.3"/><ellipse cx="32" cy="${f1(my + 3.2)}" rx="2.4" ry="1.4" fill="#ff6f8e"/>`;
-  if (a.stache) o += `<path d="M27 ${f1(my - 1.6)} Q29.5 ${f1(my - 4.4)} 32 ${f1(my - 2.4)} Q34.5 ${f1(my - 4.4)} 37 ${f1(my - 1.6)} Q34.5 ${f1(my - 1)} 32 ${f1(my - 1.6)} Q29.5 ${f1(my - 1)} 27 ${f1(my - 1.6)}Z" fill="${a.stache}" stroke="${INK}" stroke-width=".9"/>`;
-  return o;
+function mouth(cx, my, mood, style = '') {
+  const lip = '#7a1d3a';
+  if (style === 'tongue') return `<path d="M${f1(cx - 7)} ${f1(my - 2)} Q${cx} ${f1(my + 9)} ${f1(cx + 7)} ${f1(my - 2)}Z" fill="${lip}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><path d="M${f1(cx - 1)} ${f1(my + 2)} Q${f1(cx + 5)} ${f1(my + 2)} ${f1(cx + 5)} ${f1(my + 8)} Q${f1(cx + 3)} ${f1(my + 11)} ${f1(cx)} ${f1(my + 8)}Z" fill="#ff6f8e" stroke="${INK}" stroke-width="1.2"/>`;
+  if (style === 'small') return `<path d="M${f1(cx - 2.6)} ${f1(my)} Q${cx} ${f1(my + 2.4)} ${f1(cx + 2.6)} ${f1(my)}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
+  if (style === 'cat') return `<path d="M${f1(cx - 3.6)} ${f1(my)} Q${f1(cx - 1.8)} ${f1(my + 2.4)} ${cx} ${f1(my)} Q${f1(cx + 1.8)} ${f1(my + 2.4)} ${f1(cx + 3.6)} ${f1(my)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>` + (mood === 'tired' || mood === 'sweaty' ? `<ellipse cx="${cx}" cy="${f1(my + 2.6)}" rx="2" ry="1.8" fill="${lip}"/>` : '');
+  if (mood === 'fresh' || mood === 'moon') return `<path d="M${f1(cx - 4.4)} ${f1(my - 1)} Q${cx} ${f1(my + 6.4)} ${f1(cx + 4.4)} ${f1(my - 1)}Z" fill="${lip}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${f1(cx - 2.4)} ${f1(my + 2.6)} Q${cx} ${f1(my + 1)} ${f1(cx + 2.4)} ${f1(my + 2.6)} Q${cx} ${f1(my + 4.4)} ${f1(cx - 2.4)} ${f1(my + 2.6)}Z" fill="#ff6f8e"/>`;
+  if (mood === 'sweaty') return `<path d="M${f1(cx - 4.6)} ${f1(my - 1)} Q${cx} ${f1(my + 5)} ${f1(cx + 4.6)} ${f1(my - 1)}Z" fill="#fff" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${cx} ${f1(my - .8)} V${f1(my + 1.9)}" stroke="${INK}" stroke-width=".8"/>`;
+  return `<ellipse cx="${cx}" cy="${f1(my + 1.6)}" rx="4.2" ry="3.8" fill="${lip}" stroke="${INK}" stroke-width="1.3"/><ellipse cx="${cx}" cy="${f1(my + 3.2)}" rx="2.4" ry="1.4" fill="#ff6f8e"/>`;
 }
-function blobParts(av, mood, legs = true) {
-  const a = av.a, d = dims(a), {W, T, B, H, fy, fw, fh} = d, shirt = av.shirt || a.shirt, sk = SKIN[a.skin];
-  const id = 'fw' + (++UID);
-  const egg = eggPath(W, T, B);
-  // arms: little nubs hanging from the shoulders, a dot of skin for a hand
-  const shY = T + H * .52;
-  const arm = (side, cls) => { const x = 32 + side * (W - 2.5);
-    return `<g class="arm ${cls}" style="transform-origin:${f1(x)}px ${f1(shY)}px"><ellipse cx="${f1(x + side * 2.4)}" cy="${f1(shY + 7)}" rx="5" ry="8.6" fill="${shirt}" stroke="${INK}" stroke-width="2"/><circle cx="${f1(x + side * 3)}" cy="${f1(shY + 14.5)}" r="3.4" fill="${sk}" stroke="${INK}" stroke-width="1.5"/></g>`; };
-  const leg = (side, cls) => { const x = 32 + side * W * .4;
-    return `<g class="lg ${cls}" style="transform-origin:${f1(x)}px ${B - 4}px"><rect x="${f1(x - 5)}" y="${B - 5}" width="10" height="13" rx="5" fill="${a.shorts}" stroke="${INK}" stroke-width="2"/><path d="M${f1(x - 5.4)} ${B + 12.6} Q${f1(x - 5.4)} ${B + 6} ${f1(x + 1)} ${B + 6} Q${f1(x + 8)} ${B + 6.4} ${f1(x + 8)} ${B + 12.6}Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${f1(x - 5)} ${B + 10.8} H${f1(x + 7.6)}" stroke="${a.phones || '#ff6a3d'}" stroke-width="1.4"/></g>`; };
-  const tumR = a.belly ? .72 : .6, tumY = T + H * .74;
-  const tummy = `<g class="belly" style="transform-origin:32px ${B}px"><ellipse cx="32" cy="${f1(tumY)}" rx="${f1(W * tumR)}" ry="${f1(H * .18)}" fill="#fff" opacity=".42"/><path d="M30.6 ${f1(tumY + 1)} q1.4 1.6 2.8 0" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round" opacity=".55"/></g>`;
-  const shine = `<ellipse cx="${f1(32 - W * .5)}" cy="${f1(T + H * .22)}" rx="${f1(W * .2)}" ry="${f1(H * .1)}" fill="#fff" opacity=".5" transform="rotate(-24 ${f1(32 - W * .5)} ${f1(T + H * .22)})"/><path d="${egg}" fill="none" stroke="${INK}" stroke-opacity=".12" stroke-width="7" transform="translate(2.6 2.6)" clip-path="url(#${id}b)"/>`;
+const cheeks = (cx, cy, dx, k) => `<ellipse cx="${f1(cx - dx)}" cy="${f1(cy)}" rx="${f1(3.2 + k)}" ry="${f1(2.1 + k * .5)}" fill="#ff7a9a" opacity=".6"/><ellipse cx="${f1(cx + dx)}" cy="${f1(cy)}" rx="${f1(3.2 + k)}" ry="${f1(2.1 + k * .5)}" fill="#ff7a9a" opacity=".6"/>`;
+const S2 = `stroke="${INK}" stroke-width="2" stroke-linejoin="round"`;
+
+// Everything that makes each creature itself: drawn behind the body (back) and in front of it (front).
+function creature(kind, a, av, g, mood, col) {
+  const {W, T, B, H, fy, k} = g, hc = a.hc, sk = SKIN[a.skin];
+  const ex = Math.min(W * .34, 8.5);
+  let back = '', front = '', face = '';
+  const kawaii = (cx = 32, cy = fy, o = {}) => brows(cx, cy, o.ex || ex, mood) + eyes(o.type || 'kawaii', cx, cy, o.ex || ex, mood, o) + cheeks(cx, cy + 5.5, (o.ex || ex) + 3, k);
+  switch (kind) {
+    case 'kid': { // flat kawaii kid: big round head on a little body
+      const r = 17, hy = T - 2;
+      back += `<circle cx="32" cy="${f1(hy)}" r="${r + 1}" fill="${hc}" ${S2}/>`;
+      front += `<circle cx="32" cy="${f1(hy + 1.5)}" r="${r - 1}" fill="${sk}" ${S2}/>`;
+      front += `<path d="M${f1(32 - r + 1)} ${f1(hy)} Q${f1(32 - r + 2)} ${f1(hy - r)} 32 ${f1(hy - r)} Q${f1(32 + r - 2)} ${f1(hy - r)} ${f1(32 + r - 1)} ${f1(hy)} Q${f1(32 + 6)} ${f1(hy - 7)} ${f1(32 - 2)} ${f1(hy - 4)} Q${f1(32 - 9)} ${f1(hy - 7)} ${f1(32 - r + 1)} ${f1(hy)}Z" fill="${hc}" ${S2}/>`;
+      face += kawaii(32, hy + 3, {ex: 6.4}) + mouth(32, hy + 9.5, mood);
+      if (a.phones) face += `<path d="M${f1(32 - r - 1)} ${f1(hy + 2)} Q${f1(32 - r)} ${f1(hy - r - 4)} 32 ${f1(hy - r - 4)} Q${f1(32 + r)} ${f1(hy - r - 4)} ${f1(32 + r + 1)} ${f1(hy + 2)}" fill="none" stroke="${INK}" stroke-width="2.6"/><rect x="${f1(32 - r - 5)}" y="${f1(hy - 4)}" width="7" height="12" rx="3.5" fill="${a.phones}" stroke="${INK}" stroke-width="1.5"/><rect x="${f1(32 + r - 2)}" y="${f1(hy - 4)}" width="7" height="12" rx="3.5" fill="${a.phones}" stroke="${INK}" stroke-width="1.5"/>`;
+      return {back, front, face, noFace: true};
+    }
+    case 'dino': { // kid in a dino hoodie
+      const fw = W * .66, fh = Math.max(11, H * .2);
+      back += `<g fill="${hc}" ${S2}>` + [0, 1, 2, 3].map(i => { const t = .12 + i * .2, y = T + H * t, x = 32 + W * lerp(.35, .98, Math.min(1, t * 1.6)); return `<path d="M${f1(x - 5)} ${f1(y + 2)} L${f1(x + 5)} ${f1(y - 6)} L${f1(x + 4)} ${f1(y + 6)}Z"/>`; }).join('') + '</g>';
+      front += `<ellipse cx="32" cy="${f1(fy)}" rx="${f1(fw)}" ry="${f1(fh)}" fill="${sk}" ${S2}/>`;
+      front += `<path d="M${f1(32 - fw)} ${f1(fy - fh * .5)} Q32 ${f1(fy - fh * 1.25)} ${f1(32 + fw)} ${f1(fy - fh * .5)} Q32 ${f1(fy - fh * .9)} ${f1(32 - fw)} ${f1(fy - fh * .5)}Z" fill="${hc}"/>`;
+      front += `<g fill="#fff" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round">` + [-.75, -.4, 0, .4, .75].map(t => { const x = 32 + fw * t, y = fy - fh * (1 - Math.abs(t) * .35) - .6; return `<path d="M${f1(x - 2.2)} ${f1(y)} L${f1(x)} ${f1(y + 3.6)} L${f1(x + 2.2)} ${f1(y)}Z"/>`; }).join('') + '</g>';
+      front += `<circle cx="${f1(32 - W * .3)}" cy="${f1(T + 5)}" r="1.4" fill="${INK}"/>`;
+      face += kawaii(32, fy + 1, {ex: Math.min(fw * .42, 7)}) + mouth(32, fy + fh * .55, mood);
+      return {back, front, face};
+    }
+    case 'bean': { // smooth bean, tiny dot eyes
+      face += eyes('dot', 32, fy, ex * .8, mood) + cheeks(32, fy + 4.5, ex * .8 + 4, k) + mouth(32, fy + 5, mood, mood === 'tired' ? '' : 'small');
+      if (a.beard) face += `<path d="M28 ${f1(fy + 9)} Q32 ${f1(fy + 15)} 36 ${f1(fy + 9)} Q32 ${f1(fy + 11)} 28 ${f1(fy + 9)}Z" fill="${hc}" stroke="${INK}" stroke-width="1"/>`;
+      return {back, front, face};
+    }
+    case 'fuzz': { // fuzzy ball with cat ears and a face patch
+      back += [-1, 1].map(sg => `<path d="M${f1(32 + sg * W * .25)} ${f1(T + 6)} L${f1(32 + sg * W * .62)} ${f1(T - 12)} L${f1(32 + sg * W * .9)} ${f1(T + 12)}Z" fill="${hc}" ${S2}/><path d="M${f1(32 + sg * W * .42)} ${f1(T + 6)} L${f1(32 + sg * W * .62)} ${f1(T - 6)} L${f1(32 + sg * W * .76)} ${f1(T + 9)}Z" fill="#ffb3c7"/>`).join('');
+      const fw = W * .62, fh = 11.5;
+      front += `<ellipse cx="32" cy="${f1(fy + 1)}" rx="${f1(fw)}" ry="${fh}" fill="${sk}" stroke="${INK}" stroke-width="1.4"/>`;
+      face += kawaii(32, fy, {ex: Math.min(fw * .45, 7)}) + `<path d="M31 ${f1(fy + 3.5)} h2 l-1 1.2Z" fill="${INK}"/>` + mouth(32, fy + 6.5, mood, mood === 'tired' ? '' : 'cat');
+      return {back, front, face};
+    }
+    case 'pup': { // puppy with floppy ears and a cap
+      const ear = col === '#ff6a3d' ? '#b8401b' : mixHex(col, '#000000', .3);
+      front += `<ellipse cx="32" cy="${f1(fy + 3)}" rx="${f1(W * .58)}" ry="${f1(H * .22)}" fill="#fff4e6"/>`;
+      face += kawaii(32, fy, {ex: Math.min(W * .3, 7.5)}) + `<ellipse cx="32" cy="${f1(fy + 4.5)}" rx="2.8" ry="2" fill="${INK}"/>` + mouth(32, fy + 7.5, mood, mood === 'fresh' ? 'tongue' : '');
+      front += [-1, 1].map(sg => `<path class="ear" d="M${f1(32 + sg * W * .55)} ${f1(T + 3)} Q${f1(32 + sg * (W + 9))} ${f1(T + 2)} ${f1(32 + sg * (W + 5))} ${f1(T + 20)} Q${f1(32 + sg * (W - 2))} ${f1(T + 18)} ${f1(32 + sg * W * .75)} ${f1(T + 9)}Z" fill="${ear}" ${S2}/>`).join('');
+      if (a.hair === 'cap') front += `<path d="M${f1(32 - W * .5)} ${f1(T + 5)} Q${f1(32 - W * .45)} ${f1(T - 7)} 32 ${f1(T - 7)} Q${f1(32 + W * .45)} ${f1(T - 7)} ${f1(32 + W * .5)} ${f1(T + 5)}Z" fill="${hc}" ${S2}/><path d="M${f1(32 + W * .3)} ${f1(T + 3)} Q${f1(32 + W + 8)} ${f1(T + 1)} ${f1(32 + W + 9)} ${f1(T + 5)} Q${f1(32 + W)} ${f1(T + 8)} ${f1(32 + W * .3)} ${f1(T + 6)}Z" fill="${hc}" ${S2}/>`;
+      return {back, front, face};
+    }
+    case 'gobo': { // googly-eyed gobbler with a tongue
+      back += `<path d="M26 ${f1(T + 4)} Q22 ${f1(T - 7)} 29 ${f1(T - 4)} Q31 ${f1(T - 12)} 36 ${f1(T - 5)} Q43 ${f1(T - 8)} 40 ${f1(T + 4)}Z" fill="${hc}" ${S2}/>`;
+      face += eyes('googly', 32, fy - 1, Math.min(W * .3, 7.2), mood) + mouth(32, fy + 8, mood, mood === 'moon' ? '' : 'tongue');
+      if (a.freckles) face += [-1, 1].map(sg => `<circle cx="${f1(32 + sg * 11)}" cy="${f1(fy + 7)}" r=".9" fill="#7a3d12"/><circle cx="${f1(32 + sg * 13)}" cy="${f1(fy + 9)}" r=".9" fill="#7a3d12"/>`).join('');
+      return {back, front, face};
+    }
+    case 'ninja': { // antenna buddy with a big face window
+      back += `<path d="M32 ${f1(T + 1)} V${f1(T - 9)}" stroke="${INK}" stroke-width="2.6"/><circle cx="32" cy="${f1(T - 11)}" r="4.6" fill="${col}" ${S2}/>`;
+      const fw = W * .7, fh = Math.max(11.5, H * .2);
+      front += `<path d="M${f1(32 - fw)} ${f1(fy)} Q${f1(32 - fw)} ${f1(fy - fh)} 32 ${f1(fy - fh)} Q${f1(32 + fw)} ${f1(fy - fh)} ${f1(32 + fw)} ${f1(fy)} Q${f1(32 + fw)} ${f1(fy + fh)} 32 ${f1(fy + fh * .9)} Q${f1(32 - fw)} ${f1(fy + fh)} ${f1(32 - fw)} ${f1(fy)}Z" fill="#fff6e8" stroke="${INK}" stroke-width="1.6"/>`;
+      const e = Math.min(fw * .42, 7.4);
+      face += eyes('kawaii', 32, fy, e, mood) + brows(32, fy, e, mood) + mouth(32, fy + 6.5, mood, mood === 'fresh' ? 'small' : '');
+      if (a.glasses) face += [-1, 1].map(sg => `<circle cx="${f1(32 + sg * e)}" cy="${f1(fy)}" r="5.4" fill="none" stroke="${INK}" stroke-width="1.6"/>`).join('') + `<path d="M${f1(32 - e + 5.4)} ${f1(fy)} H${f1(32 + e - 5.4)}" stroke="${INK}" stroke-width="1.6"/>`;
+      return {back, front, face};
+    }
+    case 'horn': { // fluff monster with little curved horns and a peek-a-boo face
+      back += [-1, 1].map(sg => `<path d="M${f1(32 + sg * W * .35)} ${f1(T + 4)} Q${f1(32 + sg * W * .5)} ${f1(T - 12)} ${f1(32 + sg * W * .85)} ${f1(T - 12)} Q${f1(32 + sg * W * .62)} ${f1(T - 4)} ${f1(32 + sg * W * .7)} ${f1(T + 7)}Z" fill="#3a3d55" ${S2}/>`).join('');
+      if (a.hair === 'mohawk') back += `<path d="M28 ${f1(T + 3)} L29 ${f1(T - 7)} L31.5 ${f1(T)} L33 ${f1(T - 9)} L35 ${f1(T)} L37 ${f1(T - 6)} L37 ${f1(T + 3)}Z" fill="${hc}" ${S2}/>`;
+      const fw = W * .55, fh = 9.5;
+      front += `<ellipse cx="32" cy="${f1(fy)}" rx="${f1(fw)}" ry="${fh}" fill="#fbeedd" stroke="${INK}" stroke-width="1.4"/>`;
+      face += eyes('dot', 32, fy - 1, Math.min(fw * .36, 5.5), mood) + cheeks(32, fy + 3, Math.min(fw * .36, 5.5) + 3.5, k * .5) + mouth(32, fy + 3.6, mood, 'small');
+      return {back, front, face};
+    }
+    case 'bunny': { // bunny with long ears and a grand moustache
+      back += [-1, 1].map(sg => `<g transform="rotate(${sg * 12} ${f1(32 + sg * 7)} ${f1(T + 4)})"><ellipse cx="${f1(32 + sg * 7)}" cy="${f1(T - 11)}" rx="5.4" ry="15" fill="${col}" ${S2}/><ellipse cx="${f1(32 + sg * 7)}" cy="${f1(T - 10)}" rx="2.6" ry="10.5" fill="#ffb3c7"/></g>`).join('');
+      front += `<ellipse cx="32" cy="${f1(B - H * .26)}" rx="${f1(W * .55)}" ry="${f1(H * .2)}" fill="#ffffff" opacity=".7"/>`;
+      face += kawaii(32, fy) + `<path d="M30.4 ${f1(fy + 4)} h3.2 l-1.6 1.6Z" fill="#ff6f8e" stroke="${INK}" stroke-width=".8"/>`;
+      face += a.stache ? `<path d="M26 ${f1(fy + 7.4)} Q29 ${f1(fy + 4.6)} 32 ${f1(fy + 6.6)} Q35 ${f1(fy + 4.6)} 38 ${f1(fy + 7.4)} Q35 ${f1(fy + 8.6)} 32 ${f1(fy + 7.6)} Q29 ${f1(fy + 8.6)} 26 ${f1(fy + 7.4)}Z" fill="${a.stache}" stroke="${INK}" stroke-width="1"/>` + mouth(32, fy + 9.5, mood, 'small') : mouth(32, fy + 7.5, mood, 'cat');
+      return {back, front, face};
+    }
+    case 'cloud': { // cloud puff in a beanie
+      face += eyes(mood === 'fresh' ? 'dot' : 'kawaii', 32, fy + 2, ex * .9, mood) + brows(32, fy + 2, ex * .9, mood === 'fresh' ? 'sweaty' : mood) + cheeks(32, fy + 7, ex * .9 + 3.5, k) + mouth(32, fy + 8, mood, mood === 'fresh' ? 'small' : '');
+      const bw = W * .78;
+      front += `<path d="M${f1(32 - bw)} ${f1(T + 8)} Q${f1(32 - bw * .9)} ${f1(T - 9)} 32 ${f1(T - 9)} Q${f1(32 + bw * .9)} ${f1(T - 9)} ${f1(32 + bw)} ${f1(T + 8)}Z" fill="${hc}" ${S2}/><rect x="${f1(32 - bw - 1.5)}" y="${f1(T + 3.5)}" width="${f1(bw * 2 + 3)}" height="7.5" rx="3.7" fill="${hc}" ${S2}/><circle cx="32" cy="${f1(T - 12)}" r="5" fill="${hc}" ${S2}/>` + [-.6, -.2, .2, .6].map(t => `<path d="M${f1(32 + bw * t)} ${f1(T - 4)} V${f1(T + 3)}" stroke="${INK}" stroke-opacity=".25" stroke-width="1.4"/>`).join('');
+      front += `<path d="M${f1(32 + bw * .55)} ${f1(T - 3)} l2 -4 l1 4.4 l3.4 -1.4 l-2.6 3.6Z" fill="#ffd23f" stroke="${INK}" stroke-width=".8"/>`;
+      return {back, front, face};
+    }
+    case 'yarn': { // fluffy yarn friend with googly eyes and a top knot
+      back += `<circle cx="32" cy="${f1(T - 4)}" r="6" fill="${hc}" ${S2}/>`;
+      face += eyes('googly', 32, fy, Math.min(W * .28, 6.8), mood) + mouth(32, fy + 8.5, mood);
+      if (a.beard) face += `<path d="M25 ${f1(fy + 12)} Q32 ${f1(fy + 20)} 39 ${f1(fy + 12)} Q32 ${f1(fy + 15)} 25 ${f1(fy + 12)}Z" fill="${hc}" stroke="${INK}" stroke-width="1"/>`;
+      return {back, front, face};
+    }
+    case 'mallow': { // tall marshmallow, cool shades, a takeaway cup
+      if (a.hair === 'flattop') back += `<rect x="25" y="${f1(T - 7)}" width="14" height="10" rx="2.5" fill="${hc}" ${S2}/>`;
+      const e = Math.min(W * .32, 7.5);
+      face += `<path d="M${f1(32 - e - 5.5)} ${f1(fy - 3.5)} H${f1(32 - 1.5)} Q${f1(32 - 1.5)} ${f1(fy + 4.5)} ${f1(32 - e)} ${f1(fy + 4.5)} Q${f1(32 - e - 5.5)} ${f1(fy + 4.5)} ${f1(32 - e - 5.5)} ${f1(fy - 3.5)}Z M${f1(32 + 1.5)} ${f1(fy - 3.5)} H${f1(32 + e + 5.5)} Q${f1(32 + e + 5.5)} ${f1(fy + 4.5)} ${f1(32 + e)} ${f1(fy + 4.5)} Q${f1(32 + 1.5)} ${f1(fy + 4.5)} ${f1(32 + 1.5)} ${f1(fy - 3.5)}Z" fill="${INK}"/><path d="M${f1(32 - e - 3.5)} ${f1(fy - 2)} h3 M${f1(32 + e - 2.5)} ${f1(fy - 2)} h3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`;
+      face += cheeks(32, fy + 7, e + 3, k) + mouth(32, fy + 8.5, mood, mood === 'fresh' ? 'small' : '');
+      return {back, front, face, cup: true};
+    }
+    case 'kitty': { // kitty with a ponytail and a bow
+      back += [-1, 1].map(sg => `<path d="M${f1(32 + sg * W * .2)} ${f1(T + 4)} L${f1(32 + sg * W * .55)} ${f1(T - 11)} L${f1(32 + sg * W * .85)} ${f1(T + 9)}Z" fill="${col}" ${S2}/><path d="M${f1(32 + sg * W * .38)} ${f1(T + 4)} L${f1(32 + sg * W * .55)} ${f1(T - 5)} L${f1(32 + sg * W * .7)} ${f1(T + 6)}Z" fill="#ffd1dc"/>`).join('');
+      if (a.hair === 'ponytail') back += `<path class="pony" style="transform-origin:${f1(32 + W * .6)}px ${f1(T + 8)}px" d="M${f1(32 + W * .55)} ${f1(T + 5)} Q${f1(32 + W + 14)} ${f1(T + 1)} ${f1(32 + W + 8)} ${f1(T + 26)} Q${f1(32 + W + 2)} ${f1(T + 14)} ${f1(32 + W * .7)} ${f1(T + 13)}Z" fill="${hc}" ${S2}/>`;
+      front += `<ellipse cx="32" cy="${f1(fy + 6)}" rx="${f1(Math.min(W * .4, 10))}" ry="6" fill="#fff" opacity=".85"/>`;
+      face += kawaii(32, fy, {lash: true}) + `<path d="M30.6 ${f1(fy + 4)} h2.8 l-1.4 1.5Z" fill="#ff6f8e"/>` + mouth(32, fy + 6.5, mood, mood === 'fresh' || mood === 'moon' ? 'cat' : '');
+      face += [-1, 1].map(sg => `<path d="M${f1(32 + sg * 8)} ${f1(fy + 5)} l${sg * 7} -1.6 M${f1(32 + sg * 8)} ${f1(fy + 7)} l${sg * 7} .8" stroke="${INK}" stroke-width=".9" stroke-linecap="round"/>`).join('');
+      front += `<g transform="translate(${f1(32 - W * .45)} ${f1(T + 3)}) rotate(-18)"><path d="M0 0 L-5 -4 L-5 4Z M0 0 L5 -4 L5 4Z" fill="#ffd23f" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><circle r="1.6" fill="#ff5fa2" stroke="${INK}" stroke-width="1"/></g>`;
+      return {back, front, face};
+    }
+    case 'koala': { // koala-ish friend with round fluffy ears, long hair and a headband
+      back += [-1, 1].map(sg => `<circle cx="${f1(32 + sg * W * .82)}" cy="${f1(T + 5)}" r="9" fill="${col}" ${S2}/><circle cx="${f1(32 + sg * W * .82)}" cy="${f1(T + 5)}" r="5" fill="#f3d6e4"/>`).join('');
+      if (a.hair === 'long') back += [-1, 1].map(sg => `<path d="M${f1(32 + sg * W * .55)} ${f1(T + 6)} Q${f1(32 + sg * (W + 4))} ${f1(T + 22)} ${f1(32 + sg * (W - 1))} ${f1(T + 34)} L${f1(32 + sg * W * .7)} ${f1(T + 20)}Z" fill="${hc}" ${S2}/>`).join('');
+      if (a.band) front += `<path d="M${f1(32 - W * .75)} ${f1(T + 7)} Q32 ${f1(T - 1)} ${f1(32 + W * .75)} ${f1(T + 7)}" fill="none" stroke="${a.band}" stroke-width="3.6" stroke-linecap="round"/>`;
+      face += kawaii(32, fy - 1, {lash: true, ex: Math.min(W * .36, 8.5)}) + `<ellipse cx="32" cy="${f1(fy + 4)}" rx="4" ry="3.2" fill="#3a3d55" stroke="${INK}" stroke-width="1"/><circle cx="31" cy="${f1(fy + 3)}" r=".9" fill="#fff"/>` + mouth(32, fy + 8.5, mood, mood === 'fresh' ? 'small' : '');
+      return {back, front, face};
+    }
+  }
+  return {back, front, face: eyes('kawaii', 32, fy, ex, mood) + mouth(32, fy + 6, mood)};
+}
+function charParts(av, mood, fit, legs = true) {
+  const a = av.a, kind = KIND[a.k] || 'bean', g = geo(a, kind, fit), {W, T, B, H, v, k} = g;
+  const base = av.shirt || a.shirt, col = bodyColor(kind, base), sk = SKIN[a.skin];
+  const shade = mixHex(col, '#000000', .14), id = 'cb' + (++UID);
+  const body = kind === 'kid' ? bodyPath(W * .8, T + 14, B, v) : bodyPath(W, T, B, v);
+  const c = creature(kind, a, av, g, mood, col);
+  // arms: nubs from the shoulders; the lean ones get little biceps
+  const shY = kind === 'kid' ? T + 20 : T + H * lerp(.5, .38, v), aw = kind === 'kid' ? W * .8 : W;
+  const handCol = kind === 'kid' ? sk : col;
+  const arm = (side, cls) => { const x = 32 + side * (aw - 2.5);
+    const bi = '';
+    return `<g class="arm ${cls}" style="transform-origin:${f1(x)}px ${f1(shY)}px"><ellipse cx="${f1(x + side * 2.4)}" cy="${f1(shY + 7)}" rx="5.2" ry="${f1(lerp(9.4, 8.4, k))}" fill="${col}" stroke="${INK}" stroke-width="2"/>${bi}<circle cx="${f1(x + side * 3)}" cy="${f1(shY + 14.5)}" r="3.4" fill="${handCol}" stroke="${INK}" stroke-width="1.5"/>${c.cup && side > 0 ? `<g transform="translate(${f1(x + side * 5)} ${f1(shY + 9)})"><path d="M-3.4 0 L3.4 0 L2.6 9 L-2.6 9Z" fill="#fff" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><rect x="-3.8" y="-1.8" width="7.6" height="2.4" rx="1" fill="#e9e2d6" stroke="${INK}" stroke-width="1.1"/><path d="M-3 3.4 L3 3.4 L2.7 6 L-2.7 6Z" fill="#ff8a3d"/></g>` : ''}</g>`; };
+  const legLen = lerp(17, 12, k), lw = lerp(8, 11, k), shoe = a.shorts;
+  const leg = (side, cls) => { const x = 32 + side * W * lerp(.3, .42, k);
+    return `<g class="lg ${cls}" style="transform-origin:${f1(x)}px ${f1(B - 4)}px"><rect x="${f1(x - lw / 2)}" y="${f1(B - 5)}" width="${f1(lw)}" height="${f1(legLen)}" rx="${f1(lw / 2)}" fill="${kind === 'cloud' || kind === 'kid' ? shoe : shade}" stroke="${INK}" stroke-width="2"/><path d="M${f1(x - 5.6)} ${f1(B + legLen - 1)} Q${f1(x - 5.6)} ${f1(B + legLen - 7.6)} ${f1(x + 1)} ${f1(B + legLen - 7.6)} Q${f1(x + 8)} ${f1(B + legLen - 7.2)} ${f1(x + 8)} ${f1(B + legLen - 1)}Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${f1(x - 5)} ${f1(B + legLen - 2.8)} H${f1(x + 7.6)}" stroke="${a.phones || a.band || '#ff6a3d'}" stroke-width="1.4"/></g>`; };
+  // body: fill, soft shine, fur or cloud edge, tummy that wobbles, abs on the fittest
+  let shape;
+  if (kind === 'cloud') {
+    const pts = [[0, -.82, .5], [-.55, -.55, .45], [.55, -.55, .45], [-.85, 0, .42], [.85, 0, .42], [-.6, .55, .48], [.6, .55, .48], [0, .62, .55], [0, 0, .7]];
+    const cy = T + H * .5, ry = H * .5;
+    const circ = (st) => pts.map(([px, py, r]) => `<circle cx="${f1(32 + px * W)}" cy="${f1(cy + py * ry)}" r="${f1(r * Math.min(W, ry) * 1.05)}" ${st}/>`).join('');
+    shape = `<g>${circ(`fill="${INK}" stroke="${INK}" stroke-width="4.4"`)}${circ(`fill="${col}"`)}</g>`;
+  } else {
+    const fur = FURRY[kind] ? `<path d="${body}" fill="none" stroke="${INK}" stroke-width="8.4" stroke-dasharray=".1 3.6" stroke-linecap="round"/><path d="${body}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray=".1 3.6" stroke-linecap="round"/>` : '';
+    shape = fur + `<path d="${body}" fill="${col}" stroke="${FURRY[kind] ? col : INK}" stroke-width="2.2"/>`;
+  }
+  const tumY = B - H * lerp(.27, .3, k), tumRx = W * lerp(.38, .66, k), tumRy = H * lerp(.13, .2, k);
+  let tummy = `<ellipse cx="32" cy="${f1(tumY)}" rx="${f1(tumRx)}" ry="${f1(tumRy)}" fill="#fff" opacity="${kind === 'cloud' ? .0 : .32}"/>`;
+  if (v > .55) { // a six-pack and chest for the front runners
+    const ax = Math.min(tumRx * .4, 5.2), ay = tumY - 6.4;
+    tummy += `<g fill="${INK}" fill-opacity=".13">` + [0, 1, 2].map(i => `<rect x="${f1(32 - ax - .9)}" y="${f1(ay + i * 4.6)}" width="${f1(ax)}" height="3.8" rx="1.7"/><rect x="${f1(32 + .9)}" y="${f1(ay + i * 4.6)}" width="${f1(ax)}" height="3.8" rx="1.7"/>`).join('') + '</g>';
+    if (kind !== 'kid') tummy += `<path d="M${f1(32 - W * .5)} ${f1(T + H * .5)} q${f1(W * .25)} 4 ${f1(W * .48)} 0 M${f1(32 + W * .02)} ${f1(T + H * .5)} q${f1(W * .25)} 4 ${f1(W * .48)} 0" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="1.3" stroke-linecap="round"/>`;
+  } else tummy += `<path d="M30.6 ${f1(tumY + 1)} q1.4 1.6 2.8 0" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round" opacity=".5"/>`;
+  const shine = kind === 'cloud' ? '' : `<ellipse cx="${f1(32 - W * .48)}" cy="${f1(T + H * .22)}" rx="${f1(W * .18)}" ry="${f1(H * .09)}" fill="#fff" opacity=".5" transform="rotate(-24 ${f1(32 - W * .48)} ${f1(T + H * .22)})"/>`;
   const sweat = mood === 'sweaty' || mood === 'tired' ? `<path class="drop" d="M${f1(32 + W - 1)} ${f1(T + 6)} q-2.6 4 0 5.4 q2.6 -1.4 0 -5.4Z" fill="#4fc3f7" stroke="${INK}" stroke-width=".8"/>` + (mood === 'tired' ? `<path class="drop" d="M${f1(32 + W + 4)} ${f1(T + 14)} q-2 3 0 4.2 q2 -1.1 0 -4.2Z" fill="#4fc3f7" stroke="${INK}" stroke-width=".8"/>` : '') : '';
-  const defs = `<defs><clipPath id="${id}"><ellipse cx="32" cy="${f1(fy)}" rx="${f1(fw)}" ry="${f1(fh)}"/></clipPath><clipPath id="${id}b"><path d="${egg}"/></clipPath></defs>`;
-  const helm = mood === 'moon' ? helmet(32, fy - 1, Math.max(fw, fh) + 9, legs) : '';
-  const body = hoodBack(a, d) + arm(-1, 'b') + `<path d="${egg}" fill="${shirt}" stroke="${INK}" stroke-width="2.2"/>` + shine + tummy +
-    `<ellipse cx="32" cy="${f1(fy)}" rx="${f1(fw)}" ry="${f1(fh)}" fill="${sk}"/><g clip-path="url(#${id})">${fringe(a, d)}</g><ellipse cx="32" cy="${f1(fy)}" rx="${f1(fw)}" ry="${f1(fh)}" fill="none" stroke="${INK}" stroke-width="1.8"/>` +
-    blobFace(a, d, mood) + hoodFront(a, d) + arm(1, 'a') + sweat + helm;
-  return {d, defs, body, legs: legs ? leg(-1, 'b') + leg(1, 'a') : ''};
+  const helm = mood === 'moon' ? helmet(32, kind === 'kid' ? T - 2 : g.fy - 1, kind === 'kid' ? 22 : Math.max(W * .8, 15), legs) : '';
+  let band = '';
+  if (v > .72 && mood !== 'moon' && !['pup', 'cloud'].includes(kind)) {
+    const by = kind === 'kid' ? T - 10 : T + 7, bw = kind === 'kid' ? 16.5 : W * .8;
+    band = `<path d="M${f1(32 - bw)} ${f1(by + 3)} Q32 ${f1(by - 4)} ${f1(32 + bw)} ${f1(by + 3)}" fill="none" stroke="${INK}" stroke-width="6.4" stroke-linecap="round"/><path d="M${f1(32 - bw)} ${f1(by + 3)} Q32 ${f1(by - 4)} ${f1(32 + bw)} ${f1(by + 3)}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M${f1(32 - bw + 1)} ${f1(by + 2.6)} Q32 ${f1(by - 4.4)} ${f1(32 + bw - 1)} ${f1(by + 2.6)}" fill="none" stroke="#e63946" stroke-width="1.2"/>`;
+  }
+  const bodyG = c.back + arm(-1, 'b') + `<g class="belly" style="transform-origin:32px ${f1(B)}px">${shape}${tummy}</g>` + shine + c.front + c.face + band + arm(1, 'a') + sweat + helm;
+  return {g, body: bodyG, legs: legs ? leg(-1, 'b') + leg(1, 'a') : '', id};
 }
-// A whole runner, feet on the ground at the bottom. mood: fresh, sweaty, tired or moon.
-function runnerSVG(av, mood = 'fresh', cls = '') {
-  const {d, defs, body, legs} = blobParts(av, mood);
-  return `<svg class="runner blob ${cls}" viewBox="0 0 64 104" aria-hidden="true">${defs}<ellipse class="shd" cx="32" cy="${d.B + 13}" rx="${f1(d.W * .8)}" ry="2.6" fill="#000" opacity=".18"/><g class="hop" style="transform-origin:32px ${d.B + 13}px">${legs}${body}</g></svg>`;
+// A whole runner, feet on the ground at the bottom. mood: fresh, sweaty, tired or moon. fit: 0 chubby .. 1 lean.
+function runnerSVG(av, mood = 'fresh', cls = '', fit = .5) {
+  const {g, body, legs} = charParts(av, mood, fit);
+  const foot = g.B + lerp(17, 12, g.k) - 1;
+  return `<svg class="runner ${cls}" viewBox="0 0 64 104" aria-hidden="true"><ellipse class="shd" cx="32" cy="${f1(Math.min(102, foot + 1.5))}" rx="${f1(g.W * .8)}" ry="2.6" fill="#000" opacity=".18"/><g class="hop" style="transform-origin:32px ${f1(foot)}px">${legs}${body}</g></svg>`;
 }
 // Head and shoulders only, for the podium and the leaderboard rows.
-const faceSVG = (av, mood = 'fresh') => { const {d, defs, body} = blobParts(av, mood, false); return `<svg viewBox="${f1(32 - 28)} ${f1(d.fy - 25)} 56 56" aria-hidden="true">${defs}${body}</svg>`; };
+const faceSVG = (av, mood = 'fresh', fit = .5) => { const {g, body} = charParts(av, mood, fit, false); const cy = (KIND[av.a.k] === 'kid' ? g.T + 4 : g.fy + 2); return `<svg viewBox="${f1(32 - 30)} ${f1(cy - 30)} 60 60" aria-hidden="true">${body}</svg>`; };
 const avBg = av => `color-mix(in srgb, ${av.shirt || av.a.shirt} 16%, #ffffff)`;
 
 /* ---------- look and feel ---------- */
@@ -700,7 +828,7 @@ const badge = st => `<span class="badge s-${st.k}"><i></i>${esc(funLabel(st))}</
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function hue(name) { let h = 0; for (const c of String(name)) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
 function initials(name) { const w = String(name).trim().split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
-const avatar = (p, cls = '', mood = 'fresh') => p.av ? `<span class="av face ${cls}" style="background:${avBg(p.av)}" aria-hidden="true">${faceSVG(p.av, mood)}</span>` : `<span class="av ${cls}" style="background:hsl(${hue(p.name)} 62% 38%)" aria-hidden="true">${esc(initials(p.name))}</span>`;
+const avatar = (p, cls = '', mood = 'fresh', fit = .5) => p.av ? `<span class="av face ${cls}" style="background:${avBg(p.av)}" aria-hidden="true">${faceSVG(p.av, mood, fit)}</span>` : `<span class="av ${cls}" style="background:hsl(${hue(p.name)} 62% 38%)" aria-hidden="true">${esc(initials(p.name))}</span>`;
 const wkName = w => w.len === 7 ? 'Week ' + w.n : 'Final ' + w.len + ' days';
 const CROWN = `<svg class="crown" width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 26 L6 8 L15 17 L22 3 L29 17 L38 8 L41 26 Z" fill="#ffd23f" stroke="#141634" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="3.5" r="2.5" fill="#ff6a3d"/></svg>`;
 const ROCKET = (sz = 26) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(90 16 16)"><path d="M16 2 C22 8 22 18 20 24 L12 24 C10 18 10 8 16 2Z" fill="#fff" stroke="#141634" stroke-width="2"/><circle cx="16" cy="12" r="3" fill="#2340e8" stroke="#141634" stroke-width="1.5"/><path d="M12 18 L7 25 L12 24Z M20 18 L25 25 L20 24Z" fill="#ff6a3d" stroke="#141634" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 25 L16 31 L19 25Z" fill="#ffd23f"/></g></svg>`;
@@ -774,6 +902,14 @@ function confetti() {
 
 
 /* ---------- the race: top 5 as runners ---------- */
+// Each runner gets its own hop length, height, timing and style, seeded from the name so it stays the same between visits.
+function seeded(key) { let h = 2166136261; for (const c of String(key)) h = Math.imul(h ^ c.codePointAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+function gait(key, mood, fit = .5) {
+  const r = seeded(key), base = {fresh: [.56, 7], sweaty: [.4, 12], tired: [.3, 17], moon: [3, 12]}[mood] || [.5, 8];
+  const d = base[0] * (.75 + r() * .5) * (mood === 'moon' ? 1 : (1.1 - fit * .2)), hh = base[1] * (.7 + r() * .7);
+  const hop = ['hopA', 'hopB', 'hopC', 'hopD'][Math.floor(r() * 4)], tilt = ((r() - .5) * 10).toFixed(1);
+  return `--hd:${d.toFixed(2)}s;--dl:${(-r() * 3).toFixed(2)}s;--hh:${hh.toFixed(1)}px;--hop:${hop};--tilt:${tilt}deg`;
+}
 const RACE_KEY = 'ofc-race-v2';
 let raceSig = '';
 // Gait and face come from the gap to the leader: the closest walk it in with a smile,
@@ -789,7 +925,9 @@ function drawRace(S) {
   document.querySelectorAll('.race-key i[data-m]').forEach(i => { if (!i.firstChild) i.innerHTML = faceSVG({a: AV[0]}, i.dataset.m); });
   if (!top.length) { raceSig = ''; box.style.height = ''; box.innerHTML = `<div class="race-empty">${AUTO.slice(0, 3).map(a => runnerSVG({a}, 'fresh', 'idle')).join('')}<p>The runners line up here once walkers are added to the step log.</p></div>`; return; }
   const lead = top[0].total, LANE = 112;
-  const pos = top.map((r, i) => ({r, i, key: nameKey(r.p.name), y: i * LANE, x: lead > 0 ? 4 + 80 * r.total / lead : 4, mood: moodOf(r, lead)}));
+  const nRun = top.length;
+  // fit: the leader is the leanest, the walker furthest back the roundest
+  const pos = top.map((r, i) => ({r, i, key: nameKey(r.p.name), y: i * LANE, x: lead > 0 ? 4 + 80 * r.total / lead : 4, mood: moodOf(r, lead), fit: nRun > 1 ? 1 - i / (nRun - 1) : 1}));
   const sig = pos.map(p => p.key + ':' + p.y + ':' + p.x.toFixed(2) + ':' + p.mood + ':' + (p.r.p.av ? p.r.p.av.a.k + (p.r.p.av.shirt || '') : '')).join('|');
   if (sig === raceSig) return;
   raceSig = sig;
@@ -802,9 +940,9 @@ function drawRace(S) {
     const passed = was && was.y > p.y;
     const x = from ? from.x : p.x, y = from ? from.y : p.y;
     const note = p.i === 0 && lead > 0 ? '<em class="lead">Leading the pack</em>' : p.mood === 'tired' ? `<em>${CHEERS[n++ % CHEERS.length]}</em>` : '';
-    return `<div class="rn m-${p.mood}${p.x > 50 ? ' far' : ''}" data-k="${esc(p.key)}" style="--x:${x.toFixed(2)};top:${y}px">
+    return `<div class="rn m-${p.mood}${p.x > 50 ? ' far' : ''}" data-k="${esc(p.key)}" style="--x:${x.toFixed(2)};top:${y}px;${gait(p.key, p.mood, p.fit)}">
       ${p.mood === 'tired' ? '<i class="zoom" aria-hidden="true"><b></b><b></b><b></b></i>' : ''}
-      ${runnerSVG(p.r.p.av || {a: AUTO[0]}, p.mood)}
+      ${runnerSVG(p.r.p.av || {a: AUTO[0]}, p.mood, '', p.fit)}
       <div class="tag"><span><b>${p.r.rank}</b> ${esc(p.r.p.name)} <small>${short(p.r.total)}</small></span>${note}</div>
       ${passed && showing ? '<div class="pass">Overtake!</div>' : ''}</div>`;
   }).join('');
@@ -865,7 +1003,7 @@ function render() {
     $('podiumWrap').innerHTML = `<div class="empty">${ROCKET(56)}<h3>The launchpad is empty</h3><p>Walkers appear here as soon as their first steps are entered. Three spots on the podium are waiting.</p></div>`;
   } else {
     const slot = i => { const r = top[i]; const cls = 'pod p' + (i + 1) + (r ? '' : ' open');
-      return `<div class="${cls}">${r && i === 0 ? CROWN : ''}${r ? avatar(r.p, 'lg') : `<span class="av lg" style="background:var(--line);color:var(--soft)" aria-hidden="true">?</span>`}<div class="who">${r ? esc(r.p.name) : 'Up for grabs'}</div><div class="st">${r ? fmt(r.total) : '–'}</div><div class="block"><div class="pl">${i + 1}</div><div class="tt">${titles[i]}</div></div></div>`; };
+      return `<div class="${cls}">${r && i === 0 ? CROWN : ''}${r ? avatar(r.p, 'lg', 'fresh', S.inR.length > 1 ? 1 - i / (S.inR.length - 1) : 1) : `<span class="av lg" style="background:var(--line);color:var(--soft)" aria-hidden="true">?</span>`}<div class="who">${r ? esc(r.p.name) : 'Up for grabs'}</div><div class="st">${r ? fmt(r.total) : '–'}</div><div class="block"><div class="pl">${i + 1}</div><div class="tt">${titles[i]}</div></div></div>`; };
     $('podiumWrap').innerHTML = `<div id="podium">${slot(1)}${slot(0)}${slot(2)}</div>`;
     if (top.length && document.body.classList.contains('tab-lead')) requestAnimationFrame(confetti);
   }
@@ -886,7 +1024,7 @@ function render() {
     const grid = days.map(d => `<div class="day${d > T ? ' future' : ''}"><span>${nice(d, {weekday:'short', day:'numeric', month:'short'})}</span><b>${st[d] != null && st[d] !== '' ? fmt(st[d]) : '–'}</b></div>`).join('');
     return `<div class="rowbox${out ? ' isout' : ''}"><details class="row"><summary>
       <div class="rk">${out ? '–' : r.rank}${mv}</div>
-      ${avatar(r.p, '', out ? 'moon' : 'fresh')}
+      ${avatar(r.p, '', out ? 'moon' : 'fresh', out ? .3 : (S.inR.length > 1 ? 1 - (r.rank - 1) / (S.inR.length - 1) : 1))}
       <div class="nm">${esc(r.p.name)}</div>
       <div class="tot">${fmt(r.total)}<small>steps</small></div>
       <div class="meta" style="grid-column:3 / 5">${badge(r.status)}</div>
@@ -925,7 +1063,8 @@ function renderWalking(S, row) {
     $('walkBoard').innerHTML = '';
     return;
   }
-  $('parade').innerHTML = S.outR.map((r, i) => `<figure class="mw" style="--d:${(i % 5) * .4}s">${runnerSVG(r.p.av || {a: AUTO[0]}, 'moon')}<figcaption><b>${esc(r.p.name)}</b><span>${fmt(r.total)} steps</span><em>${MOON_NOTES[i % MOON_NOTES.length]}</em></figcaption></figure>`).join('');
+  const m = S.outR.length;
+  $('parade').innerHTML = S.outR.map((r, i) => `<figure class="mw" style="${gait(nameKey(r.p.name), 'moon')}">${runnerSVG(r.p.av || {a: AUTO[0]}, 'moon', '', m > 1 ? .8 - .8 * i / (m - 1) : .5)}<figcaption><b>${esc(r.p.name)}</b><span>${fmt(r.total)} steps</span><em>${MOON_NOTES[i % MOON_NOTES.length]}</em></figcaption></figure>`).join('');
   $('parade').setAttribute('aria-label', 'Still walking: ' + S.outR.map(r => r.p.name + ', ' + fmt(r.total) + ' steps').join('; '));
   $('walkBoard').innerHTML = S.outR.map(r => row(r, true)).join('');
 }
